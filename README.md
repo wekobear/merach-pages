@@ -1,0 +1,23 @@
+# MERACH Web Pages Monorepo
+
+统一整合 MERACH 官网、组件库、3D 品牌体验页与 P16 商品详情页（PDP）设计方案。
+
+## 目录结构
+
+| 目录 | 说明 | 原仓库 / 来源 |
+| --- | --- | --- |
+| `design-system/` | Merach Design System — 原子设计五层体系与 React 组件库（`@/` 规范入口） | `wekobear/merach-design-system` |
+| `homepage/` | MERACH 官网响应式首页（PC 1920/1440 + Mobile 390，Figma 还原） | `wekobear/merach-homepage` |
+| `brand-experience/` | Scroll-driven 3D MERACH 品牌体验页原型 | `wekobear/merach-brand-experience` |
+| `p16-pdp/` | MERACH P16 Angled Smith Machine PDP（基于 `design-system/` 组件库，右上角支持「方案 1 极简层级」/「方案 2 Mammotion 风格」切换） | 本次新建 |
+| `p16-pdp-html/` | MERACH P16 PDP 静态单文件 HTML 稿（Tonal 2 参考风格） | 本次新建 |
+
+## 本地运行 P16 PDP（React + Merach Design System）
+
+```bash
+cd p16-pdp
+npm install
+npm run dev
+```
+
+浏览器访问 `http://localhost:5188/`，可通过导航栏右上角 **`方案 1` / `方案 2`** 实时切换两套视觉方案。

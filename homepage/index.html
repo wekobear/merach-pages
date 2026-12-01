@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERACH — Smart Home Fitness Equipment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=28" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Sticky Site Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="header-left">
+          <a href="#hero" class="brand-logo" aria-label="MERACH Home">
+            <img src="./assets/logo.svg" alt="MERACH" width="106.333" height="22" class="brand-logo-img" />
+          </a>
+          <nav class="main-nav" aria-label="Primary Navigation">
+            <a href="#category-bar" class="nav-link">Shop by equipment</a>
+            <a href="#training-goals" class="nav-link">Shop by goal</a>
+            <a href="#smart-connectivity" class="nav-link">App</a>
+            <a href="#support" class="nav-link">Support</a>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn header-action-btn" id="openSearchBtn" aria-label="Search">
+            <img src="./assets/icon-new-search.svg" alt="" width="24" height="24" class="header-icon-svg header-icon-dark-src" />
+          </button>
+          <button type="button" class="icon-btn header-action-btn" id="openAccountBtn" aria-label="Account">
+            <img src="./assets/icon-new-account.svg" alt="" width="24" height="24" class="header-icon-svg header-icon-dark-src" />
+          </button>
+          <button type="button" class="icon-btn header-action-btn header-cart-btn" id="openCartBtn" aria-label="Shopping Cart">
+            <span class="header-cart-icon-wrap">
+              <img src="./assets/icon-new-cart.svg" alt="" width="22" height="22" class="header-icon-svg header-icon-dark-src" />
+              <span class="header-cart-badge" id="headerCartBadge" hidden>0</span>
+            </span>
+          </button>
+          <button type="button" class="icon-btn header-action-btn mobile-menu-btn" id="openMobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <img src="./assets/icon-new-menu.svg" alt="" width="44" height="44" class="header-menu-svg" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 01 HERO & NAVIGATION ==================== -->
+    <section class="section-hero" id="hero" aria-label="Hero Showcase">
+      <div class="hero-bg-layer" aria-hidden="true">
+        <div class="hero-bg-media" id="heroBgMedia">
+          <picture>
+            <source media="(max-width: 767px)" srcset="./assets/hero-bg-mobile.png" />
+            <img src="./assets/hero-bg-pc.png" alt="" class="hero-bg-img" id="heroBgImg" />
+          </picture>
+          <div class="hero-bg-tint"></div>
+        </div>
+        <div class="hero-overlay-right"></div>
+        <div class="hero-overlay-left"></div>
+        <div class="hero-overlay-top">
+          <img src="./assets/hero-top-gradient.png" alt="" class="hero-top-gradient-img" />
+        </div>
+        <div class="hero-overlay-mobile-top"></div>
+        <div class="hero-overlay-mobile-bottom"></div>
+      </div>
+
+      <div class="hero-header-spacer" aria-hidden="true"></div>
+
+      <!-- Hero Content -->
+      <div class="hero-content-wrap">
+        <div class="hero-content" id="heroSlideContent">
+          <div class="hero-text">
+            <h1 class="hero-title" id="heroTitle">Merach UltraWalk W60 Plus</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Your First and Last Walking Pad. One Machine Built to Last</p>
+          </div>
+          <div class="hero-ctas">
+            <a href="#training-goals" class="btn-pill btn-white hero-btn-primary">Shop Now</a>
+            <a href="#system-showcase" class="btn-pill btn-outline-white hero-btn-secondary">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Prev / Next Side Arrows (Desktop) -->
+      <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrevBtn" aria-label="Previous slide">
+        <span class="hero-arrow-icon flip-x">
+          <img src="./assets/hero-arrow-prev.svg" alt="" width="20" height="20" />
+        </span>
+      </button>
+      <button type="button" class="hero-arrow hero-arrow-next" id="heroNextBtn" aria-label="Next slide">
+        <span class="hero-arrow-icon">
+          <img src="./assets/hero-arrow-next.svg" alt="" width="20" height="20" />
+        </span>
+      </button>
+
+      <!-- Hero Carousel Progress Indicators -->
+      <div class="hero-indicators" id="heroIndicators" role="tablist" aria-label="Hero slides">
+        <button type="button" class="hero-indicator is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1">
+          <span class="hero-indicator-fill"></span>
+        </button>
+        <button type="button" class="hero-indicator" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2">
+          <span class="hero-indicator-fill"></span>
+        </button>
+        <button type="button" class="hero-indicator" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3">
+          <span class="hero-indicator-fill"></span>
+        </button>
+        <button type="button" class="hero-indicator" data-slide="3" role="tab" aria-selected="false" aria-label="Slide 4">
+          <span class="hero-indicator-fill"></span>
+        </button>
+        <button type="button" class="hero-indicator" data-slide="4" role="tab" aria-selected="false" aria-label="Slide 5">
+          <span class="hero-indicator-fill"></span>
+        </button>
+        <button type="button" class="hero-indicator hero-indicator-desktop-only" data-slide="5" role="tab" aria-selected="false" aria-label="Slide 6">
+          <span class="hero-indicator-fill"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 02 CATEGORY BAR ==================== -->
+    <section class="section-category" id="category-bar" aria-labelledby="categoryHeading">
+      <div class="container">
+        <div class="section-header section-header-category">
+          <h2 class="section-title-sm" id="categoryHeading">A Good Fit Starts with You</h2>
+          <div class="tab-switcher" data-tabs="category">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="equipment">By Equipment</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="goal">By Goal</button>
+            </div>
+            <div class="tab-track">
+              <div class="tab-active-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-scroll-wrap">
+        <div class="category-grid" id="categoryGrid" data-active-tab="equipment">
+          <!-- Card 1: Rowing Machine -->
+          <a href="#training-goals" class="category-card" data-category-group="equipment">
+            <div class="category-media">
+              <img src="./assets/cat-live-rowing.jpg?v=2" alt="Rowing Machine" class="category-lifestyle-img" />
+              <div class="category-cutout-stage">
+                <img src="./assets/cat-ellipse-mobile.svg" alt="" width="32" height="32" class="category-ellipse-mobile" aria-hidden="true" />
+                <div class="category-img-frame frame-rowers">
+                  <img src="./assets/cat-rowers.png" alt="Rowing Machine" class="crop-rowers" />
+                </div>
+              </div>
+            </div>
+            <div class="category-card-footer">
+              <span class="category-card-title">Rowing Machine</span>
+              <span class="circle-arrow-sm" aria-hidden="true">
+                <img src="./assets/cat-arrow.svg" alt="" width="8.33333" height="8.33333" />
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 2: Exercise Bike -->
+          <a href="#training-goals" class="category-card" data-category-group="equipment">
+            <div class="category-media">
+              <img src="./assets/cat-live-bike.jpg?v=2" alt="Exercise Bike" class="category-lifestyle-img" />
+              <div class="category-cutout-stage">
+                <img src="./assets/cat-ellipse-mobile.svg" alt="" width="32" height="32" class="category-ellipse-mobile" aria-hidden="true" />
+                <div class="category-img-frame frame-bikes">
+                  <img src="./assets/cat-bikes.png" alt="Exercise Bike" class="crop-bikes" />
+                </div>
+              </div>
+            </div>
+            <div class="category-card-footer">
+              <span class="category-card-title">Exercise Bike</span>
+              <span class="circle-arrow-sm" aria-hidden="true">
+                <img src="./assets/cat-arrow.svg" alt="" width="8.33333" height="8.33333" />
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 3: Walking Pad -->
+          <a href="#training-goals" class="category-card" data-category-group="equipment">
+            <div class="category-media">
+              <img src="./assets/cat-live-walkingpad.jpg" alt="Walking Pad" class="category-lifestyle-img" />
+              <div class="category-cutout-stage">
+                <img src="./assets/cat-ellipse-mobile.svg" alt="" width="32" height="32" class="category-ellipse-mobile" aria-hidden="true" />
+                <div class="category-img-frame frame-walkingpad">
+                  <img src="./assets/cat-walkingpad.png" alt="Walking Pad" class="crop-walkingpad" />
+                </div>
+              </div>
+            </div>
+            <div class="category-card-footer">
+              <span class="category-card-title">Walking Pad</span>
+              <span class="circle-arrow-sm" aria-hidden="true">
+                <img src="./assets/cat-arrow.svg" alt="" width="8.33333" height="8.33333" />
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 4: Strength -->
+          <a href="#system-showcase" class="category-card" data-category-group="equipment">
+            <div class="category-media">
+              <img src="./assets/cat-live-strength.jpg" alt="Strength" class="category-lifestyle-img" />
+              <div class="category-cutout-stage">
+                <img src="./assets/cat-ellipse-mobile.svg" alt="" width="32" height="32" class="category-ellipse-mobile" aria-hidden="true" />
+                <div class="category-img-frame frame-strength">
+                  <img src="./assets/cat-strength.jpg" alt="Strength" class="crop-strength" />
+                </div>
+              </div>
+            </div>
+            <div class="category-card-footer">
+              <span class="category-card-title">Strength</span>
+              <span class="circle-arrow-sm" aria-hidden="true">
+                <img src="./assets/cat-arrow.svg" alt="" width="8.33333" height="8.33333" />
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 5: Essential -->
+          <a href="#training-goals" class="category-card" data-category-group="equipment">
+            <div class="category-media">
+              <img src="./assets/cat-live-essential.jpg?v=2" alt="Essential" class="category-lifestyle-img" />
+              <div class="category-cutout-stage">
+                <img src="./assets/cat-ellipse-mobile.svg" alt="" width="32" height="32" class="category-ellipse-mobile" aria-hidden="true" />
+                <div class="category-img-frame frame-essential">
+                  <img src="./assets/cat-essential.png" alt="Essential" class="crop-essential" />
+                </div>
+              </div>
+            </div>
+            <div class="category-card-footer">
+              <span class="category-card-title">Essential</span>
+              <span class="circle-arrow-sm" aria-hidden="true">
+                <img src="./assets/cat-arrow.svg" alt="" width="8.33333" height="8.33333" />
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 SYSTEM SHOWCASE ==================== -->
+    <section class="section-system" id="system-showcase" aria-labelledby="systemHeading" data-showcase-variant="variant-a">
+      <div class="container">
+        <div class="section-header section-header-system">
+          <div class="system-heading-group">
+            <div class="variant-switcher" role="tablist" aria-label="Showcase style variants">
+              <button type="button" class="variant-chip is-active" data-variant="variant-a" role="tab" aria-selected="true">方案 A · 硬件热区聚焦放大（已选）</button>
+              <button type="button" class="variant-chip" data-variant="variant-c" role="tab" aria-selected="false">方案 C · 3D 交互展台</button>
+              <button type="button" class="variant-chip" data-variant="variant-b" role="tab" aria-selected="false">方案 B · 暗黑工程分屏</button>
+              <button type="button" class="variant-chip" data-variant="original" role="tab" aria-selected="false">原版 · 毛玻璃卡片</button>
+            </div>
+            <h2 class="section-title" id="systemHeading">
+              <span class="title-line-1">One System.</span><span class="title-space"> </span><span class="title-line-2">Room to Grow Stronger</span>
+            </h2>
+          </div>
+          <a href="#training-goals" class="link-cyan">
+            <span>Discover the P16</span>
+            <img src="./assets/icon-right-cyan.svg?v=2" alt="" width="18" height="18" class="icon-right-cyan" />
+          </a>
+        </div>
+
+        <!-- Original Variant (Frosted Glass) -->
+        <div class="system-banner system-variant-panel" data-panel="original">
+          <div class="system-banner-bg" aria-hidden="true">
+            <picture>
+              <source media="(max-width: 767px)" srcset="./assets/system-banner-mobile.png" />
+              <img src="./assets/system-banner-pc.png" alt="" class="system-banner-img" />
+            </picture>
+          </div>
+          <div class="system-gradient-overlay" aria-hidden="true"></div>
+
+          <!-- Desktop Vertical Feature Overlay -->
+          <div class="system-overlay-desktop">
+            <div class="system-arrows" aria-label="Switch P16 feature">
+              <button type="button" class="circle-btn-dark system-arrow-up" id="systemPrevBtn" aria-label="Previous feature">
+                <img src="./assets/system-arrow.svg" alt="" width="20" height="20" class="arrow-rotate-up" />
+              </button>
+              <button type="button" class="circle-btn-dark system-arrow-down" id="systemNextBtn" aria-label="Next feature">
+                <img src="./assets/system-arrow.svg" alt="" width="20" height="20" class="arrow-rotate-down" />
+              </button>
+            </div>
+
+            <div class="system-feature-list" id="systemFeatureList">
+              <div class="system-feature-item is-expanded" data-feature="0" role="button" tabindex="0" aria-expanded="true">
+                <div class="feature-pill-head">
+                  <img src="./assets/icon-add-circle.svg" alt="" width="28" height="28" class="feature-add-icon" />
+                  <h3 class="feature-item-title">Rock-Solid Safety</h3>
+                </div>
+                <div class="feature-item-body">
+                  <p class="feature-lead">Heavy-duty steel.</p>
+                  <p class="feature-desc">A substantial steel foundation for your home strength setup.</p>
+                </div>
+              </div>
+
+              <div class="system-feature-item" data-feature="1" role="button" tabindex="0" aria-expanded="false">
+                <div class="feature-pill-head">
+                  <img src="./assets/icon-add-circle.svg" alt="" width="28" height="28" class="feature-add-icon" />
+                  <h3 class="feature-item-title">Natural Biomechanics</h3>
+                </div>
+                <div class="feature-item-body">
+                  <p class="feature-lead">Precision cable geometry.</p>
+                  <p class="feature-desc">Dual independent arms follow your natural joint path for safer, deeper muscle activation.</p>
+                </div>
+              </div>
+
+              <div class="system-feature-item" data-feature="2" role="button" tabindex="0" aria-expanded="false">
+                <div class="feature-pill-head">
+                  <img src="./assets/icon-add-circle.svg" alt="" width="28" height="28" class="feature-add-icon" />
+                  <h3 class="feature-item-title">Gym-Grade Fluidity</h3>
+                </div>
+                <div class="feature-item-body">
+                  <p class="feature-lead">Commercial pulley bearings.</p>
+                  <p class="feature-desc">Whisper-quiet, frictionless resistance engineered to stay smooth across every rep.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Horizontal Feature Pills -->
+          <div class="system-overlay-mobile">
+            <div class="mobile-feature-detail" id="mobileFeatureDetail" hidden>
+              <p class="mobile-feature-detail-lead" id="mobileFeatureLead"></p>
+              <p class="mobile-feature-detail-desc" id="mobileFeatureDesc"></p>
+            </div>
+            <div class="system-mobile-pills-scroll">
+              <div class="system-mobile-pills" id="systemMobilePills">
+                <button type="button" class="system-mobile-pill" data-feature="0">
+                  <img src="./assets/icon-add-circle.svg" alt="" width="18" height="18" class="mobile-add-icon" />
+                  <span>Rock-Solid Safety</span>
+                </button>
+                <button type="button" class="system-mobile-pill" data-feature="1">
+                  <img src="./assets/icon-add-circle.svg" alt="" width="18" height="18" class="mobile-add-icon" />
+                  <span>Natural Biomechanics</span>
+                </button>
+                <button type="button" class="system-mobile-pill" data-feature="2">
+                  <img src="./assets/icon-add-circle.svg" alt="" width="18" height="18" class="mobile-add-icon" />
+                  <span>Gym-Grade Fluidity</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant A: Interactive Hardware Hotspots + Focal Camera Zoom + Bottom Engineering Spec Bar -->
+        <div class="system-variant-a system-variant-panel is-active" data-panel="variant-a" data-active-spot="0">
+          <div class="sva-stage">
+            <!-- Shared Camera Zoom Layer: Image + Hotspots stay pixel-locked during zoom -->
+            <div class="sva-camera-layer" id="svaCameraLayer">
+              <div class="sva-bg-wrap" id="svaBgWrap">
+                <img src="./assets/system-banner-pc.png" alt="MERACH P16 Strength System" class="sva-bg-img" />
+              </div>
+
+              <!-- 3 Interactive Hardware Hotspot Pins (pixel-aligned to P16 photo) -->
+              <button type="button" class="sva-hotspot is-active" data-spot="0" style="left: 62.5%; top: 58%;" aria-label="01 Rock-Solid Safety">
+                <span class="sva-pin-ring"></span>
+                <span class="sva-pin-core">01</span>
+                <span class="sva-pin-label">11-Gauge Steel Frame</span>
+              </button>
+
+              <button type="button" class="sva-hotspot" data-spot="1" style="left: 45%; top: 47%;" aria-label="02 Natural Biomechanics">
+                <span class="sva-pin-ring"></span>
+                <span class="sva-pin-core">02</span>
+                <span class="sva-pin-label">180° Dual Cable Path</span>
+              </button>
+
+              <button type="button" class="sva-hotspot" data-spot="2" style="left: 63.5%; top: 33.5%;" aria-label="03 Gym-Grade Fluidity">
+                <span class="sva-pin-ring"></span>
+                <span class="sva-pin-core">03</span>
+                <span class="sva-pin-label">CNC Pulley System</span>
+              </button>
+            </div>
+
+            <div class="sva-vignette" aria-hidden="true"></div>
+
+            <!-- Top-right Camera Zoom Indicator & Reset -->
+            <div class="sva-zoom-controls">
+              <span class="sva-zoom-badge" id="svaZoomBadge">1.0× Full View</span>
+              <button type="button" class="sva-zoom-reset-btn" id="svaZoomResetBtn">Full View 1×</button>
+            </div>
+
+            <!-- Floating Spec Callout Card (top-left with matched P16 hardware image, zero overlap with right-side rack) -->
+            <div class="sva-callout" id="svaCallout">
+              <div class="sva-callout-media">
+                <img src="./assets/p16-spot-safety.jpg" alt="MERACH P16 11-Gauge Steel Frame" class="sva-callout-img" id="svaCalloutImg" />
+              </div>
+              <div class="sva-callout-body">
+                <div class="sva-callout-meta">
+                  <span class="sva-callout-index" id="svaCalloutIndex">01 / 03</span>
+                  <span class="sva-callout-metric" id="svaCalloutMetric">1,200 LB Load</span>
+                </div>
+                <h3 class="sva-callout-title" id="svaCalloutTitle">Rock-Solid Safety</h3>
+                <p class="sva-callout-desc" id="svaCalloutDesc">Heavy-duty 11-gauge commercial steel frame engineered as a permanent foundation for home strength training.</p>
+              </div>
+            </div>
+
+            <!-- Bottom Docked Interactive Feature Bar -->
+            <div class="sva-bottom-bar" role="tablist" aria-label="P16 engineering highlights">
+              <button type="button" class="sva-tab is-active" data-spot="0" role="tab" aria-selected="true">
+                <span class="sva-tab-num">01</span>
+                <span class="sva-tab-copy">
+                  <span class="sva-tab-title">Rock-Solid Safety</span>
+                  <span class="sva-tab-spec">1,200 LB · 11-Gauge Steel</span>
+                </span>
+              </button>
+              <button type="button" class="sva-tab" data-spot="1" role="tab" aria-selected="false">
+                <span class="sva-tab-num">02</span>
+                <span class="sva-tab-copy">
+                  <span class="sva-tab-title">Natural Biomechanics</span>
+                  <span class="sva-tab-spec">180° Swivel · 2:1 / 1:1 Ratio</span>
+                </span>
+              </button>
+              <button type="button" class="sva-tab" data-spot="2" role="tab" aria-selected="false">
+                <span class="sva-tab-num">03</span>
+                <span class="sva-tab-copy">
+                  <span class="sva-tab-title">Gym-Grade Fluidity</span>
+                  <span class="sva-tab-spec">CNC Bearings · &lt;42 dB</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant B: Split Dark Engineering Showcase (Zero Text-over-Image Clutter) -->
+        <div class="system-variant-b system-variant-panel" data-panel="variant-b" data-active-step="0">
+          <div class="svb-left">
+            <div class="svb-header">
+              <span class="svb-kicker">New Flagship · MERACH P16</span>
+              <h3 class="svb-headline">Built Like A Commercial Rack. Tuned For Home.</h3>
+            </div>
+
+            <div class="svb-accordion" role="tablist" aria-label="P16 core engineering">
+              <button type="button" class="svb-item is-active" data-step="0" role="tab" aria-selected="true">
+                <div class="svb-item-top">
+                  <span class="svb-item-num">01</span>
+                  <span class="svb-item-title">Rock-Solid Safety</span>
+                  <span class="svb-item-badge">1,200 LB</span>
+                </div>
+                <div class="svb-item-body">
+                  <p>Heavy-duty 11-gauge steel uprights with laser-cut numbering deliver unwavering stability under max loads.</p>
+                </div>
+              </button>
+
+              <button type="button" class="svb-item" data-step="1" role="tab" aria-selected="false">
+                <div class="svb-item-top">
+                  <span class="svb-item-num">02</span>
+                  <span class="svb-item-title">Natural Biomechanics</span>
+                  <span class="svb-item-badge">180° Arc</span>
+                </div>
+                <div class="svb-item-body">
+                  <p>Dual independent cable arms trace your natural joint path for safer, deeper muscle recruitment across 100+ movements.</p>
+                </div>
+              </button>
+
+              <button type="button" class="svb-item" data-step="2" role="tab" aria-selected="false">
+                <div class="svb-item-top">
+                  <span class="svb-item-num">03</span>
+                  <span class="svb-item-title">Gym-Grade Fluidity</span>
+                  <span class="svb-item-badge">&lt;42 dB</span>
+                </div>
+                <div class="svb-item-body">
+                  <p>Precision-machined CNC aluminum pulleys and sealed bearings ensure whisper-quiet, frictionless travel on every rep.</p>
+                </div>
+              </button>
+            </div>
+
+            <div class="svb-actions">
+              <a href="#training-goals" class="btn-pill btn-white">Explore P16 Specs</a>
+              <a href="#footer" class="btn-pill btn-outline-white">Reserve Early Access</a>
+            </div>
+          </div>
+
+          <div class="svb-right">
+            <div class="svb-media-wrap" id="svbMediaWrap">
+              <img src="./assets/system-banner-pc.png" alt="MERACH P16 Strength System in home studio" class="svb-media-img" />
+            </div>
+            <div class="svb-spec-chip" id="svbSpecChip">
+              <span class="svb-spec-label" id="svbSpecLabel">Frame Load Capacity</span>
+              <span class="svb-spec-value" id="svbSpecValue">1,200 LB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant C: Reference-Style Orbital 3D Interactive Showroom (WebGL Three.js) -->
+        <div class="system-variant-c system-variant-panel" data-panel="variant-c">
+          <!-- Top Brand Series Bar -->
+          <div class="svc-series-bar" role="tablist" aria-label="P16 Series">
+            <button type="button" class="svc-series-tab is-active" data-series="pro" role="tab" aria-selected="true">P16 Pro Series</button>
+            <button type="button" class="svc-series-tab" data-series="standard" role="tab" aria-selected="false">P16 Standard</button>
+            <button type="button" class="svc-series-tab" data-series="accessories" role="tab" aria-selected="false">Pro Accessories</button>
+          </div>
+
+          <div class="svc-shell">
+            <!-- Centered Editorial Header & 3-Column Value Props -->
+            <div class="svc-hero-head">
+              <h3 class="svc-hero-title">Engineered to Outperform.</h3>
+              <p class="svc-hero-sub" id="svcHeroSub">Precision-built 11-gauge steel, crate-shipped, and now <span class="svc-accent">$300 OFF</span> launch offer.</p>
+
+              <div class="svc-value-strip">
+                <div class="svc-value-item is-accent">
+                  <svg class="svc-value-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 17v4M9 13v8M15 9v12M21 5v16" opacity="0.45"/>
+                    <path d="M3 7l6 5 4-3 8 7"/>
+                    <path d="M17 16h4v-4"/>
+                  </svg>
+                  <span class="svc-value-text">Lowest Price<br />of the Year</span>
+                </div>
+                <div class="svc-value-item">
+                  <svg class="svc-value-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/>
+                    <circle cx="12" cy="12" r="2.5"/>
+                    <path d="M6 12h.01M18 12h.01"/>
+                  </svg>
+                  <span class="svc-value-text">$300 OFF Launch<br />Early-Bird Deal</span>
+                </div>
+                <div class="svc-value-item">
+                  <svg class="svc-value-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+                  </svg>
+                  <span class="svc-value-text">In Stock. Crate<br />Shipped Direct.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centerpiece 3D Orbital Stage -->
+            <div class="svc-stage" id="p16ThreeStage">
+              <canvas class="svc-canvas" id="p16ThreeCanvas" aria-label="Interactive 3D MERACH P16 Strength System"></canvas>
+
+              <!-- Subtle Top-Right 3D Tools -->
+              <div class="svc-top-right">
+                <button type="button" class="svc-tool-btn is-active" id="svcAutoRotateBtn" aria-pressed="true">360° Spin</button>
+                <button type="button" class="svc-tool-btn" id="svcXrayBtn" aria-pressed="false">X-Ray</button>
+              </div>
+
+              <!-- Floating Machine Component Hotspot -->
+              <span class="svc-machine-hotspot" id="svcMachineHotspot" aria-hidden="true"></span>
+
+              <!-- Left / Right Orbital Step Arrows -->
+              <button type="button" class="svc-orbit-arrow svc-orbit-prev" id="svcOrbitPrev" aria-label="Previous angle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="svc-orbit-arrow svc-orbit-next" id="svcOrbitNext" aria-label="Next angle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+
+              <!-- Elliptical Orbit Track & 4 Interactive Orbital Nodes -->
+              <div class="svc-orbit-track" aria-label="3D Orbital Viewpoints" role="tablist">
+                <svg class="svc-orbit-ring-svg" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true">
+                  <ellipse cx="300" cy="65" rx="286" ry="54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.35" />
+                </svg>
+                <button type="button" class="svc-orbit-dot svc-dot-front is-active" data-cam="overview" role="tab" aria-selected="true" aria-label="Unlock More Power — 1:1 & 2:1 Ratios"></button>
+                <button type="button" class="svc-orbit-dot svc-dot-left" data-cam="safety" role="tab" aria-selected="false" aria-label="Rock-Solid Safety — 11-Gauge Steel"></button>
+                <button type="button" class="svc-orbit-dot svc-dot-right" data-cam="biomechanics" role="tab" aria-selected="false" aria-label="Natural Biomechanics — Dual 180° Towers"></button>
+                <button type="button" class="svc-orbit-dot svc-dot-back" data-cam="fluidity" role="tab" aria-selected="false" aria-label="CNC Pulley Fluidity — Whisper-Quiet Glide"></button>
+              </div>
+            </div>
+
+            <!-- Centered Bottom Feature Copy (Reference Style) -->
+            <div class="svc-bottom-copy">
+              <h4 class="svc-hud-title" id="svcHudTitle">Unlock More Power</h4>
+              <p class="svc-hud-desc" id="svcHudDesc"><strong>Switch Ratios</strong> seamlessly between <strong>1:1 &amp; 2:1 Modes</strong> for versatile home training control.</p>
+              <div class="svc-bottom-meta">
+                <span class="svc-model-caption" id="svcModelCaption">MERACH P16 Pro Series All-In-One Rack</span>
+                <span class="svc-angle-readout" id="svcAngleReadout">0°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 TRAINING GOALS ==================== -->
+    <section class="section-goals" id="training-goals" aria-labelledby="goalsHeading" data-goals-variant="goals-v3">
+      <div class="container">
+        <div class="section-header section-header-goals">
+          <div class="title-group">
+            <div class="variant-switcher goals-variant-switcher" role="tablist" aria-label="Training goals variants">
+              <button type="button" class="variant-chip is-active" data-goals-target="goals-v3" role="tab" aria-selected="true">方案 3 · 家庭健身房三档选配</button>
+              <button type="button" class="variant-chip" data-goals-target="goals-v2" role="tab" aria-selected="false">方案 2 · 目标 × 三档选品器（左右礼物盲盒）</button>
+              <button type="button" class="variant-chip" data-goals-target="goals-v1" role="tab" aria-selected="false">方案 1 · 目标引导推荐货架</button>
+              <button type="button" class="variant-chip" data-goals-target="goals-orig" role="tab" aria-selected="false">原版 · 静态三卡</button>
+            </div>
+            <h2 class="section-title" id="goalsHeading">Start with your Training Goals</h2>
+            <p class="section-subtitle">Choose your training goal, then find your fit.</p>
+          </div>
+          <a href="#moments" class="link-cyan">
+            <span>View all</span>
+            <img src="./assets/icon-right-cyan.svg?v=2" alt="" width="18" height="18" class="icon-right-cyan" />
+          </a>
+        </div>
+      </div>
+
+      <!-- ========== GOALS VARIANT 3: 3-Tier Home Gym Setup Selector (FED Fitness Reference Layout) ========== -->
+      <div class="container goals-variant-panel is-active" data-goals-panel="goals-v3">
+        <div class="gv3-card" id="gv3Card">
+          <!-- Left: Full-Bleed Home Gym Scene Showcase -->
+          <div class="gv3-media-col">
+            <div class="gv3-discount-badge" id="gv3DiscountBadge" aria-label="Bundle discount">
+              <span class="gv3-discount-num" id="gv3DiscountNum">19</span>
+              <span class="gv3-discount-unit"><span>%</span><span>OFF</span></span>
+            </div>
+            <img
+              src="./assets/system-banner-pc.png"
+              alt="Garage Gym Bundle — Complete Setup"
+              class="gv3-hero-img"
+              id="gv3HeroImg"
+            />
+            <div class="gv3-media-overlay">
+              <span class="gv3-overlay-kicker">YOUR SELECTED SETUP</span>
+              <h3 class="gv3-overlay-title" id="gv3MediaTitle">Garage Gym Bundle — Complete Setup</h3>
+              <p class="gv3-overlay-desc" id="gv3MediaDesc">The ultimate MERACH home studio combining commercial P16 strength and smart cardio in one unified system.</p>
+            </div>
+          </div>
+
+          <!-- Right: Clean White 3-Tier Setup Configurator -->
+          <div class="gv3-info-col">
+            <div class="gv3-info-top">
+              <h3 class="gv3-choose-heading">Choose Your Setup</h3>
+              <span class="gv3-app-pill">Free MERACH App Included</span>
+            </div>
+
+            <!-- 3-Tier Horizontal Selector Cards -->
+            <div class="gv3-tier-grid" role="tablist" aria-label="Select home gym setup tier">
+              <button type="button" class="gv3-tier-tab" data-gv3-tier="starter" role="tab" aria-selected="false">
+                <span class="gv3-tier-radio" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.2L4.9 8.6L9.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="gv3-tier-level">STARTER</span>
+                <span class="gv3-tier-space">Corner Gym</span>
+                <strong class="gv3-tier-price" id="gv3TabPriceStarter">$399</strong>
+              </button>
+
+              <button type="button" class="gv3-tier-tab" data-gv3-tier="essential" role="tab" aria-selected="false">
+                <span class="gv3-tier-radio" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.2L4.9 8.6L9.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="gv3-tier-level">ESSENTIAL</span>
+                <span class="gv3-tier-space">Small Space</span>
+                <strong class="gv3-tier-price" id="gv3TabPriceEssential">$648</strong>
+              </button>
+
+              <button type="button" class="gv3-tier-tab is-active" data-gv3-tier="complete" role="tab" aria-selected="true">
+                <span class="gv3-tier-radio" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.2L4.9 8.6L9.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="gv3-tier-level">COMPLETE</span>
+                <span class="gv3-tier-space">Garage Gym</span>
+                <strong class="gv3-tier-price" id="gv3TabPriceComplete">$2,098</strong>
+              </button>
+            </div>
+
+            <!-- Mobile-Only Setup Preview Image -->
+            <div class="gv3-mobile-media" aria-hidden="true">
+              <div class="gv3-discount-badge is-sm">
+                <span class="gv3-discount-num" id="gv3DiscountNumMob">19</span>
+                <span class="gv3-discount-unit"><span>%</span><span>OFF</span></span>
+              </div>
+              <img src="./assets/system-banner-pc.png" alt="" class="gv3-hero-img-mob" id="gv3HeroImgMob" />
+            </div>
+
+            <!-- Active Tier Details -->
+            <div class="gv3-detail-head">
+              <span class="gv3-detail-kicker" id="gv3DetailKicker">GARAGE GYM</span>
+              <h4 class="gv3-detail-title" id="gv3DetailTitle">Garage Gym Bundle — Complete Setup</h4>
+              <p class="gv3-detail-desc" id="gv3DetailDesc">The ultimate MERACH home studio combining commercial P16 strength and smart cardio in one unified system.</p>
+            </div>
+
+            <!-- 3-Column Specs Strip -->
+            <div class="gv3-specs-bar" aria-label="Setup specifications">
+              <div class="gv3-spec-cell">
+                <span class="gv3-spec-label">SPACE</span>
+                <strong class="gv3-spec-val" id="gv3SpecSpace">Garage / Studio</strong>
+              </div>
+              <div class="gv3-spec-cell">
+                <span class="gv3-spec-label">FOCUS</span>
+                <strong class="gv3-spec-val" id="gv3SpecFocus">Strength + Cardio</strong>
+              </div>
+              <div class="gv3-spec-cell">
+                <span class="gv3-spec-label">INCLUDES</span>
+                <strong class="gv3-spec-val" id="gv3SpecIncludes">4 Products + App</strong>
+              </div>
+            </div>
+
+            <!-- Kit / Variant Selector Dropdown -->
+            <div class="gv3-select-wrap">
+              <label for="gv3ConfigSelect" class="sr-only">Choose kit configuration</label>
+              <select id="gv3ConfigSelect" class="gv3-config-select" aria-label="Choose kit configuration">
+                <!-- Populated dynamically by script.js -->
+              </select>
+              <svg class="gv3-select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Pricing + Dual Actions -->
+            <div class="gv3-footer-action">
+              <div class="gv3-price-row">
+                <strong class="gv3-price-now" id="gv3PriceNow">$2,098</strong>
+                <span class="gv3-price-compare" id="gv3PriceCompare">$2,598</span>
+                <span class="gv3-save-tag" id="gv3SaveTag">Save $500</span>
+              </div>
+
+              <div class="gv3-cta-row">
+                <button type="button" class="gv3-btn gv3-btn-outline" id="gv3LearnMoreBtn">Learn More</button>
+                <button type="button" class="gv3-btn gv3-btn-primary" id="gv3AddToCartBtn">Add To Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== GOALS VARIANT 1: Interactive Goal Cards + Live Curated Product Shelf ========== -->
+      <div class="container goals-variant-panel" data-goals-panel="goals-v1">
+        <div class="gv1-wrap">
+          <!-- Step 1: 4 Visual Goal Selector Cards -->
+          <div class="gv1-selector-grid" role="tablist" aria-label="Select your primary fitness goal">
+            <button type="button" class="gv1-goal-tab is-active" data-goal="weight-loss" role="tab" aria-selected="true">
+              <div class="gv1-goal-thumb">
+                <img src="./assets/goal-weightloss.png" alt="" />
+                <span class="gv1-goal-pill">Most Popular</span>
+              </div>
+              <div class="gv1-goal-info">
+                <span class="gv1-goal-name">Weight Loss</span>
+                <span class="gv1-goal-sub">20-Min Fat Burn · Low Impact</span>
+              </div>
+            </button>
+
+            <button type="button" class="gv1-goal-tab" data-goal="recovery" role="tab" aria-selected="false">
+              <div class="gv1-goal-thumb">
+                <img src="./assets/moment-bedroom-3.jpg" alt="" />
+                <span class="gv1-goal-pill is-cyan">HSA/FSA ~30% Off</span>
+              </div>
+              <div class="gv1-goal-info">
+                <span class="gv1-goal-name">Recovery &amp; Rehab</span>
+                <span class="gv1-goal-sub">Joint-Friendly Mobility &amp; Relief</span>
+              </div>
+            </button>
+
+            <button type="button" class="gv1-goal-tab" data-goal="strength" role="tab" aria-selected="false">
+              <div class="gv1-goal-thumb">
+                <img src="./assets/moment-garage-3.jpg" alt="" />
+                <span class="gv1-goal-pill">P16 Flagship</span>
+              </div>
+              <div class="gv1-goal-info">
+                <span class="gv1-goal-name">Home Strength</span>
+                <span class="gv1-goal-sub">Cardio + Smith Rack Progression</span>
+              </div>
+            </button>
+
+            <button type="button" class="gv1-goal-tab" data-goal="endurance" role="tab" aria-selected="false">
+              <div class="gv1-goal-thumb">
+                <img src="./assets/moment-garage-1.jpg" alt="" />
+                <span class="gv1-goal-pill">86% Muscles</span>
+              </div>
+              <div class="gv1-goal-info">
+                <span class="gv1-goal-name">Cardio Endurance</span>
+                <span class="gv1-goal-sub">Stamina, Cadence &amp; Race Prep</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Step 2: Live Operational Recommendation Shelf -->
+          <div class="gv1-shelf" id="gv1Shelf">
+            <div class="gv1-shelf-head">
+              <div class="gv1-shelf-lead">
+                <span class="gv1-hook-badge" id="gv1HookBadge">Free MERACH App · 28-Day Fat-Burn Plan</span>
+                <h3 class="gv1-shelf-title" id="gv1ShelfTitle">Recommended For Weight Loss</h3>
+                <p class="gv1-shelf-desc" id="gv1ShelfDesc">High-efficiency, low-impact cardio machines designed to maximize calorie burn at home in just 20 minutes a day.</p>
+              </div>
+              <a href="#footer" class="btn-pill btn-dark" id="gv1ViewAllBtn">Explore Weight Loss Plan</a>
+            </div>
+
+            <div class="gv1-products-grid" id="gv1ProductsGrid">
+              <!-- Dynamically rendered by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== GOALS VARIANT 2: Goal × 3-Tier Home Gym Selector (Side-by-Side + Gift Box Reveal) ========== -->
+      <div class="container goals-variant-panel" data-goals-panel="goals-v2">
+        <div class="gv2-shell">
+          <!-- Left: Ultra-Simple Selector (Starts Unselected) -->
+          <div class="gv2-controls">
+            <div class="gv2-step-block">
+              <span class="gv2-step-kicker">01 · Choose Your Primary Goal</span>
+              <div class="gv2-goal-pills" role="tablist" aria-label="Choose fitness goal">
+                <button type="button" class="gv2-goal-chip" data-gv2-goal="weight-loss" role="tab" aria-selected="false">Weight Loss</button>
+                <button type="button" class="gv2-goal-chip" data-gv2-goal="recovery" role="tab" aria-selected="false">Recovery &amp; Rehab</button>
+                <button type="button" class="gv2-goal-chip" data-gv2-goal="strength" role="tab" aria-selected="false">Home Strength</button>
+              </div>
+            </div>
+
+            <div class="gv2-step-block">
+              <div class="gv2-budget-head">
+                <span class="gv2-step-kicker">02 · Set Your Budget Band</span>
+                <span class="gv2-budget-readout" id="gv2BudgetReadout">Drag To Match · Up To $450</span>
+              </div>
+              <div class="gv2-budget-card">
+                <input
+                  type="range"
+                  id="gv2BudgetSlider"
+                  class="gv2-budget-slider"
+                  min="150"
+                  max="2500"
+                  step="50"
+                  value="450"
+                  aria-label="Budget range slider"
+                />
+                <div class="gv2-budget-ticks" role="group" aria-label="Quick price bands">
+                  <button type="button" class="gv2-tick-btn" data-budget="350">$150–$350<span>Entry</span></button>
+                  <button type="button" class="gv2-tick-btn" data-budget="600">$350–$650<span>Cardio Set</span></button>
+                  <button type="button" class="gv2-tick-btn" data-budget="1999">$650–$1,999<span>P16 Solo</span></button>
+                  <button type="button" class="gv2-tick-btn" data-budget="2300">$2,000+<span>Pro Gym</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gv2-step-block">
+              <span class="gv2-step-kicker">03 · Or Pick Setup Tier Directly</span>
+              <div class="gv2-tier-list" role="tablist" aria-label="Choose setup tier">
+                <button type="button" class="gv2-tier-btn" data-gv2-tier="starter" role="tab" aria-selected="false">
+                  <div class="gv2-tier-top">
+                    <span class="gv2-tier-title">Starter · Single Machine</span>
+                    <span class="gv2-tier-tag">Light Daily Move</span>
+                  </div>
+                  <p class="gv2-tier-sub">One focused cardio or recovery essential with a clear reason to buy.</p>
+                </button>
+
+                <button type="button" class="gv2-tier-btn" data-gv2-tier="balanced" role="tab" aria-selected="false">
+                  <div class="gv2-tier-top">
+                    <span class="gv2-tier-title">Balanced · Cardio + Recovery Set</span>
+                    <span class="gv2-tier-tag is-cyan">Save $120 Bundle</span>
+                  </div>
+                  <p class="gv2-tier-sub">Pair daily calorie burn with post-workout muscle relief in one App.</p>
+                </button>
+
+                <button type="button" class="gv2-tier-btn" data-gv2-tier="pro" role="tab" aria-selected="false">
+                  <div class="gv2-tier-top">
+                    <span class="gv2-tier-title">Pro Home Gym · P16 + Cardio</span>
+                    <span class="gv2-tier-tag is-cyan">Save $300 Full Set</span>
+                  </div>
+                  <p class="gv2-tier-sub">Complete anaerobic + aerobic studio anchored by the MERACH P16 Smith Rack.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cardio Customizer Row (Revealed after selection) -->
+            <div class="gv2-step-block" id="gv2CardioSwapBlock" hidden>
+              <span class="gv2-step-kicker" id="gv2SwapLabel">Customize Your Cardio Pick</span>
+              <div class="gv2-swap-pills" id="gv2SwapPills">
+                <button type="button" class="gv2-swap-chip is-active" data-cardio="bike">S26 Bike</button>
+                <button type="button" class="gv2-swap-chip" data-cardio="walkingpad">UltraWalk W60</button>
+                <button type="button" class="gv2-swap-chip" data-cardio="rower">NovaRow 950</button>
+                <button type="button" class="gv2-swap-chip" data-cardio="treadmill">T12 Treadmill</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Mystery Gift Box (Default Unselected) -> Product / Bundle Reveal -->
+          <div class="gv2-result" id="gv2Result">
+            <!-- Unselected State: Sleek MERACH Mystery Gift Box -->
+            <div class="gv2-gift-stage" id="gv2GiftStage">
+              <div class="gv2-gift-aura" aria-hidden="true"></div>
+              <span class="gv2-gift-pill">Exclusive Bundle · Save Up To $300</span>
+
+              <div class="gv2-gift-box-wrap" aria-hidden="true">
+                <svg class="gv2-gift-svg" width="136" height="136" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="giftBody" x1="22" y1="54" x2="118" y2="124" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#222732"/>
+                      <stop offset="1" stop-color="#0B0D12"/>
+                    </linearGradient>
+                    <linearGradient id="giftLid" x1="16" y1="36" x2="124" y2="58" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2E3544"/>
+                      <stop offset="1" stop-color="#13161E"/>
+                    </linearGradient>
+                    <linearGradient id="giftRibbon" x1="70" y1="16" x2="70" y2="122" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#48D4FF"/>
+                      <stop offset="1" stop-color="#0094D6"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Soft Shadow -->
+                  <ellipse cx="70" cy="126" rx="44" ry="7" fill="rgba(0,0,0,0.12)"/>
+                  <!-- Box Body -->
+                  <rect x="24" y="56" width="92" height="66" rx="8" fill="url(#giftBody)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+                  <!-- Box Lid -->
+                  <rect x="18" y="38" width="104" height="22" rx="6" fill="url(#giftLid)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+                  <!-- Vertical Cyan Ribbon -->
+                  <rect x="61" y="38" width="18" height="84" fill="url(#giftRibbon)"/>
+                  <!-- Horizontal Cyan Ribbon -->
+                  <rect x="24" y="81" width="92" height="12" fill="url(#giftRibbon)" opacity="0.9"/>
+                  <!-- Luxury Bow Loops -->
+                  <path d="M70 38C56 38 42 29 45 19C48 11 62 17 70 34C78 17 92 11 95 19C98 29 84 38 70 38Z" fill="url(#giftRibbon)"/>
+                  <circle cx="70" cy="36" r="6" fill="#FFFFFF"/>
+                  <!-- Sparkle Stars -->
+                  <path d="M114 20L116 26L122 28L116 30L114 36L112 30L106 28L112 26L114 20Z" fill="#14C3FF"/>
+                  <path d="M24 24L25.5 28L29.5 29.5L25.5 31L24 35L22.5 31L18.5 29.5L22.5 28L24 24Z" fill="#14C3FF" opacity="0.7"/>
+                </svg>
+              </div>
+
+              <h3 class="gv2-gift-title">Unwrap Your Custom Home Setup</h3>
+              <p class="gv2-gift-desc">Select your training goal or setup tier on the left to instantly unlock your matched MERACH machine, bundle savings, and free App plan.</p>
+              <div class="gv2-gift-hints">
+                <span>← Pick Weight Loss / Recovery / Strength</span>
+                <span>1-Click Instant Match</span>
+              </div>
+            </div>
+
+            <!-- Selected State: Revealed Product / Bundle -->
+            <div class="gv2-revealed-content" id="gv2RevealedContent" hidden>
+              <div class="gv2-result-head">
+                <div>
+                  <span class="gv2-result-badge" id="gv2ResultBadge">Weight Loss · Starter Pick</span>
+                  <h3 class="gv2-result-title" id="gv2ResultTitle">S26 Aura Exercise Bike</h3>
+                </div>
+                <div class="gv2-result-head-right">
+                  <div class="gv2-price-box">
+                    <span class="gv2-price-compare" id="gv2PriceCompare" hidden></span>
+                    <strong class="gv2-price-now" id="gv2PriceNow">$399</strong>
+                    <span class="gv2-save-pill" id="gv2SavePill" hidden>Save $120</span>
+                  </div>
+                  <button type="button" class="gv2-reset-gift-btn" id="gv2ResetGiftBtn">↺ Reset</button>
+                </div>
+              </div>
+
+              <div class="gv2-visual-kit" id="gv2VisualKit">
+                <!-- Rendered dynamically: 1 hero card or 2 paired cards (P16 + Cardio) -->
+              </div>
+
+              <div class="gv2-why-strip">
+                <span class="gv2-why-label">Why One MERACH System</span>
+                <div class="gv2-why-chips" id="gv2WhyChips">
+                  <span>1 Free MERACH App For All Data</span>
+                  <span>Unified 2-Year Warranty</span>
+                  <span>HSA/FSA Eligible</span>
+                </div>
+              </div>
+
+              <div class="gv2-result-footer">
+                <p class="gv2-result-reason" id="gv2ResultReason">High-intensity magnetic resistance tailored for quiet, joint-safe home fat burn.</p>
+                <a href="#footer" class="btn-pill btn-dark gv2-cta-btn" id="gv2CtaBtn">Shop This Setup</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== GOALS ORIGINAL: Static 3-Card Grid ========== -->
+      <div class="goals-scroll-wrap goals-variant-panel" data-goals-panel="goals-orig">
+        <div class="goals-grid">
+          <!-- Card 1: Competition Training -->
+          <article class="goal-card goal-card-competition">
+            <div class="goal-card-media">
+              <div class="goal-img-desktop-wrap goal-img-competition">
+                <img src="./assets/goal-competition.png" alt="NovaRow 950 Water Rower" class="crop-goal-competition" />
+              </div>
+              <div class="goal-img-mobile-wrap" aria-hidden="true">
+                <img src="./assets/goal-mobile-bg.png" alt="" class="goal-mobile-bg-img" />
+              </div>
+              <div class="goal-mobile-grad-top" aria-hidden="true"></div>
+              <div class="goal-mobile-grad-bottom" aria-hidden="true"></div>
+              <span class="goal-tag goal-tag-dark-desktop">Competition Training</span>
+            </div>
+            <div class="goal-card-content">
+              <div class="goal-card-copy">
+                <h3 class="goal-product-name">NovaRow 950 Water Rower</h3>
+                <p class="goal-product-desc">In just 20 minutes, you’ll engage over 86% of your muscles for a powerful, studio-quality workout right at home.</p>
+              </div>
+              <a href="#footer" class="btn-pill btn-dark goal-shop-btn">Shop Now</a>
+            </div>
+          </article>
+
+          <!-- Card 2: Weight Loss -->
+          <article class="goal-card goal-card-weightloss">
+            <div class="goal-card-media">
+              <div class="goal-img-desktop-wrap goal-img-weightloss">
+                <img src="./assets/goal-weightloss.png" alt="S26 Aura Exercise Bike" class="crop-goal-weightloss" />
+              </div>
+              <div class="goal-img-mobile-wrap" aria-hidden="true">
+                <img src="./assets/goal-mobile-bg.png" alt="" class="goal-mobile-bg-img" />
+              </div>
+              <div class="goal-mobile-grad-top" aria-hidden="true"></div>
+              <div class="goal-mobile-grad-bottom" aria-hidden="true"></div>
+              <span class="goal-tag">Weight Loss</span>
+            </div>
+            <div class="goal-card-content">
+              <div class="goal-card-copy">
+                <h3 class="goal-product-name">S26 Aura Exercise Bike</h3>
+                <p class="goal-product-desc">Designed for high-intensity intervals that maximize calorie burn and metabolic drive.</p>
+              </div>
+              <a href="#footer" class="btn-pill btn-dark goal-shop-btn">Shop Now</a>
+            </div>
+          </article>
+
+          <!-- Card 3: Strength Training -->
+          <article class="goal-card goal-card-strength">
+            <div class="goal-card-media">
+              <div class="goal-img-desktop-wrap goal-img-strength">
+                <img src="./assets/goal-strength.png" alt="UltraWalk W60 Plus" class="crop-goal-strength" />
+              </div>
+              <div class="goal-img-mobile-wrap" aria-hidden="true">
+                <img src="./assets/goal-mobile-bg.png" alt="" class="goal-mobile-bg-img" />
+              </div>
+              <div class="goal-mobile-grad-top" aria-hidden="true"></div>
+              <div class="goal-mobile-grad-bottom" aria-hidden="true"></div>
+              <span class="goal-tag">Strength Training</span>
+            </div>
+            <div class="goal-card-content">
+              <div class="goal-card-copy">
+                <h3 class="goal-product-name">UltraWalk W60 Plus</h3>
+                <p class="goal-product-desc">Engineered to maximize target muscle fatigue and growth by eliminating balance demands.</p>
+              </div>
+              <a href="#footer" class="btn-pill btn-dark goal-shop-btn">Shop Now</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 MOMENTS IN YOUR DAY ==================== -->
+    <section class="section-moments" id="moments" aria-labelledby="momentsHeading">
+      <div class="container">
+        <div class="section-header section-header-moments">
+          <h2 class="section-title" id="momentsHeading">Equipment for Moments In Your Day</h2>
+          <div class="tab-switcher" data-tabs="moments">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="garage">Garage</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bedroom">Bedroom</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="living-room">Living Room</button>
+            </div>
+            <div class="tab-track">
+              <div class="tab-active-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="moments-viewport" id="momentsViewport">
+        <div class="moments-track" id="momentsTrack">
+          <!-- Moment Card 1 -->
+          <article class="moment-card" data-space="garage">
+            <div class="moment-media">
+              <div class="moment-img-wrap moment-img-1">
+                <img src="./assets/moment-garage-1.jpg" alt="Morning Wake-up in Garage Gym" class="moment-img" />
+              </div>
+              <div class="moment-mobile-grad" aria-hidden="true"></div>
+            </div>
+            <div class="moment-body">
+              <div class="moment-text">
+                <h3 class="moment-title">Morning Wake-up</h3>
+                <p class="moment-desc">Kickstart the day with a full-body rowing session in your garage studio.</p>
+              </div>
+              <a href="#guidance" class="btn-pill btn-dark moment-cta">
+                <span class="label-desktop">Learn More</span>
+                <span class="label-mobile">Shop Now</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Moment Card 2 -->
+          <article class="moment-card" data-space="garage">
+            <div class="moment-media">
+              <div class="moment-img-wrap moment-img-2">
+                <img src="./assets/moment-garage-2.jpg" alt="After-work Reset in Garage Gym" class="moment-img" />
+              </div>
+              <div class="moment-mobile-grad" aria-hidden="true"></div>
+            </div>
+            <div class="moment-body">
+              <div class="moment-text">
+                <h3 class="moment-title">After-work Reset</h3>
+                <p class="moment-desc">Shake off the day with high-intensity treadmill intervals on cushioned decks.</p>
+              </div>
+              <a href="#guidance" class="btn-pill btn-dark moment-cta">
+                <span class="label-desktop">Learn More</span>
+                <span class="label-mobile">Shop Now</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Moment Card 3 -->
+          <article class="moment-card" data-space="garage">
+            <div class="moment-media">
+              <div class="moment-img-wrap moment-img-2">
+                <img src="./assets/moment-garage-3.jpg" alt="Weekend Strength in Garage Gym" class="moment-img" />
+              </div>
+              <div class="moment-mobile-grad" aria-hidden="true"></div>
+            </div>
+            <div class="moment-body">
+              <div class="moment-text">
+                <h3 class="moment-title">Weekend Strength</h3>
+                <p class="moment-desc">Build real power with heavy-duty compound lifts on your home Smith rack.</p>
+              </div>
+              <a href="#guidance" class="btn-pill btn-dark moment-cta">
+                <span class="label-desktop">Learn More</span>
+                <span class="label-mobile">Shop Now</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container carousel-controls-wrap">
+        <div class="carousel-controls">
+          <div class="carousel-progress-track">
+            <div class="carousel-progress-indicator" id="momentsProgress"></div>
+          </div>
+          <div class="carousel-nav-btns">
+            <button type="button" class="carousel-circle-btn is-muted" id="momentsPrevBtn" aria-label="Previous moment">
+              <span class="flip-x">
+                <img src="./assets/carousel-arrow-gray.svg" alt="" width="20" height="20" class="arrow-muted" />
+                <img src="./assets/carousel-arrow-black.svg" alt="" width="20" height="20" class="arrow-active" />
+              </span>
+            </button>
+            <button type="button" class="carousel-circle-btn" id="momentsNextBtn" aria-label="Next moment">
+              <img src="./assets/carousel-arrow-gray.svg" alt="" width="20" height="20" class="arrow-muted" />
+              <img src="./assets/carousel-arrow-black.svg" alt="" width="20" height="20" class="arrow-active" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 SUPPORT ==================== -->
+    <section class="section-support" id="support" aria-labelledby="supportHeading">
+      <div class="container">
+        <h2 class="section-title support-heading" id="supportHeading">Support that Moves with You</h2>
+        <div class="support-grid">
+          <div class="support-card">
+            <img src="./assets/support-financing.svg" alt="" width="64" height="64" class="support-icon" />
+            <p class="support-label">0% APR Financing</p>
+          </div>
+          <div class="support-card">
+            <img src="./assets/support-hsa.svg" alt="" width="64" height="64" class="support-icon" />
+            <p class="support-label">HSA/FSA Eligible</p>
+          </div>
+          <div class="support-card">
+            <img src="./assets/support-returns.svg" alt="" width="64" height="64" class="support-icon" />
+            <p class="support-label">30-Day Returns</p>
+          </div>
+          <div class="support-card">
+            <img src="./assets/support-warranty.svg" alt="" width="64" height="64" class="support-icon" />
+            <p class="support-label">2-Year Warranty</p>
+          </div>
+          <div class="support-card">
+            <img src="./assets/support-lifetime.svg" alt="" width="64" height="64" class="support-icon" />
+            <p class="support-label">Lifetime Support</p>
+          </div>
+          <div class="support-card">
+            <img src="./assets/support-app.svg" alt="" width="64" height="64" class="support-icon" />
+            <p class="support-label">Free MERACH App</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07 AWARDS ==================== -->
+    <section class="section-awards" id="awards" aria-label="Design Awards">
+      <!-- Desktop Marquee -->
+      <div class="container awards-desktop-wrap">
+        <div class="awards-marquee">
+          <div class="awards-track">
+            <!-- Group 1 (6 items = 2 full cycles) -->
+            <div class="awards-group">
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-reddot-frame">
+                    <img src="./assets/award-reddot.png" alt="Red Dot Design Award" class="crop-award-reddot" />
+                  </div>
+                </div>
+                <p class="award-title">Red Dot Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-gooddesign-frame">
+                    <img src="./assets/award-gooddesign.svg" alt="Good Design Award" width="80.0206" height="80" />
+                  </div>
+                </div>
+                <p class="award-title">Good Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-idea-frame">
+                    <img src="./assets/award-idea.png" alt="IDEA Award" class="crop-award-idea" />
+                  </div>
+                </div>
+                <p class="award-title">IDEA Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-reddot-frame">
+                    <img src="./assets/award-reddot.png" alt="Red Dot Design Award" class="crop-award-reddot" />
+                  </div>
+                </div>
+                <p class="award-title">Red Dot Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-gooddesign-frame">
+                    <img src="./assets/award-gooddesign.svg" alt="Good Design Award" width="80.0206" height="80" />
+                  </div>
+                </div>
+                <p class="award-title">Good Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-idea-frame">
+                    <img src="./assets/award-idea.png" alt="IDEA Award" class="crop-award-idea" />
+                  </div>
+                </div>
+                <p class="award-title">IDEA Award</p>
+              </div>
+            </div>
+            <!-- Group 2 (seamless duplicate for infinite right-to-left loop) -->
+            <div class="awards-group" aria-hidden="true">
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-reddot-frame">
+                    <img src="./assets/award-reddot.png" alt="" class="crop-award-reddot" />
+                  </div>
+                </div>
+                <p class="award-title">Red Dot Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-gooddesign-frame">
+                    <img src="./assets/award-gooddesign.svg" alt="" width="80.0206" height="80" />
+                  </div>
+                </div>
+                <p class="award-title">Good Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-idea-frame">
+                    <img src="./assets/award-idea.png" alt="" class="crop-award-idea" />
+                  </div>
+                </div>
+                <p class="award-title">IDEA Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-reddot-frame">
+                    <img src="./assets/award-reddot.png" alt="" class="crop-award-reddot" />
+                  </div>
+                </div>
+                <p class="award-title">Red Dot Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-gooddesign-frame">
+                    <img src="./assets/award-gooddesign.svg" alt="" width="80.0206" height="80" />
+                  </div>
+                </div>
+                <p class="award-title">Good Design Award</p>
+              </div>
+              <div class="award-item">
+                <div class="award-icon-box">
+                  <div class="award-idea-frame">
+                    <img src="./assets/award-idea.png" alt="" class="crop-award-idea" />
+                  </div>
+                </div>
+                <p class="award-title">IDEA Award</p>
+              </div>
+            </div>
+          </div>
+          <div class="awards-fade-left" aria-hidden="true"></div>
+          <div class="awards-fade-right" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Mobile 2-Column Grid -->
+      <div class="awards-mobile-grid">
+        <div class="award-mobile-item">
+          <div class="award-icon-box">
+            <div class="award-gooddesign-frame">
+              <img src="./assets/award-gooddesign.svg" alt="Good Design Award" width="80.0206" height="80" />
+            </div>
+          </div>
+          <p class="award-title">Good Design Award</p>
+        </div>
+        <div class="award-mobile-item">
+          <div class="award-icon-box">
+            <div class="award-idea-frame">
+              <img src="./assets/award-idea.png" alt="IDEA Award" class="crop-award-idea" />
+            </div>
+          </div>
+          <p class="award-title">IDEA Award</p>
+        </div>
+        <div class="award-mobile-item">
+          <div class="award-icon-box">
+            <div class="award-reddot-frame">
+              <img src="./assets/award-reddot.png" alt="Red Dot Design Award" class="crop-award-reddot" />
+            </div>
+          </div>
+          <p class="award-title">Red Dot Design Award</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08 VOICE FROM REAL WORLD ==================== -->
+    <section class="section-reviews" id="reviews" aria-labelledby="reviewsHeading">
+      <div class="container">
+        <div class="section-header section-header-reviews">
+          <h2 class="section-title" id="reviewsHeading">Voice from Real World</h2>
+          <div class="tab-switcher" data-tabs="reviews">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="influencers">Influencers</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="consumers">Consumers</button>
+            </div>
+            <div class="tab-track">
+              <div class="tab-active-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-viewport" id="reviewsViewport">
+        <div class="reviews-track" id="reviewsTrack">
+          <!-- Review Card 1: Liam (Desktop Left Peek) -->
+          <article class="review-card review-card-liam review-card-desktop-edge" data-reviewer="Liam Wilson">
+            <div class="review-media-stage">
+              <div class="review-bg-wrap review-bg-liam">
+                <img src="./assets/review-liam-bg.png" alt="" class="review-bg-img" />
+                <div class="review-bg-liam-grad"></div>
+              </div>
+              <div class="review-grad-top" aria-hidden="true"></div>
+              <div class="review-grad-bottom" aria-hidden="true"></div>
+              <div class="review-card-header">
+                <div class="reviewer-meta">
+                  <div class="reviewer-avatar avatar-liam">
+                    <img src="./assets/review-liam-avatar.png" alt="Liam Wilson" />
+                  </div>
+                  <div class="reviewer-info">
+                    <p class="reviewer-name is-semibold">Liam Wilson</p>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="play-btn" aria-label="Play Liam Wilson review video" data-play-reviewer="Liam Wilson" data-play-quote="With MERACH, staying active fits effortlessly into my home training schedule. No need to rush to the gym or wait for equipment.">
+                  <span class="play-icon-wrap flip-x">
+                    <img src="./assets/icon-play.svg" alt="" width="21.25" height="21.25" />
+                  </span>
+                </button>
+              </div>
+              <p class="review-quote">“With MERACH, staying active fits effortlessly into my home training schedule. No need to rush to the gym or wait for equipment.”</p>
+            </div>
+            <a href="#system-showcase" class="review-product-bar">
+              <div class="review-product-thumb">
+                <img src="./assets/cat-strength.jpg" alt="MERACH P16 Strength System" />
+              </div>
+              <div class="review-product-copy">
+                <h4 class="review-product-title">MERACH P16 Strength System</h4>
+                <p class="review-product-desc">Commercial 11-gauge Smith rack with dual 180° pulley towers for full-body home strength progression and safe solo lifting.</p>
+              </div>
+              <span class="review-product-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </article>
+
+          <!-- Review Card 2: Ethan Carter -->
+          <article class="review-card review-card-ethan" data-reviewer="Ethan Carter">
+            <div class="review-media-stage">
+              <div class="review-bg-wrap review-bg-ethan">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./assets/review-ethan-bg-mobile.png" />
+                  <img src="./assets/review-ethan-bg.png" alt="" class="review-bg-img" />
+                </picture>
+              </div>
+              <div class="review-grad-top" aria-hidden="true"></div>
+              <div class="review-grad-bottom review-grad-bottom-mobile" aria-hidden="true"></div>
+              <div class="review-card-header">
+                <div class="reviewer-meta">
+                  <div class="reviewer-avatar avatar-ethan">
+                    <img src="./assets/review-ethan-avatar.png" alt="Ethan Carter" />
+                  </div>
+                  <div class="reviewer-info">
+                    <p class="reviewer-name">Ethan Carter</p>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="play-btn" aria-label="Play Ethan Carter review video" data-play-reviewer="Ethan Carter" data-play-quote="“With MERACH, staying active feels like a natural part of being at home. Even on busy days, I can make time to move. No need to rush to the gym or fight for equipment slots.”">
+                  <span class="play-icon-wrap flip-x">
+                    <img src="./assets/icon-play.svg" alt="" width="21.25" height="21.25" />
+                  </span>
+                </button>
+              </div>
+              <p class="review-quote review-quote-hang">“With MERACH, staying active feels like a natural part of being at home. Even on busy days, I can make time to move. No need to rush to the gym or fight for equipment slots.”</p>
+            </div>
+            <a href="#training-goals" class="review-product-bar">
+              <div class="review-product-thumb">
+                <img src="./assets/cat-rowers.png" alt="NovaRow 950 Water Rower" />
+              </div>
+              <div class="review-product-copy">
+                <h4 class="review-product-title">NovaRow 950 Water Rower</h4>
+                <p class="review-product-desc">Solid wood water rower engaging 86% of muscles in 20 minutes with smooth natural resistance and live MERACH App telemetry.</p>
+              </div>
+              <span class="review-product-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </article>
+
+          <!-- Review Card 3: Sophia Harris -->
+          <article class="review-card review-card-sophia" data-reviewer="Sophia Harris">
+            <div class="review-media-stage">
+              <div class="review-bg-wrap review-bg-sophia">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./assets/review-ethan-bg-mobile.png" />
+                  <img src="./assets/review-sophia-bg.png" alt="" class="review-bg-img" />
+                </picture>
+              </div>
+              <div class="review-grad-top" aria-hidden="true"></div>
+              <div class="review-grad-bottom review-grad-bottom-mobile" aria-hidden="true"></div>
+              <div class="review-card-header">
+                <div class="reviewer-meta">
+                  <div class="reviewer-avatar avatar-sophia">
+                    <img src="./assets/review-sophia-avatar.png" alt="Sophia Harris" />
+                  </div>
+                  <div class="reviewer-info">
+                    <p class="reviewer-name">Sophia Harris</p>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="play-btn" aria-label="Play Sophia Harris review video" data-play-reviewer="Sophia Harris" data-play-quote="“MERACH makes it easier to keep moving, even on my busiest days. I can fit in a quick session before work or unwind with some exercise in the evening.”">
+                  <span class="play-icon-wrap flip-x">
+                    <img src="./assets/icon-play.svg" alt="" width="21.25" height="21.25" />
+                  </span>
+                </button>
+              </div>
+              <p class="review-quote review-quote-hang">“MERACH makes it easier to keep moving, even on my busiest days. I can fit in a quick session before work or unwind with some exercise in the evening.”</p>
+            </div>
+            <a href="#training-goals" class="review-product-bar">
+              <div class="review-product-thumb">
+                <img src="./assets/cat-walkingpad.png" alt="UltraWalk W60 Plus" />
+              </div>
+              <div class="review-product-copy">
+                <h4 class="review-product-title">UltraWalk W60 Plus</h4>
+                <p class="review-product-desc">Whisper-quiet cushioned walking pad built for effortless daily steps under your desk or in the living room anytime.</p>
+              </div>
+              <span class="review-product-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </article>
+
+          <!-- Review Card 4: Olivia Bennett -->
+          <article class="review-card review-card-olivia" data-reviewer="Olivia Bennett">
+            <div class="review-media-stage">
+              <div class="review-bg-wrap review-bg-olivia">
+                <img src="./assets/review-olivia-bg.png" alt="" class="review-bg-img" />
+              </div>
+              <div class="review-grad-top" aria-hidden="true"></div>
+              <div class="review-grad-bottom review-grad-bottom-mobile" aria-hidden="true"></div>
+              <div class="review-card-header">
+                <div class="reviewer-meta">
+                  <div class="reviewer-avatar avatar-olivia">
+                    <img src="./assets/review-olivia-bg.png" alt="Olivia Bennett" />
+                  </div>
+                  <div class="reviewer-info">
+                    <p class="reviewer-name">Olivia Bennett</p>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="play-btn" aria-label="Play Olivia Bennett review video" data-play-reviewer="Olivia Bennett" data-play-quote="“Since bringing MERACH home, exercise has become a regular part of my routine. Whenever I have a little free time, I can get moving in a space where I feel comfortable.”">
+                  <span class="play-icon-wrap flip-x">
+                    <img src="./assets/icon-play.svg" alt="" width="21.25" height="21.25" />
+                  </span>
+                </button>
+              </div>
+              <p class="review-quote review-quote-hang">“Since bringing MERACH home, exercise has become a regular part of my routine. Whenever I have a little free time, I can get moving in a space where I feel comfortable.”</p>
+            </div>
+            <a href="#training-goals" class="review-product-bar">
+              <div class="review-product-thumb">
+                <img src="./assets/cat-bikes.png" alt="S26 Aura Exercise Bike" />
+              </div>
+              <div class="review-product-copy">
+                <h4 class="review-product-title">S26 Aura Exercise Bike</h4>
+                <p class="review-product-desc">Auto-adjusting magnetic spin bike designed for joint-safe HIIT calorie burn with free guided indoor cycling classes.</p>
+              </div>
+              <span class="review-product-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </article>
+
+          <!-- Review Card 5: Liam (Desktop Right Peek) -->
+          <article class="review-card review-card-liam review-card-desktop-edge" data-reviewer="Liam Wilson">
+            <div class="review-media-stage">
+              <div class="review-bg-wrap review-bg-liam">
+                <img src="./assets/review-liam-bg.png" alt="" class="review-bg-img" />
+                <div class="review-bg-liam-grad"></div>
+              </div>
+              <div class="review-grad-top" aria-hidden="true"></div>
+              <div class="review-grad-bottom" aria-hidden="true"></div>
+              <div class="review-card-header">
+                <div class="reviewer-meta">
+                  <div class="reviewer-avatar avatar-liam">
+                    <img src="./assets/review-liam-avatar.png" alt="Liam Wilson" />
+                  </div>
+                  <div class="reviewer-info">
+                    <p class="reviewer-name">Liam Wilson</p>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                      <img src="./assets/icon-star.svg" alt="" width="13.1411" height="12.5474" class="star-icon" />
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="play-btn" aria-label="Play Liam Wilson review video" data-play-reviewer="Liam Wilson" data-play-quote="“No need to rush to the gym or fight for equipment slots. Every workout starts right on time in my own home studio.”">
+                  <span class="play-icon-wrap flip-x">
+                    <img src="./assets/icon-play.svg" alt="" width="21.25" height="21.25" />
+                  </span>
+                </button>
+              </div>
+              <p class="review-quote">“No need to rush to the gym or fight for equipment slots. Every workout starts right on time in my own home studio.”</p>
+            </div>
+            <a href="#training-goals" class="review-product-bar">
+              <div class="review-product-thumb">
+                <img src="./assets/cat-treadmills.png" alt="MERACH T12 Treadmill" />
+              </div>
+              <div class="review-product-copy">
+                <h4 class="review-product-title">MERACH T12 Treadmill</h4>
+                <p class="review-product-desc">Auto-incline cushioned folding treadmill delivering studio-grade interval running right at home with whisper-quiet drive.</p>
+              </div>
+              <span class="review-product-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 09 SMART CONNECTIVITY ==================== -->
+    <section class="section-app" id="smart-connectivity" aria-labelledby="appHeading">
+      <div class="container app-container">
+        <div class="section-header section-header-app">
+          <h2 class="section-title" id="appHeading">Smart Connectivity</h2>
+          <a href="#footer" class="btn-pill btn-dark btn-lg app-explore-btn">Explore Our &nbsp;App</a>
+        </div>
+        <div class="app-showcase-wrap">
+          <img src="./assets/app-showcase.png" alt="MERACH App Smart Connectivity screens" class="app-showcase-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10 LEADING THE FUTURE ==================== -->
+    <section class="section-future" id="leading-future" aria-labelledby="futureHeading">
+      <div class="future-bg-wrap" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 767px)" srcset="./assets/future-bg-mobile.png" />
+          <img src="./assets/future-bg-pc.png" alt="" class="future-bg-img" />
+        </picture>
+      </div>
+      <div class="future-overlay-left" aria-hidden="true"></div>
+      <div class="future-overlay-right" aria-hidden="true"></div>
+      <div class="future-overlay-mobile-top" aria-hidden="true"></div>
+
+      <div class="container future-inner">
+        <div class="future-header">
+          <div class="future-text">
+            <h2 class="future-title" id="futureHeading">Leading the Future</h2>
+            <p class="future-desc">Powered by AI, intelligent motion algorithms, and AR, MERACH delivers science-based fitness and health solutions for every home.</p>
+          </div>
+          <a href="#footer" class="btn-pill btn-white btn-lg future-btn">About Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10.5 GROUP DISCOUNT ==================== -->
+    <section class="section-group-discount" id="group-discount" aria-labelledby="groupDiscountHeading">
+      <div class="container">
+        <div class="section-header section-header-group">
+          <div class="title-group">
+            <h2 class="section-title" id="groupDiscountHeading">Group Discount</h2>
+            <p class="section-subtitle">We make the best home gym fitness in the world — with exclusive verified savings for those who serve, teach, heal, and learn.</p>
+          </div>
+          <button type="button" class="link-cyan gd-learn-btn" id="gdLearnMoreBtn">
+            <span>Learn More</span>
+            <img src="./assets/icon-right-cyan.svg?v=2" alt="" width="18" height="18" class="icon-right-cyan" />
+          </button>
+        </div>
+      </div>
+
+      <div class="gd-viewport" id="gdViewport">
+        <div class="gd-track" id="gdTrack">
+          <button type="button" class="gd-card" data-gd-group="First Responders" data-gd-sub="Police, Fire and EMT">
+            <img src="./assets/group-responders.jpg" alt="First Responders — Police, Fire and EMT" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">First Responders</h3>
+              <p class="gd-card-sub">Police, Fire and EMT</p>
+            </div>
+          </button>
+
+          <button type="button" class="gd-card" data-gd-group="Military and Veterans" data-gd-sub="Active Duty, Veterans &amp; Retirees">
+            <img src="./assets/group-military.jpg" alt="Military and Veterans — Active Duty, Veterans and Retirees" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">Military and Veterans</h3>
+              <p class="gd-card-sub">Active Duty, Veterans &amp; Retirees</p>
+            </div>
+          </button>
+
+          <button type="button" class="gd-card" data-gd-group="Students" data-gd-sub="University Students">
+            <img src="./assets/group-students.jpg" alt="Students — University Students" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">Students</h3>
+              <p class="gd-card-sub">University Students</p>
+            </div>
+          </button>
+
+          <button type="button" class="gd-card" data-gd-group="Healthcare Workers" data-gd-sub="Doctors, Nurses &amp; Staff">
+            <img src="./assets/group-healthcare.jpg" alt="Healthcare Workers — Doctors, Nurses and Staff" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">Healthcare Workers</h3>
+              <p class="gd-card-sub">Doctors, Nurses &amp; Staff</p>
+            </div>
+          </button>
+
+          <button type="button" class="gd-card" data-gd-group="Teachers" data-gd-sub="Pre-K, K-12 and Professors">
+            <img src="./assets/group-teachers.jpg" alt="Teachers — Pre-K, K-12 and Professors" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">Teachers</h3>
+              <p class="gd-card-sub">Pre-K, K-12 and Professors</p>
+            </div>
+          </button>
+
+          <button type="button" class="gd-card" data-gd-group="Government Employees" data-gd-sub="Federal and Local">
+            <img src="./assets/group-government.jpg" alt="Government Employees — Federal and Local" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">Government Employees</h3>
+              <p class="gd-card-sub">Federal and Local</p>
+            </div>
+          </button>
+
+          <button type="button" class="gd-card" data-gd-group="Senior Citizens (60+)" data-gd-sub="Verified Seniors Aged 60+">
+            <img src="./assets/group-seniors.jpg" alt="Senior Citizens (60+)" class="gd-card-img" loading="lazy" />
+            <div class="gd-card-scrim" aria-hidden="true"></div>
+            <div class="gd-card-copy">
+              <h3 class="gd-card-title">Senior Citizens (60+)</h3>
+              <p class="gd-card-sub">Verified Seniors Aged 60+</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="container carousel-controls-wrap">
+        <div class="carousel-controls">
+          <div class="carousel-progress-track">
+            <div class="carousel-progress-indicator" id="gdProgress"></div>
+          </div>
+          <div class="carousel-nav-btns">
+            <button type="button" class="carousel-circle-btn is-muted" id="gdPrevBtn" aria-label="Previous group discount">
+              <span class="flip-x">
+                <img src="./assets/carousel-arrow-gray.svg" alt="" width="20" height="20" class="arrow-muted" />
+                <img src="./assets/carousel-arrow-black.svg" alt="" width="20" height="20" class="arrow-active" />
+              </span>
+            </button>
+            <button type="button" class="carousel-circle-btn" id="gdNextBtn" aria-label="Next group discount">
+              <img src="./assets/carousel-arrow-gray.svg" alt="" width="20" height="20" class="arrow-muted" />
+              <img src="./assets/carousel-arrow-black.svg" alt="" width="20" height="20" class="arrow-active" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11 FIND GUIDANCE FOR YOUR GOALS ==================== -->
+    <section class="section-guidance" id="guidance" aria-labelledby="guidanceHeading">
+      <div class="container">
+        <div class="section-header section-header-guidance">
+          <h2 class="section-title" id="guidanceHeading">Find Guidance for Your Goals</h2>
+          <div class="tab-switcher tab-switcher-scrollable" data-tabs="guidance">
+            <div class="tab-list" role="tablist">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="all">All Blogs</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="getting-started">Getting Started</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="equipment">Equipment</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="training">Training</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="space">Space</button>
+            </div>
+            <div class="tab-track">
+              <div class="tab-active-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guidance-viewport" id="guidanceViewport">
+        <div class="guidance-track" id="guidanceTrack">
+          <!-- Blog Card 1 (Featured) -->
+          <article class="blog-card blog-card-featured" data-blog-category="equipment">
+            <div class="blog-media">
+              <div class="blog-img-wrap blog-img-1">
+                <img src="./assets/blog-1.png" alt="Find the Right Equipment" class="blog-img" />
+              </div>
+              <div class="blog-mobile-grad" aria-hidden="true"></div>
+              <span class="featured-badge">Featured Blogs</span>
+            </div>
+            <div class="blog-body">
+              <h3 class="blog-title">Find the Right Equipment</h3>
+              <button type="button" class="btn-pill btn-dark btn-sm blog-read-btn" data-guide-title="Find the Right Equipment" data-guide-summary="Match your floor space, training intensity, and noise requirements with the ideal MERACH treadmill, walking pad, rower, or exercise bike.">Read Guide</button>
+            </div>
+          </article>
+
+          <!-- Blog Card 2 -->
+          <article class="blog-card" data-blog-category="space">
+            <div class="blog-media">
+              <div class="blog-img-wrap blog-img-2">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./assets/blog-1.png" />
+                  <img src="./assets/blog-2.png" alt="Plan your training space" class="blog-img" />
+                </picture>
+              </div>
+              <div class="blog-mobile-grad" aria-hidden="true"></div>
+            </div>
+            <div class="blog-body">
+              <h3 class="blog-title">
+                <span class="label-desktop">Plan your training space</span>
+                <span class="label-mobile">Find the Right Equipment</span>
+              </h3>
+              <button type="button" class="btn-pill btn-dark btn-sm blog-read-btn" data-guide-title="Plan your training space" data-guide-summary="Learn how to lay out a serene, sunlit home fitness corner with smart vertical storage and vibration-damping floor mats.">Read Guide</button>
+            </div>
+          </article>
+
+          <!-- Blog Card 3 -->
+          <article class="blog-card" data-blog-category="training">
+            <div class="blog-media">
+              <div class="blog-img-wrap blog-img-3">
+                <img src="./assets/blog-3.png" alt="Build a Routine at Home" class="blog-img" />
+              </div>
+              <div class="blog-mobile-grad" aria-hidden="true"></div>
+            </div>
+            <div class="blog-body">
+              <h3 class="blog-title">Build a Routine at Home</h3>
+              <button type="button" class="btn-pill btn-dark btn-sm blog-read-btn" data-guide-title="Build a Routine at Home" data-guide-summary="Discover science-backed 20-minute weekly templates combining rowing endurance, interval cycling, and progressive strength.">Read Guide</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container carousel-controls-wrap">
+        <div class="carousel-controls">
+          <div class="carousel-progress-track">
+            <div class="carousel-progress-indicator" id="guidanceProgress"></div>
+          </div>
+          <div class="carousel-nav-btns">
+            <button type="button" class="carousel-circle-btn is-muted" id="guidancePrevBtn" aria-label="Previous guide">
+              <span class="flip-x">
+                <img src="./assets/carousel-arrow-gray.svg" alt="" width="20" height="20" class="arrow-muted" />
+                <img src="./assets/carousel-arrow-black.svg" alt="" width="20" height="20" class="arrow-active" />
+              </span>
+            </button>
+            <button type="button" class="carousel-circle-btn" id="guidanceNextBtn" aria-label="Next guide">
+              <img src="./assets/carousel-arrow-gray.svg" alt="" width="20" height="20" class="arrow-muted" />
+              <img src="./assets/carousel-arrow-black.svg" alt="" width="20" height="20" class="arrow-active" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12 FOOTER ==================== -->
+    <footer class="site-footer" id="footer">
+      <div class="container footer-inner">
+        <!-- Newsletter Row -->
+        <div class="newsletter-row">
+          <div class="newsletter-text">
+            <h2 class="newsletter-title">Stay Connected with MERACH</h2>
+            <p class="newsletter-desc">Subscribe to stay updated on our latest offers, new products, and collaborations.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="email-input-group">
+              <input type="email" id="newsletterEmail" class="email-input" placeholder="Email Address" aria-label="Email Address" required />
+              <button type="submit" class="email-submit-btn" aria-label="Subscribe">
+                <img src="./assets/icon-arrow-right.svg" alt="" width="24" height="24" class="email-arrow-icon" />
+              </button>
+            </div>
+            <label class="consent-row">
+              <input type="checkbox" id="newsletterConsent" class="consent-checkbox-native" />
+              <span class="consent-checkbox-visual" aria-hidden="true">
+                <img src="./assets/icon-checkbox.svg" alt="" width="16" height="16" class="checkbox-svg" />
+              </span>
+              <span class="consent-text">You have read our privacy policy and consent to receiving marketing communication.</span>
+            </label>
+          </form>
+        </div>
+
+        <hr class="footer-divider" />
+
+        <!-- Footer Navigation Columns / Mobile Accordions -->
+        <div class="footer-nav-grid" id="footerNavGrid">
+          <!-- Column 1: Shop -->
+          <div class="footer-col is-open" data-accordion>
+            <button type="button" class="footer-col-heading" aria-expanded="true">
+              <span>Shop</span>
+              <img src="./assets/icon-minus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-minus" />
+              <img src="./assets/icon-plus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-plus" />
+            </button>
+            <ul class="footer-link-list">
+              <li><a href="#category-bar">Treadmills</a></li>
+              <li><a href="#category-bar">Walking Pad</a></li>
+              <li><a href="#category-bar">Rowers</a></li>
+              <li><a href="#category-bar">Bikes</a></li>
+              <li><a href="#category-bar">Essential</a></li>
+              <li><a href="#category-bar">MERACH Hero Discount</a></li>
+            </ul>
+          </div>
+
+          <hr class="footer-mobile-divider" />
+
+          <!-- Column 2: Discover -->
+          <div class="footer-col" data-accordion>
+            <button type="button" class="footer-col-heading" aria-expanded="false">
+              <span>Discover</span>
+              <img src="./assets/icon-minus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-minus" />
+              <img src="./assets/icon-plus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-plus" />
+            </button>
+            <ul class="footer-link-list">
+              <li><a href="#leading-future">About Merach</a></li>
+              <li><a href="#guidance">Newsroom</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#hero">The W60 Challenge</a></li>
+            </ul>
+          </div>
+
+          <hr class="footer-mobile-divider" />
+
+          <!-- Column 3: Support -->
+          <div class="footer-col" data-accordion>
+            <button type="button" class="footer-col-heading" aria-expanded="false">
+              <span>Support</span>
+              <img src="./assets/icon-minus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-minus" />
+              <img src="./assets/icon-plus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-plus" />
+            </button>
+            <ul class="footer-link-list">
+              <li><a href="#support">Help Center</a></li>
+              <li><a href="#footer">Contact us</a></li>
+              <li><a href="#guidance">Assembly Guides</a></li>
+            </ul>
+          </div>
+
+          <hr class="footer-mobile-divider" />
+
+          <!-- Column 4: Get MERACH App -->
+          <div class="footer-col footer-col-app" data-accordion>
+            <button type="button" class="footer-col-heading" aria-expanded="false">
+              <span>Get MERACH App</span>
+              <img src="./assets/icon-minus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-minus" />
+              <img src="./assets/icon-plus-mobile.svg" alt="" width="20" height="20" class="accordion-icon icon-plus" />
+            </button>
+            <div class="footer-link-list app-badges-row">
+              <a href="#smart-connectivity" class="store-badge badge-appstore" aria-label="Download on the App Store">
+                <img src="./assets/badge-appstore-apple.svg" alt="" width="17.7166" height="21.7762" class="appstore-apple" />
+                <img src="./assets/badge-appstore-sub.svg" alt="" width="69.1433" height="6.35838" class="appstore-sub" />
+                <img src="./assets/badge-appstore-text.svg" alt="" width="75.0596" height="15.6198" class="appstore-text" />
+              </a>
+              <a href="#smart-connectivity" class="store-badge badge-googleplay" aria-label="Get it on Google Play">
+                <img src="./assets/badge-googleplay.svg" alt="" width="115.847" height="27.3097" class="googleplay-art" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="footer-divider" />
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <div class="footer-legal-block">
+            <div class="policy-links">
+              <a href="#footer">Return Policy</a>
+              <span class="policy-sep" aria-hidden="true"></span>
+              <a href="#footer">Warranty Policy</a>
+              <span class="policy-sep" aria-hidden="true"></span>
+              <a href="#footer">Privacy Policy</a>
+              <span class="policy-sep" aria-hidden="true"></span>
+              <a href="#footer">Terms of Service</a>
+              <span class="policy-sep" aria-hidden="true"></span>
+              <a href="#footer">Shipping Policy</a>
+              <span class="policy-sep policy-sep-desktop" aria-hidden="true"></span>
+              <a href="#footer" class="policy-link-desktop">Intellectual Property Rights</a>
+            </div>
+            <p class="copyright">Copyright © 2026, Merach US Rights Reserved.</p>
+          </div>
+
+          <hr class="footer-mobile-divider footer-bottom-mobile-divider" />
+
+          <div class="payment-locale-block">
+            <div class="payment-icons" aria-label="Supported payment methods">
+              <span class="pay-badge"><img src="./assets/pay-1.svg" alt="Visa" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-2.svg" alt="Mastercard" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-3.svg" alt="PayPal" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-4.svg" alt="American Express" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-5.svg" alt="Discover" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-6.svg" alt="Google Pay" width="25" height="16" /></span>
+              <span class="pay-badge pay-badge-layered" role="img" aria-label="Apple Pay">
+                <img src="./assets/pay-7-bg1.svg" alt="" width="24.6637" height="15.9998" class="pay-7-bg1" />
+                <img src="./assets/pay-7-bg2.svg" alt="" width="23.6111" height="14.9334" class="pay-7-bg2" />
+                <img src="./assets/pay-7-g1.svg" alt="" width="4.93181" height="6.14298" class="pay-7-g1" />
+                <img src="./assets/pay-7-g2.svg" alt="" width="11.807" height="7.20259" class="pay-7-g2" />
+              </span>
+              <span class="pay-badge"><img src="./assets/pay-8.svg" alt="Afterpay" width="25" height="16" /></span>
+              <span class="pay-badge pay-badge-24"><img src="./assets/pay-9.svg" alt="Klarna" width="24" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-10.svg" alt="Diners Club" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-11.svg" alt="JCB" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-12.svg" alt="Maestro" width="25" height="16" /></span>
+              <span class="pay-badge"><img src="./assets/pay-13.svg" alt="UnionPay" width="25.0011" height="16" /></span>
+            </div>
+            <button type="button" class="locale-btn" id="localeBtn">United States (English)</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== INTERACTIVE OVERLAYS ==================== -->
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileMenuDrawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="drawer-header">
+        <img src="./assets/logo.svg" alt="MERACH" width="97" height="20" class="drawer-logo" />
+        <button type="button" class="modal-close-btn" id="closeMobileMenuBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="#category-bar" class="drawer-link">Shop by equipment</a>
+        <a href="#training-goals" class="drawer-link">Shop by goal</a>
+        <a href="#smart-connectivity" class="drawer-link">App</a>
+        <a href="#support" class="drawer-link">Support</a>
+        <a href="#guidance" class="drawer-link">Training Guides</a>
+        <a href="#reviews" class="drawer-link">Real World Reviews</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal-card modal-search" role="dialog" aria-modal="true" aria-label="Search MERACH">
+      <div class="modal-header">
+        <h3>Search MERACH</h3>
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <form id="searchForm" class="search-modal-form">
+        <input type="search" id="searchInput" class="search-modal-input" placeholder="Search UltraWalk W60 Plus, NovaRow 950, S26 Bike..." />
+        <button type="submit" class="btn-pill btn-dark btn-sm">Search</button>
+      </form>
+      <div class="search-suggestions">
+        <span class="search-tag" data-search-term="UltraWalk W60 Plus">UltraWalk W60 Plus</span>
+        <span class="search-tag" data-search-term="NovaRow 950">NovaRow 950 Water Rower</span>
+        <span class="search-tag" data-search-term="S26 Aura">S26 Aura Exercise Bike</span>
+        <span class="search-tag" data-search-term="P16 System">P16 Strength System</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Video / Guide Lightbox Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">MERACH</h3>
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-body-text" id="infoModalBody"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-pill btn-dark btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Review Story Lightbox Modal (Reference Split Layout + Merach Design System) -->
+  <div class="modal-backdrop" id="reviewModal" hidden>
+    <div class="review-modal-card" role="dialog" aria-modal="true" aria-labelledby="rmHeaderTitle">
+      <div class="rm-header">
+        <button type="button" class="rm-back-btn" data-close-modal>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="rmHeaderTitle">Customer photos and videos</span>
+        </button>
+        <button type="button" class="modal-close-btn rm-close-btn" data-close-modal aria-label="Close review story">&times;</button>
+      </div>
+
+      <div class="rm-body">
+        <!-- Left: Dark Studio Media Viewer + Floating Bottom-Left Product Card + Video Controls -->
+        <div class="rm-media-col">
+          <div class="rm-media-stage">
+            <img src="./assets/review-liam-bg.png" alt="" class="rm-hero-img" id="rmHeroImg" />
+            <div class="rm-media-vignette" aria-hidden="true"></div>
+
+            <!-- Prev / Next Story Arrows -->
+            <button type="button" class="rm-nav-btn is-prev" id="rmPrevBtn" aria-label="Previous customer story">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="rm-nav-btn is-next" id="rmNextBtn" aria-label="Next customer story">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <!-- Bottom-Left Floating Product Card (Same Product Strip Style As Review Card) -->
+            <a href="#system-showcase" class="rm-floating-product" id="rmProductLink">
+              <div class="review-product-thumb rm-product-thumb">
+                <img src="./assets/cat-strength.jpg" alt="" id="rmProductImg" />
+              </div>
+              <div class="review-product-copy">
+                <h4 class="review-product-title" id="rmProductTitle">MERACH P16 Strength System</h4>
+                <p class="review-product-desc" id="rmProductDesc">Commercial 11-gauge Smith rack with dual 180° pulley towers for full-body home strength progression.</p>
+              </div>
+              <span class="review-product-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+
+            <!-- Bottom Video Player Scrubber Bar -->
+            <div class="rm-player-bar">
+              <button type="button" class="rm-player-icon-btn" id="rmPlayToggleBtn" aria-label="Pause video">
+                <svg class="rm-icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <rect x="3" y="2.5" width="3.5" height="11" rx="0.8" />
+                  <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8" />
+                </svg>
+                <svg class="rm-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden>
+                  <path d="M4 2.5L13.5 8L4 13.5V2.5Z" />
+                </svg>
+              </button>
+              <div class="rm-scrub-track" id="rmScrubTrack" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24" tabindex="0">
+                <div class="rm-scrub-fill" id="rmScrubFill" style="width: 24%;"></div>
+                <span class="rm-scrub-thumb" id="rmScrubThumb" style="left: 24%;"></span>
+              </div>
+              <span class="rm-time-readout" id="rmTimeReadout">-0:38</span>
+              <button type="button" class="rm-cc-btn is-active" id="rmCcBtn" aria-pressed="true" aria-label="Toggle captions">CC</button>
+              <button type="button" class="rm-player-icon-btn" id="rmMuteBtn" aria-pressed="false" aria-label="Toggle sound">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 6H5.2L8.8 3V13L5.2 10H2.5V6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M11.3 5.6C12.3 6.6 12.3 9.4 11.3 10.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scrollable Detailed Customer Review Column -->
+        <div class="rm-detail-col">
+          <div class="rm-detail-scroll">
+            <div class="rm-reviewer-row">
+              <div class="rm-avatar">
+                <img src="./assets/review-liam-avatar.png" alt="" id="rmAvatarImg" />
+              </div>
+              <span class="rm-reviewer-name" id="rmReviewerName">Liam Wilson</span>
+            </div>
+
+            <div class="rm-rating-row">
+              <div class="rm-stars" id="rmStars" aria-label="5 out of 5 stars">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.73l-4.12 2.17.79-4.6-3.34-3.25 4.61-.67L8 1.2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.73l-4.12 2.17.79-4.6-3.34-3.25 4.61-.67L8 1.2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.73l-4.12 2.17.79-4.6-3.34-3.25 4.61-.67L8 1.2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.73l-4.12 2.17.79-4.6-3.34-3.25 4.61-.67L8 1.2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.73l-4.12 2.17.79-4.6-3.34-3.25 4.61-.67L8 1.2z"/></svg>
+              </div>
+              <h3 class="rm-review-headline" id="rmReviewHeadline">5/5 — Effortless Home Strength Studio</h3>
+            </div>
+
+            <div class="rm-meta-stack">
+              <p class="rm-review-date" id="rmReviewDate">Reviewed in the United States on November 12, 2026</p>
+              <span class="rm-verified-tag">Verified Purchase</span>
+            </div>
+
+            <div class="rm-review-content" id="rmReviewContent">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+
+          <div class="rm-detail-footer">
+            <button type="button" class="rm-helpful-btn" id="rmHelpfulBtn">Helpful (<span id="rmHelpfulCount">42</span>)</button>
+            <a href="#system-showcase" class="rm-shop-btn" id="rmShopBtn">Shop Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js?v=17"></script>
+  <script type="module" src="./p16-3d.js?v=2"></script>
+</body>
+</html>

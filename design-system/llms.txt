@@ -1,0 +1,146 @@
+# Merach Design System
+
+> 面向 Merach 官网与商城的 React Web 组件库。组件的可用 API 以 TypeScript 接口和 manifest 为准。
+
+- [组件与类型注册表](src/components/merach-ui/manifest.json)
+- [组件公开入口](src/components/merach-ui/index.ts)
+- [颜色、圆角和阴影 token](src/index.css)
+- [运行说明](README.md)
+
+## 导入与用法
+
+```tsx
+import { Button, Card } from '@/components/merach-ui';
+import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach-ui';
+```
+
+应用入口需加载 `src/index.css`。优先使用组件已有的变体、语义颜色和插槽。用 `className` 或 `style` 做场景布局时保留组件自带样式。Input 的 className 用于外层，style 用于原生输入框。Tabs 的扩展样式用于 tablist，Dialog 和 Drawer 用于面板。
+
+## 官网首页约束
+
+- 4px 用于默认按钮、输入框和标签。6px 用于 Card、ProductCard 和 Alert。Dialog 面板为 16px，顶部或底部 Drawer 的外露角为 16px。搜索、订阅的 pill 输入及 Toast 为 200px。
+- 主 CTA 用纯黑底白字，暗色主题反白。深色 Hero 使用 `white` 或 `outline-white`。卡片 hover 抬升 3px，浅色阴影为 `0 12px 28px rgba(0,0,0,0.08)`。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
+- 浅色官网表面使用白 `#FFFFFF`、暖白 `#F9F8F5` 或中性灰 `#F6F6F6`，分割线使用 `--merach-gray-3`。深色移动菜单用 Drawer 的 `tone="dark"`（`#111111`）。使用 Inter 与现有系统字栈。
+- 移动端以 390px 设计基准、16px 页边距排版。为关键操作保留至少 44×44px 触控目标，保留可见的键盘聚焦态并提供可访问名称。
+
+## WCAG 文字配色
+
+- 星河蓝 `#14C3FF`（`--merach-primary`）为局部强调色，面积 ≤6%。实底搭配黑字 `#000000`，对比度 10.28:1（AAA）。
+- 浅色品牌文字用 `#0077A8`（`--merach-primary-text`，白底 5.00:1）；暗色主题该 token 为 `#14C3FF`。浅色辅助文字用 `#5F646A`（`--merach-gray-7`，白底 5.97:1）。`#97999B` 白底对比度为 2.86:1，避开正文或必要标签。
+- 促销、成功文字在浅色表面分别使用 `#B93812`、`#066A50`。错误实底 `#D32F2F` 搭配白字，对比度 4.98:1（AA）。
+- 对比度按实际背景测量，包括图片、半透明底和 hover。普通文本 AA ≥4.5:1、AAA ≥7:1，大字 AA ≥3:1、AAA ≥4.5:1。
+
+## 公开组件索引
+
+公开入口共 63 个组件。完整 props、默认值、嵌套类型和可编译示例见 manifest。
+
+### Atoms · 原子层
+
+- Image — 带占位、加载失败回退、说明和可选预览的图片。
+- Watermark — 容器或全屏的重复文本水印。
+
+### Molecules · 分子层
+
+#### 操作
+
+- Button — 按钮与 CTA，支持样式变体、图标和加载状态。
+- Link — 带语义样式的文本链接。
+- Dropdown — 用点击、悬停或键盘打开动作菜单。
+
+#### 表单控件
+
+- Input — 支持标签、状态和清空的输入框。
+- InputNumber — 带步进、边界和单位的数值输入。
+- Search — 搜索框、建议词和搜索按钮。
+- AutoComplete — 可输入文本、过滤候选项并用键盘选择。
+- InputTag — 用 Enter 或中英文逗号添加标签。
+- Upload — 点击或拖放上传，支持文件行和图片卡片。
+- Checkbox — 单独使用或加入 CheckboxGroup 的复选框。
+- CheckboxGroup — 管理一组复选框的选中值。
+- Radio — RadioGroup 内的单选项。
+- RadioGroup — 管理单选值与原生键盘选项。
+- Select — 支持单选、多选、清空和搜索的下拉选择。
+- Cascader — 逐列浏览并选择多级路径。
+- TimePicker — 选择小时、分钟和可选的秒。
+- DatePicker — 从月历选择日期，支持日期范围。
+- ColorPicker — 用色板、原生颜色输入或 HEX 选择颜色。
+- TreeSelect — 从可展开树中单选或联动多选。
+- Switch — 开关，支持加载、受控及非受控选中态。
+- Rate — 星级评分，支持半星与只读。
+- Slider — 区间数值滑块，支持步长、单位和刻度。
+
+#### 数据展示
+
+- Avatar — 头像，图片失败时回退到姓名缩写。
+- Badge — 角标，支持计数、圆点和语义颜色。
+- Tag — 状态或类别标签，支持关闭。
+- Progress — 进度条与可选进度读数。
+- Price — 格式化当前价、原价和货币符号。
+
+#### 导航
+
+- Tabs — 选项卡导航与面板。
+- Breadcrumb — 页面层级路径与当前页。
+- Steps — 流程步骤与当前进度。
+- Anchor — 章节导航，点击滚动并随文档滚动更新高亮。
+- Pagination — 已知总量的页码导航。
+
+#### 反馈与浮层
+
+- Dialog — 带确认与取消操作的模态对话框。
+- Drawer — 从指定边缘打开的抽屉。
+- Alert — 页面内联的状态提示。
+- Toast — 可自动关闭的短时操作反馈。
+- Message — 在视口顶端显示一条胶囊消息。
+- MessageList — 堆叠显示多条独立计时的胶囊消息。
+- Notification — 视口四角的通知卡，可带标题、描述与操作。
+- Popover — 可承载内容和操作的锚定气泡卡。
+- Popconfirm — 在触发器旁确认或取消操作。
+- Tooltip — 悬停或聚焦时显示的说明。
+- Result — 用图标、标题和操作展示结果页或异常状态。
+- Skeleton — 加载时的内容占位。
+- Empty — 空数据、无搜索结果与错误占位。
+
+### Organisms · 组织层
+
+#### 导航
+
+- Menu — 水平或垂直导航，支持选中项与子菜单。
+
+#### 布局
+
+- PageHeader — 组合页面标题、面包屑、返回和动作。
+
+#### 表单
+
+- Form — 维护字段值与同步、异步校验的表单。
+- FormItem — 绑定表单字段、可见标签、帮助和错误信息。
+- Transfer — 在待选和已选列表之间移动选项。
+
+#### 数据展示
+
+- Table — 泛型数据表，支持排序和行选择。
+- Descriptions — 支持跨列的键值规格网格。
+- Timeline — 按时序展示事件，可左右交替排列。
+- Tree — 展开、选择和可选的级联勾选树。
+- Calendar — 月历与每日训练事件，可紧凑展示。
+
+#### 内容
+
+- Card — 带标题、插槽和可选 hover 的内容卡片。
+- List — 带页头、页脚的结构化行列表。
+- Collapse — 分组折叠面板，可用手风琴模式。
+- Comment — 展示评论、评分、点赞和回复。
+- Carousel — 带箭头、圆点和可选自动播放的轮播。
+
+#### 商品
+
+- ProductCard — 商品图片、营销标签、指标、价格与购买操作。
+
+## 常用组合
+
+- 搜索与订阅用 Input 的 `shape="pill"`，配可见 label。搜索结果为空时用 Empty 的 `status="search"`，把清除筛选的 Button 传给 action。
+- 受控表单传当前值及 onChange，例如 Input 用 `value`，Switch 用 `checked`。非受控初值用 `defaultValue` 或 `defaultChecked`。
+- 商品列表用 ProductCard 的 image、badge、metrics 与操作插槽。需要自由布局时用 Card 组合 Price、Tag、Rate、Button。
+- 确认操作用 Dialog，移动端筛选或菜单用 Drawer，短暂的操作完成反馈用 Toast。保持浮层 open 与关闭回调由页面状态控制。
+- 异步加载可以用 `<Skeleton loading={loading}><Card title="训练计划" /></Skeleton>`，再按结果状态显示内容或 Empty。
