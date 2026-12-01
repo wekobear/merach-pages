@@ -52,7 +52,8 @@
   --merach-radius-card: 6px;
   --merach-radius-modal: 16px;
   --merach-radius-pill: 200px;
-  --merach-shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+  --merach-shadow-card: 0 4px 16px 0 rgba(156, 164, 172, 0.3);
+  --merach-shadow-card-hover: 0 4px 16px 0 rgba(156, 164, 172, 0.3);
   --merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.24);
   --merach-transition-fast: 0.2s ease;
   --merach-transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -93,7 +94,8 @@
   --merach-gray-5: #71717a;
   --merach-gray-6: #9898a1;
   --merach-gray-7: #d4d4d8;
-  --merach-shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --merach-shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.45);
+  --merach-shadow-card-hover: 0 4px 16px 0 rgba(0, 0, 0, 0.45);
   --merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
@@ -192,6 +194,13 @@ body {
 .hero-surface {
   background-color: var(--surface);
   box-shadow: var(--surface-shadow);
+}
+
+/* Card shadow: shadowless at rest by default; PC pointer hover reveals official card shadow */
+@media (hover: hover) and (pointer: fine) {
+  .merach-card-hover-shadow:hover {
+    box-shadow: var(--merach-shadow-card-hover);
+  }
 }
 
 .hero-overlay {

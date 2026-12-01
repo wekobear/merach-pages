@@ -627,7 +627,7 @@ export default function App() {
             className="inline-flex items-center justify-self-start md:justify-self-center"
           >
             <img
-              src="/assets/merach-logo-dark.svg"
+              src="./assets/merach-logo-dark.svg"
               alt="MERACH"
               width={97}
               height={20}

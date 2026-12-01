@@ -1,0 +1,262 @@
+<title>Merach Design System 组件库上手指南（基础介绍 + 全角色实战教程）</title>
+
+<callout emoji="🚀" background-color="light-blue" border-color="blue">
+<p><b>一分钟看懂本文</b>：面向 Merach <b>设计师、产品经理、前端工程师</b>与<b>使用 AI 编程的同事</b>。读完本文你将掌握组件库的五层结构、四大视觉硬约束，并能在 5 分钟内完成在线查规范、前端源码复用或用 AI 一致生成符合麦瑞克品牌调性的页面。</p>
+</callout>
+
+<table>
+<colgroup><col width="180"/><col width="620"/></colgroup>
+<thead>
+<tr>
+<th background-color="light-gray"><p><b>核心入口</b></p></th>
+<th background-color="light-gray"><p><b>直达地址与用途</b></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><b>在线交互文档站</b></p></td>
+<td><p><a href="https://wekobear.github.io/merach-design-system/">https://wekobear.github.io/merach-design-system/</a>（免装环境，打开即用，支持深浅色切换与实时调试）</p></td>
+</tr>
+<tr>
+<td><p><b>GitHub 源码仓库</b></p></td>
+<td><p><a href="https://github.com/wekobear/merach-design-system">https://github.com/wekobear/merach-design-system</a>（React 19 + TypeScript + Tailwind CSS v4，共 63 个公开组件）</p></td>
+</tr>
+<tr>
+<td><p><b>完整设计规范 MD</b></p></td>
+<td><p><a href="https://github.com/wekobear/merach-design-system/blob/main/DESIGN_SYSTEM_SPEC.md">DESIGN_SYSTEM_SPEC.md</a>（品牌 VI、色彩对比度矩阵、字体、圆角、断点与 63 组件索引）</p></td>
+</tr>
+<tr>
+<td><p><b>AI 调用速查清单</b></p></td>
+<td><p><a href="https://github.com/wekobear/merach-design-system/blob/main/llms.txt">llms.txt</a> 与 <code>src/components/merach-ui/manifest.json</code>（喂给 AI 即可按规范稳定出码）</p></td>
+</tr>
+</tbody>
+</table>
+
+<h1 seq="auto">什么是 Merach Design System？</h1>
+
+<p>过去做官网、商城、活动页或内部工具时，不同项目容易出现按钮圆角不统一、亮蓝底配白字看不清、同一类弹窗每个页面各写一套的问题。<b>Merach Design System</b> 把品牌 VI、官网首页视觉约束与 63 个生产级 React 组件收口到同一个仓库，让设计与研发共享同一套「单一事实来源」。</p>
+
+<img path="@./assets/merach-tutorial-illustrations/01-atomic-blocks.png" caption="告别各写各的：按原子 → 分子 → 组织拼装统一页面"/>
+
+<p>整套体系遵循 <b>「灵活 · 降噪 · 统一」</b> 三大原则，并按原子设计（Atomic Design）划分为五层、共 <b>79 项规范</b>（其中基础组件待建项已全部清零，61 项新补充组件标记为「待审核」供团队逐项确认）：</p>
+
+<table>
+<colgroup><col width="160"/><col width="90"/><col width="550"/></colgroup>
+<thead>
+<tr>
+<th background-color="light-gray"><p><b>层级</b></p></th>
+<th background-color="light-gray"><p><b>数量</b></p></th>
+<th background-color="light-gray"><p><b>包含内容与职责</b></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><b>原子层 Atoms</b></p></td>
+<td><p>10 项</p></td>
+<td><p>Logo 品牌标识、Colors 颜色、Typography 字体（Inter）、Layout 流式布局、Radius 圆角、Icon、Effects 阴影动效、Material、Image、Watermark 水印</p></td>
+</tr>
+<tr>
+<td><p><b>分子层 Molecules</b></p></td>
+<td><p>42 项</p></td>
+<td><p>通用按钮（Button / Link / Empty）、输入类（Input / Search / Upload 等）、选择拾取（Select / DatePicker / Cascader / ColorPicker 等）、数据展示（Price / Tag / Badge / Progress）、局部导航（Tabs / Steps / Pagination）、通知反馈（Dialog / Drawer / Message / Notification / Popconfirm）</p></td>
+</tr>
+<tr>
+<td><p><b>组织层 Organisms</b></p></td>
+<td><p>22 项</p></td>
+<td><p>复合组件（Menu / PageHeader / Form / Table / List / Descriptions / Transfer / Carousel / Tree / Calendar / Timeline / Comment / Card / Collapse）与官网业务区块（ProductCard / Banner / Brand Hub）</p></td>
+</tr>
+<tr>
+<td><p><b>模板层 Templates</b></p></td>
+<td><p>3 项</p></td>
+<td><p>Teaser 预热活动模板、EDM 邮件行销框架、官网首页物料排版模板</p></td>
+</tr>
+<tr>
+<td><p><b>页面层 Pages</b></p></td>
+<td><p>2 项</p></td>
+<td><p>Campaign 落地页、EDM 邮件完整稿</p></td>
+</tr>
+</tbody>
+</table>
+
+<img path="@./assets/merach-tutorial-illustrations/web-01-intro.png" caption="在线文档站首页实景（右上角可一键「复制提示词」并支持深浅色切换）"/>
+
+<h1 seq="auto">开发与设计必须遵守的四大硬约束</h1>
+
+<p>组件库已经把 Merach 官网首页的工程美学固化进代码默认值。无论你是出设计稿还是写业务代码，只要守住下面四条红线，页面质感就会天然一致。</p>
+
+<img path="@./assets/merach-tutorial-illustrations/02-radius-contrast-ruler.png" caption="核心硬约束：按钮统一 4px 利落圆角，星河蓝实底必须配纯黑字"/>
+
+<h2 seq="auto">圆角层级：利落工程感，不滥用大胶囊</h2>
+
+<ul>
+<li><b>4px（按钮与基础控件）</b>：<code>Button</code> 默认形态、表单输入框、<code>Select</code> / <code>DatePicker</code>、<code>Tag</code> 默认角标、<code>Checkbox</code>、<code>Pagination</code> 与 <code>Menu</code> 激活块。所有按钮内置 <code>1px transparent</code> 边框，确保实心按钮与描边按钮并排 <b>0px 高度差</b>。</li>
+<li><b>6px（卡片与浮层面板）</b>：<code>Card</code>、<code>ProductCard</code>、<code>Alert</code>、<code>Table</code> / <code>Calendar</code> / <code>Carousel</code> 外框以及下拉、<code>Popover</code>、<code>Notification</code> 浮层面板。</li>
+<li><b>16px（强浮层弹窗）</b>：仅用于 <code>Dialog</code> 模态弹窗与 <code>Drawer</code> 上下抽屉外露角（左右侧抽屉贴边直角）。</li>
+<li><b>200px / 50%（特定胶囊与正圆）</b>：仅限官网 <code>Search</code> 搜索栏、邮件订阅框（<code>Input shape="pill"</code>）、搜索推荐标签、<code>Toast</code> / <code>Message</code> 黑底轻提示与轮播圆形箭头。</li>
+</ul>
+
+<img path="@./assets/merach-tutorial-illustrations/web-03-button.png" caption="Button 组件实景：浅色 4px 标准按钮、深色 Hero 白底/透明描边等高组合与 200px 订阅胶囊"/>
+
+<h2 seq="auto">色彩占比与 WCAG 2.1 无障碍对比度</h2>
+
+<ul>
+<li><b>星河蓝 <code>#14C3FF</code> 严守 ≤ 6% 占比</b>：只做局部品牌点缀或关键转化按钮，不铺满大面积背景。</li>
+<li><b>绝对禁止「白字压星河蓝」</b>：白字配 <code>#14C3FF</code> 对比度仅 2.04:1；组件库强制星河蓝实底配<b>纯黑字 <code>#000000</code></b>（对比度 <b>10.28:1 AAA</b>）。</li>
+<li><b>浅色可读文本全部达标 AA（≥ 4.5:1）</b>：浅色品牌链接用 <code>#0077A8</code>（5.00:1），淡蓝底文字用 <code>#006B99</code>（5.00:1），辅助说明用 <code>#5F646A</code>（5.97:1），危险红按钮用 <code>#D32F2F</code> 配纯白字（4.98:1）。装饰分割线（<code>#D9D9D6</code>）与光晕点缀允许低对比度，但不承担正文阅读任务。</li>
+</ul>
+
+<h2 seq="auto">字体与数据对齐（Inter + tabular-nums）</h2>
+
+<p>全端采用免费商用的 <b>Inter Variable</b>（中文回退苹方 / 微软雅黑）。凡涉及价格、卡路里、阻力档位、日期时间、表格数字、分页码，统一启用 <code>tabular-nums</code> 等宽数字，确保数据切换与列对齐绝不抖动。</p>
+
+<h2 seq="auto">流式布局与触控安全区</h2>
+
+<p>桌面端 <code>1280px–1920px</code> 区间采用 <code>clamp()</code> 流式安全边距（内容最大宽 <code>1600px</code>），移动端以 <code>390px</code> 为基准、左右 <code>16px</code> 边距，关键可点击热区不小于 <code>44×44px</code>；全站键盘焦点统一使用 <code>2px #14C3FF</code> 焦点环。</p>
+
+<h1 seq="auto">不同角色的同事怎么上手？</h1>
+
+<p>同一个仓库，面向设计、前端和 AI 开发提供了三条互不干扰的清晰路径——按你的角色直接进入对应小节即可。</p>
+
+<img path="@./assets/merach-tutorial-illustrations/03-three-roles-tracks.png" caption="一库三用：设计审稿、前端直调、AI 读清单各走各的快车道"/>
+
+<h2 seq="auto">设计师 / 产品经理：在线查规范与批量审稿</h2>
+
+<ol>
+<li><b>直接打开在线文档站</b>：访问 <a href="https://wekobear.github.io/merach-design-system/">https://wekobear.github.io/merach-design-system/</a>（无需安装任何工具）。</li>
+<li><b>一键筛选待审核项</b>：点击左侧 <b>「组件」</b> 进入 Catalog，点击顶部 <b>「待审核（新补充）」</b> 统计卡，即可集中浏览全部 61 项待确认组件与规范。</li>
+<li><b>对照 Figma 核验</b>：每个组件页顶部均有 <b>「Figma 设计稿」</b> 直达按钮，支持在页面内实时切换 variant / size / 深浅色模式体验微交互。</li>
+<li><b>审核通过后变更状态</b>：确认无误的组件，通知前端或直接在 <code>src/data/navigation.ts</code> 将对应项的 <code>status: 'review'</code> 改为 <code>'done'</code> 即可。</li>
+</ol>
+
+<img path="@./assets/merach-tutorial-illustrations/web-02-catalog.png" caption="在线 Catalog 实景：79 项总览、61 项待审核一键筛选、待建组件已清零"/>
+
+<h2 seq="auto">前端工程师：5 分钟接入业务项目</h2>
+
+<p>组件库采用轻量源码集成模式（类似 shadcn/ui），不绑死重型第三方框架，只需业务仓库具备 <b>React 19</b>、<b>Tailwind CSS v4</b> 与 <b>lucide-react</b>。</p>
+
+<p><b>第一步：本地启动文档站（可选，方便对照源码）</b></p>
+
+<pre lang="bash" caption="本地克隆与启动（默认端口 5178）"><code>git clone https://github.com/wekobear/merach-design-system.git
+cd merach-design-system
+npm ci
+npm run dev</code></pre>
+
+<p><b>第二步：将组件与 Token 引入业务仓库</b></p>
+
+<ol>
+<li>复制整个 <code>src/components/merach-ui/</code> 目录到业务项目的 <code>src/components/merach-ui/</code>。</li>
+<li>将 <code>src/index.css</code> 中的 <code>:root</code> / <code>.dark</code> 下的 <code>--merach-*</code> 设计变量与关键帧动画合并进业务全局样式。</li>
+<li>确认 <code>tsconfig.json</code> 与 <code>vite.config.ts</code> 已配置路径别名 <code>@/* -&gt; ./src/*</code>。</li>
+</ol>
+
+<p><b>第三步：直接组合调用组件</b></p>
+
+<pre lang="tsx" caption="典型业务卡片与按钮组合示例"><code>import { Button, Card, Price, Tag } from '@/components/merach-ui';
+
+export function RowerOfferCard() {
+  return (
+    &lt;Card
+      title="Merach Q1S 全亚稳磁阻划船机"
+      subtitle="32 档电控磁阻 · 静音 ≤ 38dB"
+      extra={&lt;Tag intent="brand" variant="solid" size="sm"&gt;新品首发&lt;/Tag&gt;}
+      hoverable
+      footer={
+        &lt;div className="flex gap-2"&gt;
+          &lt;Button variant="outline" className="flex-1"&gt;查看参数&lt;/Button&gt;
+          &lt;Button variant="primary" className="flex-1"&gt;立即购买&lt;/Button&gt;
+        &lt;/div&gt;
+      }
+    &gt;
+      &lt;Price price={2499} originalPrice={3299} size="lg" tone="promo" thousands /&gt;
+    &lt;/Card&gt;
+  );
+}</code></pre>
+
+<img path="@./assets/merach-tutorial-illustrations/web-04-table.png" caption="业务复合组件实景：Table 支持表头排序、多选、状态标签与右对齐等宽数字"/>
+
+<p><b>第四步：提交前自检命令</b></p>
+
+<pre lang="bash" caption="类型检查与生产构建验证"><code>npm run typecheck
+npm run build</code></pre>
+
+<h2 seq="auto">用 AI 写页面：Cursor / Claude Code / Codex 不跑偏指南</h2>
+
+<p>很多同事用 AI 写页面时，最头疼的是「AI 每次自由发挥圆角、颜色和按钮样式」。我们已经在仓库里内置了 <b>AI 专用契约</b>，只要在让 AI 写代码前给它喂对文件，就能稳定产出 100% 符合 Merach 规范的页面。</p>
+
+<img path="@./assets/merach-tutorial-illustrations/04-ai-single-source.png" caption="用 llms.txt 拴住 AI：不再自由发挥，稳定按组件清单输出"/>
+
+<p><b>方式 A：粘贴提示词（适合网页版 AI / 临时出页面）</b></p>
+
+<ol>
+<li>打开在线文档站首页，点击右上角 <b>「复制提示词」</b>（底层直接读取仓库根目录的 <code>llms.txt</code>）。</li>
+<li>在对话开头粘贴该内容，并补上一句明确约束：</li>
+</ol>
+
+<callout emoji="💡" background-color="light-orange" border-color="orange">
+<p><b>推荐附带的提示词指令</b>：「请严格遵循以上 Merach Design System 规范开发页面。所有基础控件必须从 <code>@/components/merach-ui</code> 导入，严禁手写裸 button/input 或修改默认 4px/6px/16px 圆角；星河蓝 <code>#14C3FF</code> 实底必须配黑字，所有价格和数字使用 <code>tabular-nums</code>。」</p>
+</callout>
+
+<p><b>方式 B：IDE Agent 深度开发（适合 Cursor / Claude Code / Codex / Antigravity）</b></p>
+
+<p>直接让 Agent 在写代码前先读这 3 个文件：</p>
+
+<ul>
+<li><code>llms.txt</code>：50 秒读完四大约束与 63 个公开组件速查；</li>
+<li><code>src/components/merach-ui/manifest.json</code>：机器可读完整注册表（含每个组件的准确 props、枚举值、默认值与经过编译验证的 TSX 示例）；</li>
+<li><code>DESIGN_SYSTEM_SPEC.md</code>：需要确认完整视觉细节、断点或配色矩阵时查阅。</li>
+</ul>
+
+<h1 seq="auto">高频组件速查与上线自检清单</h1>
+
+<p>不确定某个场景该用哪个组件时，直接对照下表选用：</p>
+
+<table>
+<colgroup><col width="180"/><col width="280"/><col width="340"/></colgroup>
+<thead>
+<tr>
+<th background-color="light-gray"><p><b>常见业务场景</b></p></th>
+<th background-color="light-gray"><p><b>优先选用组件</b></p></th>
+<th background-color="light-gray"><p><b>关键参数提醒</b></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>首页深色 Hero 按钮</p></td>
+<td><p><code>Button</code></p></td>
+<td><p>使用 <code>variant="white"</code> 与 <code>outline-white</code>，默认 <code>4px</code> 等高</p></td>
+</tr>
+<tr>
+<td><p>官网搜索 / 邮件订阅</p></td>
+<td><p><code>Search</code> / <code>Input</code></p></td>
+<td><p>设置 <code>shape="pill"</code>（200px 暖白底 <code>#F9F8F5</code>）</p></td>
+</tr>
+<tr>
+<td><p>商品卡片 / 规格表</p></td>
+<td><p><code>ProductCard</code> / <code>Descriptions</code></p></td>
+<td><p>自动组合 <code>Price</code>、<code>Rate</code>、<code>Progress</code> 与 <code>Tag</code></p></td>
+</tr>
+<tr>
+<td><p>表单录入与校验</p></td>
+<td><p><code>Form</code> + <code>FormItem</code> + <code>Select</code> / <code>DatePicker</code></p></td>
+<td><p>内置 <code>required</code> / <code>pattern</code> / 异步校验与 AA 错误提示</p></td>
+</tr>
+<tr>
+<td><p>轻提示 / 强确认 / 侧栏</p></td>
+<td><p><code>Message</code> / <code>Popconfirm</code> / <code>Dialog</code> / <code>Drawer</code></p></td>
+<td><p>移动端黑底菜单抽屉用 <code>Drawer tone="dark"</code>（<code>#111111</code>）</p></td>
+</tr>
+<tr>
+<td><p>后台数据 / 课程排期</p></td>
+<td><p><code>Table</code> / <code>Calendar</code> / <code>Tree</code> / <code>Transfer</code></p></td>
+<td><p>表格数字列默认右对齐 <code>tabular-nums</code>，日历支持事件胶囊</p></td>
+</tr>
+</tbody>
+</table>
+
+<p><b>页面提测 / 上线前 5 项快速自检：</b></p>
+
+<checkbox done="false">是否所有基础控件均来自 @/components/merach-ui，无私自拼接的裸按钮或非标大圆角？</checkbox>
+<checkbox done="false">圆角是否严守 4px（按钮/输入/角标）、6px（卡片/浮层）、16px（弹窗）、200px（搜索胶囊/轻提示）？</checkbox>
+<checkbox done="false">浅色与暗色模式下，所有可读文本是否清晰易读，星河蓝 #14C3FF 上是否绝无白字？</checkbox>
+<checkbox done="false">价格、销量、时长、日期时间等动态数字是否均保持 tabular-nums 对齐？</checkbox>
+<checkbox done="false">本地是否已执行 npm run typecheck 与 npm run build 且 0 报错通过？</checkbox>

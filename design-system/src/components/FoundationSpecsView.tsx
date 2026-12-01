@@ -471,19 +471,19 @@ export const EffectsSpecView: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {/* Card Hover Lift */}
+          {/* Card Hover / Explicit Elevation */}
           <div className="rounded-[6px] bg-[var(--background)] p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-[var(--foreground)]">卡片悬停抬升 Card Hover</span>
-              <CopyChip value="0 12px 28px rgba(0, 0, 0, 0.08)" label="复制阴影" />
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-[var(--foreground)]">卡片投影 Card Shadow（默认无阴影）</span>
+              <CopyChip value="0 4px 16px 0 rgba(156, 164, 172, 0.3)" label="复制阴影" />
             </div>
             <div className="flex h-24 items-center justify-center">
-              <div className="flex h-16 w-full max-w-[240px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--merach-gray-3)]/70 bg-[var(--surface)] text-[12.5px] font-medium text-[var(--foreground)] shadow-[var(--surface-shadow)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)]">
-                悬停体验 -3px 抬升
+              <div className="merach-card-hover-shadow flex h-16 w-full max-w-[260px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--merach-gray-3)]/70 bg-[var(--surface)] text-[12.5px] font-medium text-[var(--foreground)] motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-[3px]">
+                静置无阴影 · PC 悬浮浮现投影
               </div>
             </div>
-            <div className="font-mono text-[11px] text-[var(--muted)]">
-              transform: translateY(-3px) · 0 12px 28px rgba(0,0,0,0.08)
+            <div className="font-mono text-[11px] leading-relaxed text-[var(--muted)]">
+              X:0 Y:4 模糊:16 扩展:0 · #9CA4AC 30% · 0 4px 16px 0 rgba(156, 164, 172, 0.3)（仅 PC 悬浮或 shadow=&quot;always&quot; 启用）
             </div>
           </div>
 

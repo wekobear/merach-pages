@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERACH Web Pages — 统一预览入口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f6f6;
+      --surface: #ffffff;
+      --dark: #040507;
+      --ink: #18181b;
+      --muted: #5f646a;
+      --border: #d9d9d6;
+      --brand: #0077a8;
+      --cyan: #14c3ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav img { height: 22px; width: auto; display: block; }
+    .nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav a:hover { color: #000; }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 6px;
+      padding: 44px 40px;
+      margin-bottom: 36px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .hero h1 {
+      margin-top: 10px;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #d4d4d8;
+      max-width: 640px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #000;
+        box-shadow: 0 4px 16px 0 rgba(156, 164, 172, 0.3);
+      }
+    }
+    .badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      padding: 3px 8px;
+      background: #f6f6f6;
+      color: var(--muted);
+    }
+    .badge.brand {
+      background: rgba(20, 195, 255, 0.16);
+      color: var(--brand);
+    }
+    .card h2 {
+      margin-top: 14px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #000;
+    }
+    .card p {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .cta {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 32px 22px; }
+      .hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <img src="./p16-pdp/assets/merach-logo-dark.svg" alt="MERACH" width="97" height="20" />
+      <a href="https://github.com/wekobear/merach-pages" target="_blank" rel="noreferrer">GitHub 仓库</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">MERACH WEB PAGES HUB</div>
+      <h1>MERACH 官网与页面统一预览中心</h1>
+      <p>集中管理 MERACH 官网首页、设计规范组件库、3D 品牌体验页与 P16 商品详情页多方案原型。</p>
+    </section>
+
+    <section class="grid">
+      <a class="card" href="./p16-pdp/">
+        <span class="badge brand">NEW · 双方案切换</span>
+        <h2>MERACH P16 PDP（组件库版）</h2>
+        <p>基于 Merach Design System 构建，右上角支持「方案 1 极简层级」与「方案 2 Mammotion 风格」实时切换。</p>
+        <span class="cta">打开预览</span>
+      </a>
+
+      <a class="card" href="./design-system/">
+        <span class="badge">Design System</span>
+        <h2>Merach Design System 文档</h2>
+        <p>原子设计五层体系、设计 Token（圆角 / 阴影 / WCAG AA 色彩）与 63 个 React 组件交互文档。</p>
+        <span class="cta">打开预览</span>
+      </a>
+
+      <a class="card" href="./homepage/">
+        <span class="badge">Homepage</span>
+        <h2>MERACH 官网响应式首页</h2>
+        <p>PC 1920/1440 + Mobile 390 响应式官网首页原型（Figma 还原，含 V2 与移动端预览）。</p>
+        <span class="cta">打开预览</span>
+      </a>
+
+      <a class="card" href="./brand-experience/">
+        <span class="badge">3D Prototype</span>
+        <h2>MERACH 3D 品牌体验页</h2>
+        <p>Scroll-driven 3D 沉浸式品牌故事与产品体验原型。</p>
+        <span class="cta">打开预览</span>
+      </a>
+
+      <a class="card" href="./p16-pdp-html/">
+        <span class="badge">Static HTML</span>
+        <h2>MERACH P16 PDP（Tonal 2 静态版）</h2>
+        <p>单文件 HTML 策划稿，对标 Tonal 2 极简视觉与苹果灰底色，含可切换评审标注。</p>
+        <span class="cta">打开预览</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

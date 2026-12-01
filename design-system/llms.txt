@@ -11,7 +11,7 @@
 
 ```tsx
 import { Button, Card } from '@/components/merach-ui';
-import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach-ui';
+import type { MerachButtonVariant, MerachCardSurface, MerachCardShadow } from '@/components/merach-ui';
 ```
 
 应用入口需加载 `src/index.css`。优先使用组件已有的变体、语义颜色和插槽。用 `className` 或 `style` 做场景布局时保留组件自带样式。Input 的 className 用于外层，style 用于原生输入框。Tabs 的扩展样式用于 tablist，Dialog 和 Drawer 用于面板。
@@ -19,7 +19,7 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 ## 官网首页约束
 
 - 4px 用于默认按钮、输入框和标签。6px 用于 Card、ProductCard 和 Alert。Dialog 面板为 16px，顶部或底部 Drawer 的外露角为 16px。搜索、订阅的 pill 输入及 Toast 为 200px。
-- 主 CTA 用纯黑底白字，暗色主题反白。深色 Hero 使用 `white` 或 `outline-white`。卡片 hover 抬升 3px，浅色阴影为 `0 12px 28px rgba(0,0,0,0.08)`。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
+- 主 CTA 用纯黑底白字，暗色主题反白。深色 Hero 使用 `white` 或 `outline-white`。卡片默认不带阴影（仅描边与表面色区分层级）；PC 端鼠标悬浮（`hoverable` / `shadow="hover"`）或特定卡片明确要求时（`shadow="always"`）使用官方阴影 `0 4px 16px 0 rgba(156, 164, 172, 0.3)`（X:0 Y:4 模糊:16 扩展:0 #9CA4AC 30%，暗色 `0 4px 16px 0 rgba(0, 0, 0, 0.45)`），配合 hover 抬升 3px。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
 - 浅色官网表面使用白 `#FFFFFF`、暖白 `#F9F8F5` 或中性灰 `#F6F6F6`，分割线使用 `--merach-gray-3`。深色移动菜单用 Drawer 的 `tone="dark"`（`#111111`）。使用 Inter 与现有系统字栈。
 - 移动端以 390px 设计基准、16px 页边距排版。为关键操作保留至少 44×44px 触控目标，保留可见的键盘聚焦态并提供可访问名称。
 
@@ -127,7 +127,7 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 #### 内容
 
-- Card — 带标题、插槽和可选 hover 的内容卡片。
+- Card — 带标题、插槽的内容卡片，默认无阴影，支持 PC 悬浮投影（`hoverable` / `shadow="hover"`）或指定常驻投影（`shadow="always"`）。
 - List — 带页头、页脚的结构化行列表。
 - Collapse — 分组折叠面板，可用手风琴模式。
 - Comment — 展示评论、评分、点赞和回复。
@@ -135,7 +135,7 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 #### 商品
 
-- ProductCard — 商品图片、营销标签、指标、价格与购买操作。
+- ProductCard — 商品图片、营销标签、指标、价格与购买操作；默认静置无阴影，PC 悬浮呈现官方投影，支持 `shadow`。
 
 ## 常用组合
 

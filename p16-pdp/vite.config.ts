@@ -7,6 +7,7 @@ const designSystemSrc = fileURLToPath(new URL('../design-system/src', import.met
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
 export default defineConfig({
+  base: './',
   resolve: {
     alias: {
       '@': designSystemSrc,

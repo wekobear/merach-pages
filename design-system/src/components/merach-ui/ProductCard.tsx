@@ -8,7 +8,8 @@ import { Tag } from './Tag';
 import { Progress } from './Progress';
 
 export { Card } from './Card';
-export type { MerachCardProps, MerachCardSurface } from './Card';
+export type { MerachCardProps, MerachCardSurface, MerachCardShadow } from './Card';
+import type { MerachCardShadow } from './Card';
 
 /* Homepage commerce card composed from Price, Tag, Rate, Progress and Button. */
 export type MerachProductBadgeIntent = Extract<MerachIntent, 'brand' | 'success' | 'warning' | 'danger'>;
@@ -50,6 +51,11 @@ export interface MerachProductCardProps extends MerachCommonProps {
   buyText?: string;
   /** @default "查看详情" */
   detailText?: string;
+  /**
+   * Shadow behavior: rest state is shadowless; PC pointer hover reveals `0 4px 16px 0 rgba(156,164,172,0.3)`.
+   * @default "hover"
+   */
+  shadow?: MerachCardShadow;
   onBuy?: () => void;
   onDetail?: () => void;
 }
@@ -69,6 +75,7 @@ export const ProductCard: React.FC<MerachProductCardProps> = ({
   metrics = [],
   buyText = '加入购物车',
   detailText = '查看详情',
+  shadow = 'hover',
   onBuy,
   onDetail,
   className,
@@ -79,8 +86,9 @@ export const ProductCard: React.FC<MerachProductCardProps> = ({
   return (
     <div
       className={cn(
-        'group flex w-full max-w-[380px] flex-col rounded-[6px] border border-[var(--merach-gray-3)]/70 bg-[var(--surface)] p-3.5 shadow-[var(--surface-shadow)]',
-        'motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-[3px] hover:shadow-[var(--merach-shadow-card-hover)]',
+        'group flex w-full max-w-[380px] flex-col rounded-[6px] border border-[var(--merach-gray-3)]/70 bg-[var(--surface)] p-3.5',
+        shadow === 'always' && 'shadow-[var(--merach-shadow-card)]',
+        shadow === 'hover' && 'merach-card-hover-shadow motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-[3px]',
         className,
       )}
       style={style}

@@ -15,6 +15,13 @@
       "dialog": 16,
       "pillInputTagButtonToast": 200
     },
+    "shadows": {
+      "cardDefault": "none",
+      "cardLight": "0 4px 16px 0 rgba(156, 164, 172, 0.3)",
+      "cardDark": "0 4px 16px 0 rgba(0, 0, 0, 0.45)",
+      "cardSpec": "X:0 Y:4 Blur:16 Spread:0 #9CA4AC 30%",
+      "cardUsageRule": "Cards are shadowless by default at rest. Show card shadow only on PC pointer hover (@media (hover: hover) and (pointer: fine)) or when explicitly requested via shadow=\"always\"."
+    },
     "colors": {
       "starRiverBlue": "#14C3FF",
       "maxAccentPercentage": 6,
@@ -924,6 +931,13 @@
         "white",
         "warm",
         "neutral"
+      ]
+    },
+    "MerachCardShadow": {
+      "values": [
+        "none",
+        "hover",
+        "always"
       ]
     },
     "MerachTableColumn": {
@@ -5528,11 +5542,18 @@
           "default": "white",
           "description": "White, warm or neutral surface token. The token follows the theme."
         },
+        "shadow": {
+          "type": "MerachCardShadow",
+          "required": false,
+          "default": "none",
+          "defaultExpression": "hoverable ? 'hover' : 'none'",
+          "description": "Shadow mode: 'none' (shadowless by default), 'hover' (PC pointer hover reveals 0 4px 16px 0 rgba(156,164,172,0.3)), or 'always' (explicitly requested static shadow)."
+        },
         "hoverable": {
           "type": "boolean",
           "required": false,
           "default": false,
-          "description": "Enable the homepage hover lift and elevation."
+          "description": "Enable the homepage hover lift (-3px) and default PC pointer hover shadow."
         },
         "children": {
           "type": "ReactNode",
@@ -5568,7 +5589,8 @@
       },
       "constraints": [
         "6px panel radius",
-        "Hover elevation uses --merach-shadow-card-hover with a 3px lift when motion is allowed"
+        "Shadowless by default at rest (shadow=\"none\")",
+        "PC pointer hover (hoverable / shadow=\"hover\") or explicit shadow=\"always\" uses --merach-shadow-card (0 4px 16px 0 rgba(156, 164, 172, 0.3); dark: 0 4px 16px 0 rgba(0, 0, 0, 0.45))"
       ],
       "example": {
         "imports": [
@@ -6352,6 +6374,12 @@
           "default": "查看详情",
           "description": "Secondary action label."
         },
+        "shadow": {
+          "type": "MerachCardShadow",
+          "required": false,
+          "default": "hover",
+          "description": "Shadow mode: shadowless at rest by default; PC pointer hover reveals 0 4px 16px 0 rgba(156,164,172,0.3), or use 'none' / 'always'."
+        },
         "onBuy": {
           "type": "() => void",
           "required": false,
@@ -6378,7 +6406,8 @@
         }
       },
       "constraints": [
-        "6px card, 4px media and actions, shared hover elevation",
+        "6px card, 4px media and actions, shadowless at rest by default",
+        "PC pointer hover (default shadow=\"hover\") or explicit shadow=\"always\" uses 0 4px 16px 0 rgba(156, 164, 172, 0.3)",
         "Compose richer configurations with Price, Rate, Tag and Progress"
       ],
       "example": {

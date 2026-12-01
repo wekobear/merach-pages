@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { cn, type MerachCommonProps } from './utils';
 
-/* Homepage card with a 6px container radius and optional hover elevation. */
+/* Homepage card with 6px radius. Shadowless by default; PC pointer hover or explicit `shadow="always"` uses 0 4px 16px 0 rgba(156,164,172,0.3). */
 
 export type MerachCardSurface = 'white' | 'warm' | 'neutral';
+export type MerachCardShadow = 'none' | 'hover' | 'always';
 
 export interface MerachCardProps extends MerachCommonProps {
   title?: ReactNode;
@@ -19,7 +20,13 @@ export interface MerachCardProps extends MerachCommonProps {
    */
   surface?: MerachCardSurface;
   /**
-   * Lift the card slightly on hover (homepage -3px + soft elevation).
+   * Card shadow behavior: `none` (default shadowless), `hover` (PC pointer hover only), or `always` (explicitly elevated card).
+   * When omitted and `hoverable` is true, defaults to `"hover"`.
+   * @default "none"
+   */
+  shadow?: MerachCardShadow;
+  /**
+   * Enable subtle PC hover lift (-3px) and hover shadow (`0 4px 16px 0 rgba(156,164,172,0.3)`).
    * @default false
    */
   hoverable?: boolean;
@@ -45,6 +52,7 @@ export const Card: React.FC<MerachCardProps> = ({
   footer,
   padded = true,
   surface = 'white',
+  shadow,
   hoverable = false,
   children,
   className,
@@ -55,12 +63,16 @@ export const Card: React.FC<MerachCardProps> = ({
   const hasHeader = title != null || subtitle != null || extra != null;
   const actionName = ariaLabel ?? (typeof title === 'string' ? title : '查看卡片');
   const interactive = 'a[href], button, input, select, textarea, label, summary, [role="button"], [role="link"], [tabindex], [contenteditable]';
+  const resolvedShadow: MerachCardShadow = shadow ?? (hoverable ? 'hover' : 'none');
+
   return (
     <div
       className={cn(
-        'relative isolate overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70 shadow-[var(--surface-shadow)]',
+        'relative isolate overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70',
         SURFACE_CLASS[surface],
-        hoverable && 'motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-[3px] hover:shadow-[var(--merach-shadow-card-hover)]',
+        resolvedShadow === 'always' && 'shadow-[var(--merach-shadow-card)]',
+        resolvedShadow === 'hover' && 'merach-card-hover-shadow motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]',
+        hoverable && 'motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-[3px]',
         onClick && 'cursor-pointer',
         className,
       )}
@@ -77,7 +89,7 @@ export const Card: React.FC<MerachCardProps> = ({
           type="button"
           aria-label={actionName}
           onClick={onClick}
-          className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foreground)]"
+          className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14C3FF]"
         />
       )}
       {hasHeader && (

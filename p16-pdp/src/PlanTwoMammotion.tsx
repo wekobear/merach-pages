@@ -334,7 +334,7 @@ export default function PlanTwoMammotion({ planSwitcher }: PlanTwoProps) {
           <div className="flex items-center gap-8">
             <a href="#p2-top" aria-label="MERACH" className="inline-flex items-center gap-2.5">
               <img
-                src="/assets/merach-logo-dark.svg"
+                src="./assets/merach-logo-dark.svg"
                 alt="MERACH"
                 width={97}
                 height={20}

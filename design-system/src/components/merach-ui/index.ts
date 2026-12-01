@@ -138,7 +138,7 @@ export type {
 export { Transfer } from './Transfer';
 export type { MerachTransferProps, MerachTransferItem } from './Transfer';
 export { Card } from './Card';
-export type { MerachCardProps, MerachCardSurface } from './Card';
+export type { MerachCardProps, MerachCardSurface, MerachCardShadow } from './Card';
 export { Table } from './Table';
 export type {
   MerachTableProps,

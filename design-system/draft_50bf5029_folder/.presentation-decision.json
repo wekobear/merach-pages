@@ -1,0 +1,1 @@
+{"audience":"Merach 设计、产品、前端工程师及使用 AI 辅助开发的同事","reader_task":"快速理解 Merach Design System 的核心设计约束，并按角色完成在线查阅、源码复用与 AI 一致性调用","genre_contract":"router.knowledge","adapter":null,"presentation_mode":"rich","visual_plan":{"reason":"通过小黑熊手绘隐喻图降低概念理解成本，配合在线文档站真实截图直观展示组件与约束","blocks":[{"type":"img","min_count":7,"purpose":"4张小黑熊手绘正文配图解释原子体系、设计约束、角色分流与AI调用；3张在线文档站实拍图提供界面视觉证据"}]}}

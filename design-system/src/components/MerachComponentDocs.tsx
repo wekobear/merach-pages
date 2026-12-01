@@ -1749,30 +1749,38 @@ const CollapseDoc: React.FC = () => {
 const CardDoc: React.FC = () => {
   const [opened, setOpened] = useState(false);
   return <DocShell
-    intro="通用卡片：对齐官网首页 6px 容器圆角 + 细描边，支持 white (#FFFFFF) / warm (#F9F8F5) / neutral (#F6F6F6) 三种官方表面色；hoverable 启用 -3px 抬升与 0 12px 28px 柔阴影。"
-    evolution="对齐 NutUI Card 的 title / extra / footer 插槽语义，表面色板、6px 圆角与悬停抬升完全遵循官网 DESIGN_SPEC_V1。"
+    intro="通用卡片：对齐官网首页 6px 容器圆角 + 细描边，支持 white (#FFFFFF) / warm (#F9F8F5) / neutral (#F6F6F6) 三种官方表面色。卡片默认不带阴影；PC 端鼠标悬浮（hoverable / shadow=&quot;hover&quot;）或明确指定 shadow=&quot;always&quot; 时呈现官方投影 0 4px 16px 0 rgba(156, 164, 172, 0.3)（#9CA4AC 30%）。"
+    evolution="对齐 NutUI Card 的 title / extra / footer 插槽语义，默认静置无阴影，悬浮与重点卡片投影参数严格锁定为 X:0 Y:4 Blur:16 Spread:0 #9CA4AC 30%。"
     api={[
       { name: 'title / subtitle / extra', type: 'ReactNode', def: '—', desc: '头部标题、副标题与右侧附件' },
       { name: 'surface', type: `'white' | 'warm' | 'neutral'`, def: `'white'`, desc: '官网三阶表面色：纯白 / 暖白 #F9F8F5 / 中性灰 #F6F6F6' },
+      { name: 'shadow', type: `'none' | 'hover' | 'always'`, def: `'none'（hoverable 时为 'hover'）`, desc: '阴影策略：默认无阴影；hover 仅 PC 鼠标悬浮出现；always 用于特定重点卡片常驻投影（0 4px 16px 0 rgba(156,164,172,0.3)）' },
       { name: 'footer', type: 'ReactNode', def: '—', desc: '底部操作区（带分隔线）' },
       { name: 'padded', type: 'boolean', def: 'true', desc: '内边距 20px' },
-      { name: 'hoverable', type: 'boolean', def: 'false', desc: '官网悬停上浮 -3px + 0 12px 28px 阴影' },
+      { name: 'hoverable', type: 'boolean', def: 'false', desc: '启用悬停上浮 -3px，并默认联动 PC 悬浮投影' },
       { name: 'onClick / ariaLabel', type: '() => void · string', desc: '卡片按钮操作与无障碍名称' },
     ]}
     code={`import { Button, Card, Progress } from '@/components/merach-ui';
 
+{/* 默认静置无阴影 */}
 <Card title="本周运动报告" subtitle="2025.11.24 – 11.30"
   extra={<Button variant="soft" size="sm">查看详情</Button>}
   footer={<Button variant="primary" block>生成分享海报</Button>}>
   <Progress percent={82} showText label="周目标完成度" />
-</Card>`}
+</Card>
+
+{/* PC 鼠标悬浮出现投影 */}
+<Card hoverable>力量训练包</Card>
+
+{/* 特定卡片明确要求常驻投影 */}
+<Card shadow="always">重点推荐卡片</Card>`}
     >
-      <Section title="本周运动报告">
+      <Section title="默认无阴影 · PC 悬浮投影 · 指定常驻投影">
         <Preview className="items-stretch">
           <Card
-            title="本周运动报告"
+            title="本周运动报告（默认无阴影）"
             subtitle="2025.11.24 – 11.30 · Q1S × 4 次"
-            className="w-full max-w-[360px]"
+            className="w-full max-w-[340px]"
             extra={<Tag intent="brand" variant="soft" size="sm">连续 3 周</Tag>}
             footer={
               <Button variant="primary" block>
@@ -1785,17 +1793,25 @@ const CardDoc: React.FC = () => {
               <Progress percent={64} color={MERACH.power} label="功率耐力" showText />
             </div>
           </Card>
-          <Card hoverable ariaLabel="查看力量训练包" className="w-full max-w-[260px]" onClick={() => setOpened((value) => !value)}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#14C3FF]/12 text-[#0369A1] dark:text-[#14C3FF]">
-                <Dumbbell className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="text-[14px] font-semibold text-[var(--foreground)]">力量训练包</div>
-                <div className="text-[12px] text-[var(--muted)]">12 门课程 · 共 156 min</div>
+          <div className="flex w-full max-w-[260px] flex-col gap-3">
+            <Card hoverable ariaLabel="查看力量训练包" onClick={() => setOpened((value) => !value)}>
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#14C3FF]/12 text-[#0369A1] dark:text-[#14C3FF]">
+                  <Dumbbell className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="text-[14px] font-semibold text-[var(--foreground)]">PC 悬浮出现阴影</div>
+                  <div className="text-[12px] text-[var(--muted)]">hoverable · 静置无阴影</div>
+                </div>
               </div>
-            </div>
-          </Card>
+            </Card>
+            <Card shadow="always">
+              <div className="space-y-1">
+                <div className="text-[14px] font-semibold text-[var(--foreground)]">指定重点投影卡片</div>
+                <div className="text-[12px] text-[var(--muted)]">shadow=&quot;always&quot; · #9CA4AC 30%</div>
+              </div>
+            </Card>
+          </div>
         </Preview>
         <div role="status" className={opened ? 'mt-3 text-sm text-[var(--muted)]' : 'sr-only'}>
           {opened && '力量训练包包含哑铃力量、核心稳定与全身训练。'}
@@ -1812,8 +1828,8 @@ const ProductCardDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="电商产品卡片：对齐官网 6px 卡片圆角、4px 内嵌图区与 4px 等高行动按钮；悬停上浮 -3px + 0 12px 28px 阴影，全部由 Merach 原子组件实时组装。"
-      evolution="整合 NutUI Card 与 Price 的电商语义，并严格收敛至官网首页圆角（6px/4px）与悬停动效规范。"
+      intro="电商产品卡片：对齐官网 6px 卡片圆角、4px 内嵌图区与 4px 等高行动按钮；默认静置无阴影，PC 端鼠标悬浮呈现 -3px 抬升与 0 4px 16px 0 rgba(156, 164, 172, 0.3) 投影（支持 shadow=&quot;none&quot; | &quot;hover&quot; | &quot;always&quot;）。"
+      evolution="整合 NutUI Card 与 Price 的电商语义，默认无静置阴影，PC 悬停与显式阴影均使用 #9CA4AC 30% 官方投影参数。"
       api={[
         { name: 'title / subtitle', type: 'string', def: '—', desc: '商品名与卖点副标题' },
         { name: 'badge', type: `{ label: string; intent?: 'brand' | 'success' | 'warning' | 'danger' }`, def: '—', desc: '左上角角标（Tag 实底）' },
@@ -1821,6 +1837,7 @@ const ProductCardDoc: React.FC = () => {
         { name: 'price / originalPrice / symbol', type: 'number · string', def: `'¥'`, desc: '价格组合（有原价时自动 promo 色）' },
         { name: 'rating / reviews', type: 'number', def: '—', desc: '只读星级与评价数（tabular-nums）' },
         { name: 'metrics', type: `{ label: string; value: string; percent?: number; color?: string }[]`, def: '[]', desc: '性能指标行（燃脂性能 / 静音表现 / 阻力档位）' },
+        { name: 'shadow', type: `'none' | 'hover' | 'always'`, def: `'hover'`, desc: '阴影策略：默认静置无阴影，PC 鼠标悬浮出现官方投影；always 用于特定卡片常驻阴影' },
         { name: 'buyText / detailText', type: 'string', def: `'加入购物车' / '查看详情'`, desc: '按钮文案' },
         { name: 'onBuy / onDetail', type: '() => void', def: '—', desc: '加购与详情回调（有回调才渲染按钮区）' },
       ]}

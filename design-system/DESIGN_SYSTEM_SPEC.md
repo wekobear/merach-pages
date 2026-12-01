@@ -129,8 +129,11 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 ### 7.1 阴影与材质
 
-- **常规表面微阴影**：`--surface-shadow`（极克制三层微投影，配合 `1px` `--merach-gray-3` 边框）。
-- **卡片悬停抬升**：`transform: translateY(-3px)` + `0 12px 28px rgba(0, 0, 0, 0.08)`（暗色 `rgba(0,0,0,0.45)`）。
+- **卡片默认无阴影**：生成界面时，`Card` 与 `ProductCard` 在静置状态下**默认不带投影**，仅通过官网三阶表面色（`#FFFFFF` / `#F9F8F5` / `#F6F6F6`）与 `1px` `--merach-gray-3` 细描边区分层级。
+- **卡片官方投影参数（PC 悬浮 / 指定常驻）**：
+  - 浅色模式：`--merach-shadow-card` / `--merach-shadow-card-hover` = **`0 4px 16px 0 rgba(156, 164, 172, 0.3)`**（设计稿参数：`X: 0`，`Y: 4`，`模糊: 16`，`扩展: 0`，`#9CA4AC` @ `30%`）。
+  - 暗色模式：`0 4px 16px 0 rgba(0, 0, 0, 0.45)`。
+  - **触发条件**：仅在 **PC 端精准指针悬浮**（`@media (hover: hover) and (pointer: fine)`，`hoverable` 或 `shadow="hover"`，可配合 `translateY(-3px)` 抬升），或**特定重点卡片有明确需求时**（显式传入 `shadow="always"`）使用。
 - **模态强投影**：`--merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.24)` + 遮罩 `backdrop-filter: blur(4px)`。
 - **吸顶毛玻璃**：Sticky Header 滚动后启用 `backdrop-filter: blur(12px)`；深色 Hero 描边按钮 `outline-white` 启用 `backdrop-filter: blur(2px)`。
 
@@ -185,8 +188,8 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 | `PageHeader` | 面包屑、返回按钮（`4px`）、标题/标签、右侧操作与底部扩展槽 |
 | `Form` / `FormItem` | Context 驱动垂直/水平表单、规则校验（`required`/`minLength`/`pattern`/自定义校验）与 AA 错误提示 |
 | `Transfer` | 双栏穿梭框（`6px` 面板、`4px` 复选框与移动按钮）、内置搜索与 `tabular-nums` 计数 |
-| `Card` | `6px` 圆角、`white`/`warm`/`neutral` 三阶官网表面、`hoverable` 启用 `-3px` 抬升 |
-| `ProductCard` | `6px` 外框 + `4px` 媒体区与角标 + 评分 + 性能指标进度条 + 促销价 + 等高双按钮 |
+| `Card` | `6px` 圆角、`white`/`warm`/`neutral` 三阶官网表面、**默认无阴影**，`shadow` 支持 `none`/`hover`/`always`，`hoverable` 启用 `-3px` 抬升与 PC 悬浮投影（`0 4px 16px 0 rgba(156,164,172,0.3)`） |
+| `ProductCard` | `6px` 外框 + `4px` 媒体区与角标 + 评分 + 性能指标进度条 + 促销价 + 等高双按钮；默认静置无阴影，PC 鼠标悬浮呈现官方投影（支持 `shadow` 切换） |
 | `Table` | 泛型数据表格、`6px` 外框、列排序（`aria-sort`）、行多选、斑马纹/边框/紧凑模式、数字列右对齐 `tabular-nums` |
 | `List` | 结构化列表（头像/标题/描述/元信息/操作），支持可点击整行与分割线开关 |
 | `Descriptions` | 硬件参数规格表（`6px` 外框、`#F9F8F5` 标签底、支持 `span` 跨列与 1/2/3 列布局） |
