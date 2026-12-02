@@ -503,7 +503,8 @@ export default function App() {
             Two certified technicians, ~3 hrs, bookable at checkout ·{' '}
             <Link
               href="https://merachfit.com/pages/merach-smith-assembly"
-              external
+              target="_blank"
+              rel="noreferrer"
               variant="brand"
             >
               Learn more
@@ -1461,18 +1462,23 @@ export default function App() {
         </section>
       </main>
 
-      {/* Floating Highlight Sticky Bar — Explicitly uses shadow="always" per Merach spec */}
+      {/* Floating Highlight Sticky Bar — Solid opaque white + official shadow="always" */}
       <div
-        className={`fixed bottom-5 left-1/2 z-40 w-[min(740px,calc(100vw-24px))] -translate-x-1/2 transition-all duration-300 ${
+        className={`fixed bottom-5 left-1/2 z-40 w-[min(760px,calc(100vw-24px))] -translate-x-1/2 transition-all duration-300 ${
           showSticky ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
         }`}
       >
-        <Card surface="white" shadow="always" padded={false} className="border-[#D9D9D6] px-4 py-3">
-          <div className="flex items-center gap-3.5">
+        <Card
+          surface="white"
+          shadow="always"
+          padded={false}
+          className="border-[#D9D9D6] bg-white px-5 py-3.5"
+        >
+          <div className="flex items-center gap-4">
             <img
               src={GALLERY_IMAGES[0].thumb}
               alt="MERACH P16"
-              className="hidden h-12 w-12 rounded-[4px] bg-[#F6F6F6] object-contain p-1 sm:block"
+              className="hidden h-12 w-12 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain p-1 sm:block"
             />
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-semibold text-black">
@@ -1482,7 +1488,7 @@ export default function App() {
                 Code −$150 · Free gift included · Est. Dec 8–19
               </div>
             </div>
-            <Button variant="primary" size="md" onClick={handleAddToCart}>
+            <Button variant="primary" size="md" onClick={handleAddToCart} className="shrink-0">
               Add to cart
             </Button>
           </div>

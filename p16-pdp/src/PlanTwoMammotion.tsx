@@ -980,9 +980,9 @@ export default function PlanTwoMammotion({ planSwitcher }: PlanTwoProps) {
         </div>
       </section>
 
-      {/* Mammotion Full-Width Edge-to-Edge Bottom Sticky Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#D9D9D6] bg-white/98 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 md:px-9">
+      {/* Mammotion Full-Width Edge-to-Edge Bottom Sticky Bar — Solid opaque white + subtle top elevation */}
+      <div className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#D9D9D6] bg-white shadow-[0_-4px_16px_0_rgba(156,164,172,0.18)]">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3.5 md:px-9">
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold text-black">{activeVariant.name}</div>
             <div className="hidden text-xs text-[#5F646A] sm:block">
@@ -990,9 +990,9 @@ export default function PlanTwoMammotion({ planSwitcher }: PlanTwoProps) {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+          <div className="flex shrink-0 items-center gap-4 sm:gap-5">
             <div className="hidden text-right md:block">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-end gap-2">
                 <span className="text-lg font-semibold text-black tabular-nums">
                   ${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </span>
@@ -1003,7 +1003,7 @@ export default function PlanTwoMammotion({ planSwitcher }: PlanTwoProps) {
               <div className="text-[11px] text-[#5F646A]">Tax excluded · Free shipping</div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2.5">
               <Button variant="outline" size="md" onClick={() => handleAddToCart('cart')} className="bg-white">
                 Add to Cart
               </Button>
