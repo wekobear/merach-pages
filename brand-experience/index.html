@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MERACH · Make room for movement</title>
+  <meta name="description" content="Meet six ways to move at home. Walk, run, row, ride, lift and reset with MERACH.">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("enhanced");</script>
+  <script defer src="stage.bundle.js"></script>
+  <script defer src="main.js"></script>
+  <noscript><style>#rooms,.theater{display:none}.home-screen{background:#e4eef1;} a[href="#rooms"]{display:none}</style></noscript>
+</head>
+<body data-view="home">
+  <a class="skip" href="#categories">Skip to equipment</a>
+  <header class="site-head">
+    <a class="brand" href="#home" aria-label="MERACH brand home"><img src="assets/merach-logo.png" alt="MERACH" width="159" height="21"></a>
+    <nav class="head-nav" aria-label="Brand page">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#rooms">Experience</a>
+      <a href="#story">Our story</a>
+    </nav>
+    <a class="shop-link" href="#categories">Equipment <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav class="mobile-links" aria-label="Brand page">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#rooms">Experience</a>
+        <a href="#story">Our story</a>
+        <a href="#categories">Equipment</a>
+      </nav>
+    </details>
+  </header>
+
+  <div class="theater" id="theater" data-engine="loading" aria-hidden="true">
+    <div class="scene-grid"></div>
+    <p class="home-words"><span>Move</span><span>at home.</span></p>
+    <div class="word-rail" hidden>
+      <span class="word-card is-active" style="--offset:0">Walk</span>
+      <span class="word-card" style="--offset:1">Run</span>
+      <span class="word-card" style="--offset:2">Row</span>
+      <span class="word-card" style="--offset:3">Ride</span>
+      <span class="word-card" style="--offset:4">Lift</span>
+      <span class="word-card" style="--offset:5">Reset</span>
+    </div>
+    <figure class="stage-fallback"><img src="assets/hero.webp" alt="" width="1376" height="1102"></figure>
+    <canvas id="stage"></canvas>
+  </div>
+
+  <main id="main">
+    <section class="home-screen" id="home" data-screen>
+      <div class="hero-copy">
+        <p class="kicker">MERACH / HOME FITNESS</p>
+        <h1>Make room<br> for movement.</h1>
+        <p>Six ways to move in the space you already have.</p>
+      </div>
+      <div class="hero-action">
+        <a class="action" href="#rooms">Step inside <span aria-hidden="true">↘</span></a>
+        <p class="hero-support">Meet the athletes. Find your way to move.</p>
+      </div>
+      <noscript><p><a href="#categories">Browse all equipment</a></p></noscript>
+    </section>
+
+    <section class="experience" id="rooms" data-screen aria-label="The movement experience">
+      <div class="chapter-track" aria-hidden="true">
+        <div class="track-stop" id="rooms-walk"></div>
+        <div class="track-stop" id="rooms-run"></div>
+        <div class="track-stop" id="rooms-row"></div>
+        <div class="track-stop" id="rooms-ride"></div>
+        <div class="track-stop" id="rooms-lift"></div>
+        <div class="track-stop" id="rooms-reset"></div>
+      </div>
+      <p class="chapter-top">Movements <span aria-hidden="true">/</span> <span id="scene-person">Maya</span></p>
+      <div class="hud">
+        <div class="scene-copy">
+          <p id="scene-place" class="kicker">Home office</p>
+          <h2 class="scene-heading" id="scene-heading">Walk between meetings.</h2>
+          <p class="scene-desc" id="scene-desc">Make time for a few extra steps at your desk.</p>
+        </div>
+        <div class="scene-controls">
+          <a class="action" id="scene-link" href="https://merachfit.com/collections/walking-pad">Explore walking pads <span aria-hidden="true">↗</span></a>
+          <div class="chapter-nav" aria-label="Exercise chapters">
+            <button type="button" data-chapter="0" aria-label="Walk" aria-current="step">01</button>
+            <button type="button" data-chapter="1" aria-label="Run">02</button>
+            <button type="button" data-chapter="2" aria-label="Row">03</button>
+            <button type="button" data-chapter="3" aria-label="Ride">04</button>
+            <button type="button" data-chapter="4" aria-label="Lift">05</button>
+            <button type="button" data-chapter="5" aria-label="Reset">06</button>
+          </div>
+        </div>
+        <p class="scroll-cue"><span aria-hidden="true">↓</span> Scroll to move</p>
+      </div>
+      <p class="visually-hidden" role="status" id="chapter-status"></p>
+    </section>
+
+    <section class="editorial" id="story" data-screen aria-labelledby="story-title">
+      <div class="section-head">
+        <p class="kicker">Why MERACH</p>
+        <h2 id="story-title">Movement belongs at home.</h2>
+      </div>
+      <div class="story-grid">
+        <div>
+          <p>MERACH started in Hangzhou in 2018 with a focus on home fitness. Today, its equipment and interactive training experiences make it easier to get moving at home.</p>
+          <a class="action" href="https://merachfit.com/pages/merach-story">Read the MERACH story ↗</a>
+        </div>
+        <div>
+          <img src="assets/app.webp" alt="MERACH App showing a workout plan on a phone" width="936" height="868" loading="lazy">
+          <h3>The MERACH App</h3>
+          <p>Follow guided workouts and track sessions with compatible equipment.</p>
+          <a class="action" href="https://merachfit.com/pages/app-landing">Explore the app ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" id="categories" data-screen aria-labelledby="cats-title">
+      <div class="section-head">
+        <p class="kicker">MERACH equipment</p>
+        <h2 id="cats-title">Find your way to move.</h2>
+      </div>
+      <ul class="cat-grid">
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/collections/walking-pad">Walking Pads</a></h3>
+        <p>Walking pads for desks and living spaces.</p>
+      </li>
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/collections/treadmills">Treadmills</a></h3>
+        <p>Treadmills for indoor walking and running.</p>
+      </li>
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/collections/rowing-machines">Rowing Machines</a></h3>
+        <ul class="cat-sub">
+          <li><a href="https://merachfit.com/collections/air-rowing-machine">Air</a></li>
+          <li><a href="https://merachfit.com/collections/water-rowing-machine">Water</a></li>
+          <li><a href="https://merachfit.com/collections/magnetic-rowing-machine">Magnetic</a></li>
+        </ul>
+      </li>
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/collections/exercise-bikes">Exercise Bikes</a></h3>
+        <ul class="cat-sub">
+          <li><a href="https://merachfit.com/collections/indoor-cycling-bikes">Indoor Cycling</a></li>
+          <li><a href="https://merachfit.com/collections/recumbent-bikes">Recumbent</a></li>
+        </ul>
+      </li>
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/collections/strength">Strength</a></h3>
+        <ul class="cat-sub">
+          <li><a href="https://merachfit.com/collections/smith-machine">Smith Machines</a></li>
+          <li><a href="https://merachfit.com/collections/benches">Benches</a></li>
+          <li><a href="https://merachfit.com/collections/barbell-weights">Barbell Weights</a></li>
+          <li><a href="https://merachfit.com/collections/training-1">Training</a></li>
+        </ul>
+      </li>
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/collections/others">Essential</a></h3>
+        <ul class="cat-sub">
+          <li><a href="https://merachfit.com/collections/vibration">Vibration Plates</a></li>
+          <li><a href="https://merachfit.com/collections/stepper">Steppers</a></li>
+          <li><a href="https://merachfit.com/collections/training">Training</a></li>
+        </ul>
+      </li>
+      <li class="cat-group">
+        <h3>Nova Series</h3>
+        <ul class="cat-sub">
+          <li><a href="https://merachfit.com/collections/novarow">NovaRow</a></li>
+          <li><a href="https://merachfit.com/collections/novawalk">NovaWalk</a></li>
+        </ul>
+      </li>
+      <li class="cat-group">
+        <h3><a href="https://merachfit.com/pages/app-landing">MERACH App</a></h3>
+        <p>Guided workouts and training tracking.</p>
+      </li>
+    </ul>
+  </section>
+  </main>
+
+  <footer class="site-foot">
+    <a class="brand" href="https://merachfit.com/"><img src="assets/merach-logo.png" alt="MERACH official website" width="159" height="21"></a>
+    <p>Brand experience prototype</p>
+  </footer>
+</body>
+</html>
