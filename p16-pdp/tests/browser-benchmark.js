@@ -1,0 +1,137 @@
+// Run this script with ego-browser nodejs. Both URLs must serve production builds.
+const task = await taskSpace('MERACH P16 performance');
+const page = task.page('p1');
+await page.cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+const install = () => {
+  const metrics = window.pdpMetrics = { commits: [], scroll: [], reads: 0, observer: [] };
+  window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+    supportsFiber: true,
+    inject: () => 1,
+    onCommitFiberRoot: (_, root) => {
+      let work = 0;
+      function walk(fiber) {
+        if (!fiber) return;
+        if ((fiber.flags & 1) && typeof fiber.type !== 'string') work++;
+        if (fiber.child !== fiber.alternate?.child) walk(fiber.child);
+        walk(fiber.sibling);
+      }
+      walk(root.current);
+      metrics.commits.push(work);
+    },
+  };
+  const listen = window.addEventListener.bind(window);
+  const rect = Element.prototype.getBoundingClientRect;
+  let inScroll = false;
+  Element.prototype.getBoundingClientRect = function () {
+    if (inScroll) metrics.reads++;
+    return rect.call(this);
+  };
+  window.addEventListener = (type, listener, options) => listen(type, type === 'scroll' ? function (event) {
+    const start = performance.now();
+    inScroll = true;
+    try { listener.call(this, event); }
+    finally {
+      inScroll = false;
+      metrics.scroll.push(performance.now() - start);
+    }
+  } : listener, options);
+  const NativeObserver = IntersectionObserver;
+  window.IntersectionObserver = class extends NativeObserver {
+    constructor(callback, options) {
+      super((entries, observer) => {
+        const start = performance.now();
+        callback(entries, observer);
+        metrics.observer.push(performance.now() - start);
+      }, options);
+    }
+  };
+};
+await page.cdp('Page.addScriptToEvaluateOnNewDocument', { source: '(' + install.toString() + ')()' });
+for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/']) {
+  await page.goto(url);
+  await page.waitForSelector('#p2-buy');
+  const result = await page.evaluate(async () => {
+    const metrics = window.pdpMetrics;
+    const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    const textButton = (root, expression) => Array.from(root.querySelectorAll('button'))
+      .find(button => expression.test(button.textContent.trim()));
+    const switcher = () => document.querySelector('[aria-label="Design plan switcher"]');
+    const plan2Nodes = document.querySelectorAll('#root *').length;
+    metrics.commits.length = 0;
+    textButton(document.querySelector('#p2-buy'), /MERACH P16 ELITE/).click();
+    await frame();
+    await frame();
+    const plan2Update = metrics.commits.slice();
+    textButton(switcher(), /^方案 1$/).click();
+    for (let i = 0; !document.querySelector('#buy') && i < 180; i++) await frame();
+    await frame();
+    await frame();
+    const plan1Nodes = document.querySelectorAll('#root *').length;
+    metrics.commits.length = 0;
+    textButton(document.querySelector('#buy'), /P16 ELITE/).click();
+    await frame();
+    await frame();
+    const plan1Update = metrics.commits.slice();
+    const cta = textButton(document.querySelector('#buy'), /^Add to cart/);
+    const target = cta.parentElement;
+    const calls = metrics.scroll.length;
+    const reads = metrics.reads;
+    const observer = metrics.observer.length;
+    const past = target.getBoundingClientRect().bottom + scrollY + 120;
+    for (let index = 1; index <= 100; index++) {
+      window.scrollTo({ top: past * index / 100, behavior: 'instant' });
+      await frame();
+    }
+    await frame();
+    const sticky = () => Boolean(document.querySelector('[data-sticky-bar="plan1"], .fixed.bottom-5.opacity-100'));
+    const stickyPast = sticky();
+    const pastGeometry = [scrollY, target.getBoundingClientRect().bottom, innerWidth, innerHeight];
+    const scroll = metrics.scroll.slice(calls);
+    const observations = metrics.observer.slice(observer);
+    const work = { scrollCalls: scroll.length, scrollMs: scroll.reduce((a, b) => a + b, 0), rectReads: metrics.reads - reads,
+      observerCalls: observations.length, observerMs: observations.reduce((a, b) => a + b, 0) };
+    window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 220, behavior: 'instant' });
+    await frame();
+    await frame();
+    await frame();
+    const stickyAtCTA = sticky();
+    if (!stickyPast || stickyAtCTA) throw new Error('Sticky bar did not track the CTA');
+    const updated = location.pathname.startsWith('/after/');
+    if (updated) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await frame();
+      await frame();
+      if (sticky()) throw new Error('Sticky appeared before the CTA');
+      window.scrollTo({ top: past, behavior: 'instant' });
+      await frame();
+      await frame();
+      if (!sticky()) throw new Error('Sticky missed an instant jump');
+      const plan1Bar = document.querySelector('[data-sticky-bar="plan1"]');
+      const stickyCard = plan1Bar.firstElementChild;
+      if (getComputedStyle(stickyCard).backgroundColor !== 'rgb(255, 255, 255)') throw new Error('Plan 1 sticky card is not opaque white');
+      textButton(switcher(), /^方案 2$/).click();
+      await frame();
+      await frame();
+      const plan2 = document.querySelector('#p2-buy');
+      const plan2Bar = document.querySelector('[data-sticky-bar="plan2"]');
+      if (getComputedStyle(plan2Bar).backgroundColor !== 'rgb(255, 255, 255)') throw new Error('Plan 2 sticky bar is not opaque white');
+      const plan2Scoped = plan2.closest('#p2-top');
+      plan2Scoped.querySelector('[aria-label="Select gallery image 5"]').click();
+      await frame();
+      if (plan2Scoped.querySelector('[aria-label="Select gallery image 5"]').getAttribute('aria-pressed') !== 'true') throw new Error('Gallery selection failed');
+      textButton(plan2, /Adjustable Weight Bench/).click();
+      plan2.querySelector('[role="checkbox"], input[type="checkbox"]').click();
+      await frame();
+      if (!plan2.textContent.includes('$2,629.98')) throw new Error('Accessory price was not applied');
+      textButton(plan2, /^Add to Cart$/).click();
+      await frame();
+      if (!document.body.textContent.includes('Cart (1)')) throw new Error('Cart did not increment');
+      textButton(Array.from(document.querySelectorAll('[aria-label="Design plan switcher"]')).at(-1), /^方案 1$/).click();
+      await frame();
+      await frame();
+      if (!textButton(document.querySelector('#buy'), /^Add to cart/).textContent.includes('$2,999.99')) throw new Error('Plan 1 variant state was lost');
+    }
+    return { pastGeometry, plan2Nodes, plan1Nodes, plan1Update, plan2Update, stickyPast, stickyAtCTA, ...work };
+  });
+  console.log({ url, ...result });
+}

@@ -10,6 +10,9 @@ export default defineConfig({
   base: './',
   resolve: {
     alias: {
+      react: fileURLToPath(new URL("./node_modules/react", import.meta.url)),
+      "react-dom": fileURLToPath(new URL("./node_modules/react-dom", import.meta.url)),
+      "lucide-react": fileURLToPath(new URL("./node_modules/lucide-react", import.meta.url)),
       '@': designSystemSrc,
     },
     dedupe: ['react', 'react-dom'],
