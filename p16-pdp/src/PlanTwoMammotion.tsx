@@ -297,12 +297,10 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
                 <Headphones className="h-4 w-4 text-[#5F646A]" />
                 <a href="https://merachfit.com/pages/merach-smith-assembly" className="hover:underline">Professional assembly available</a>
               </div>
-              <div>
-                <div className="mb-2.5 flex items-center gap-2 text-xs font-semibold text-black">
-                  <CreditCard className="h-4 w-4 text-[#5F646A]" />
-                  <span>Payment methods</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-x-2 gap-y-2.5">
+                <CreditCard aria-hidden="true" className="size-4 text-[#5F646A]" />
+                <h3 className="text-xs font-semibold text-black">Payment methods</h3>
+                <div className="col-start-2 flex flex-wrap gap-1.5">
                   {['Klarna', 'HSA / FSA', 'Visa', 'Mastercard', 'PayPal', 'Apple Pay'].map((m) => (
                     <span
                       key={m}
