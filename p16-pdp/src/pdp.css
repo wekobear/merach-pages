@@ -4,6 +4,20 @@
 @source not "../tests";
 @source not "../INVARIANTS.md";
 
+.p16-policies {
+  --policy-icon-width: 1rem;
+  --policy-gap: 0.625rem;
+}
+.p16-policy-title {
+  display: grid;
+  grid-template-columns: var(--policy-icon-width) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--policy-gap);
+}
+.p16-policy-body {
+  padding-inline-start: calc(var(--policy-icon-width) + var(--policy-gap));
+}
+
 .p16-spec-table [role="listitem"] > :first-child {
   flex: 0 0 min(42%, 10.5rem);
 }

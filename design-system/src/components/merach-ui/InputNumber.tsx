@@ -31,6 +31,8 @@ export interface MerachInputNumberProps extends MerachCommonProps {
   id?: string;
   /** @default 数值 when id is omitted */
   ariaLabel?: string;
+  decreaseLabel?: string;
+  increaseLabel?: string;
 }
 
 const SIZE_CLASSES: Record<MerachSize, string> = {
@@ -61,6 +63,8 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
   style,
   id,
   ariaLabel,
+  decreaseLabel = '减少',
+  increaseLabel = '增加',
 }) => {
   const { min, max, step } = normalizeRange(minProp, maxProp, stepProp, 9999);
   const places = normalizeDigits(digits ?? Math.max(decimalPlaces(step), decimalPlaces(min), decimalPlaces(max)));
@@ -125,7 +129,7 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
     >
       <button
         type="button"
-        aria-label="减少"
+        aria-label={decreaseLabel}
         disabled={minusDisabled}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => stepTo(-1)}
@@ -184,7 +188,7 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
 
       <button
         type="button"
-        aria-label="增加"
+        aria-label={increaseLabel}
         disabled={plusDisabled}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => stepTo(1)}

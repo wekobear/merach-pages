@@ -76,13 +76,18 @@ export const GIFTS = [
 
 export type Gift = (typeof GIFTS)[number];
 
-export interface Accessory {
+export interface AccessoryOption {
   id: string;
-  name: string;
   img: string;
   price: number;
-  originalPrice?: number;
   note?: string;
+}
+
+export interface Accessory extends AccessoryOption {
+  name: string;
+  originalPrice?: number;
+  optionLabel?: string;
+  alternatives?: AccessoryOption[];
   detail: string;
 }
 
@@ -95,14 +100,34 @@ const bench: Accessory = {
 const bumpers: Accessory = {
   id: "50803502842031", name: "Color Bumper Plates- Pair",
   img: media("p15-c-260.png", 240), price: 729.99,
-  note: "Multicolor / 260LB",
-  detail: "Color-coded plates for Olympic bars. The displayed price is for the multicolor 260 lb set.",
+  note: "Multicolor / 260 lb",
+  optionLabel: "Color / weight",
+  alternatives: [
+    { id: "50803502809263", note: "Multicolor / 100 lb", price: 299.99, img: media("P15-C-100.png", 240) },
+    { id: "50803502645423", note: "Multicolor / 10 lb Grey", price: 79.99, img: media("P15-color-plates_3.jpg", 240) },
+    { id: "50803502678191", note: "Multicolor / 15 lb Yellow", price: 109.99, img: media("P15-color-plates_4.jpg", 240) },
+    { id: "50803502710959", note: "Multicolor / 25 lb Green", price: 169.99, img: media("P15-color-plates_5.jpg", 240) },
+    { id: "50803502743727", note: "Multicolor / 35 lb Orange", price: 219.99, img: media("P15-color-plates_6.jpg", 240) },
+    { id: "50803502776495", note: "Multicolor / 45 lb Blue", price: 269.99, img: media("P15-color-plates_7.jpg", 240) },
+    { id: "50803503071407", note: "Black / 260 lb", price: 629.99, img: media("P15B-260_2.png", 240) },
+    { id: "50803503038639", note: "Black / 100 lb", price: 249.99, img: media("P15B-100.png", 240) },
+    { id: "50803502874799", note: "Black / 10 lb Grey", price: 59.99, img: media("p15-zt_4.jpg", 240) },
+    { id: "50803502907567", note: "Black / 15 lb Yellow", price: 89.99, img: media("p15-zt_5.jpg", 240) },
+    { id: "50803502940335", note: "Black / 25 lb Green", price: 149.99, img: media("p15-zt_6.jpg", 240) },
+    { id: "50803502973103", note: "Black / 35 lb Orange", price: 199.99, img: media("p15-zt_7.jpg", 240) },
+    { id: "50803503005871", note: "Black / 45 lb Blue", price: 249.99, img: media("p15-zt_2.jpg", 240) },
+  ],
+  detail: "Bumper plates for Olympic bars.",
 };
 const tiles: Accessory = {
   id: "50811797799087", name: "Interlocking Rubber Gym Floor Tiles",
   img: media("1-5_509bb149-721b-4f90-aa85-f73341c633d1.jpg", 240), price: 99.99,
   note: "6 interlocking tiles",
-  detail: "Six interlocking rubber tiles cover approximately 16 sq ft.",
+  optionLabel: "Set",
+  alternatives: [
+    { id: "50811797831855", note: "6 edge ramps + 1 corner", price: 79.99, img: media("2603.png", 240) },
+  ],
+  detail: "Six interlocking tiles cover approximately 16 sq ft. Matching edge ramps are available separately.",
 };
 const barbell: Accessory = {
   id: "50802837520559", name: "Performance Olympic Barbell – 20KG, 1,000 LB Capacity",
@@ -114,7 +139,11 @@ const walkingPad: Accessory = {
   id: "46968350310575", name: "MERACH UltraWalk W60 Plus",
   img: media("T27S2A.jpg", 240), price: 349.99, originalPrice: 499.99,
   note: "Silver",
-  detail: "UltraWalk W60 Plus in silver.",
+  optionLabel: "Color",
+  alternatives: [
+    { id: "46968350277807", note: "Grey", price: 349.99, img: media("T27B2A.jpg", 240) },
+  ],
+  detail: "MERACH UltraWalk W60 Plus walking pad.",
 };
 const rower: Accessory = {
   id: "44061212115119", name: "NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor",
@@ -128,6 +157,10 @@ const bike: Accessory = {
   note: "Self-powered",
   detail: "An exercise bike with self-powered operation and automatic resistance.",
 };
+
+export function accessoryOption(item: Accessory, skuId = item.id): AccessoryOption {
+  return item.alternatives?.find(option => option.id === skuId) ?? item;
+}
 
 export const ADDONS = {
   weights: { title: 'Barbell & weights', items: [bumpers, barbell] },

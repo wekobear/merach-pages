@@ -26,11 +26,11 @@ import type {
 } from '@/components/merach-ui';
 import { BoxGrid, Comparison, PlanHeader, ReviewCards, SpecsAndFAQ } from './Sections';
 import ComparisonExplorer from './ComparisonExplorer';
-import { PackageBuilder, type AccessoryDetail } from './PackageBuilder';
+import { PackageBuilder, type AccessoryChoice, type AccessorySelection } from './PackageBuilder';
 import { GiftImage } from './GiftImage';
 import { ProductMedia } from './ProductMedia';
-import { ADDON_CATALOG, GALLERY, GIFTS, VARIANTS } from './data.ts';
-import type { VariantKey } from './data.ts';
+import { accessoryOption, ADDON_CATALOG, GALLERY, GIFTS, VARIANTS } from './data.ts';
+import type { Accessory, VariantKey } from './data.ts';
 import { PRODUCT_TITLE, REVIEW_SUMMARY } from './productData';
 import { formatMoney, openOfferForm, quote } from './pricing.ts';
 import { usePurchaseFeedback, type PlanProps } from './purchase';
@@ -44,21 +44,34 @@ const productHighlights = [
 
 export default function PlanTwo({ planSwitcher }: PlanProps) {
   const [variant, setVariant] = useState<VariantKey>('pro');
-  const [selectedAcc, setSelectedAcc] = useState<Record<string, boolean>>({});
+  const [selectedAcc, setSelectedAcc] = useState<AccessorySelection>({});
   const [activeAnchor, setActiveAnchor] = useState<string>('overview');
   const [cartCount, setCartCount] = useState<number>(0);
-  const [accModal, setAccModal] = useState<AccessoryDetail | null>(null);
+  const [accModal, setAccModal] = useState<Accessory | null>(null);
   const { toast, triggerToast, closeToast } = usePurchaseFeedback();
   const activeVariant = VARIANTS[variant];
-  const selectedItems = ADDON_CATALOG.filter(({ id }) => selectedAcc[id]);
+  const selectedItems = ADDON_CATALOG.flatMap(item => {
+    const choice = selectedAcc[item.id];
+    return choice ? [{ price: accessoryOption(item, choice.skuId).price, quantity: choice.quantity }] : [];
+  });
   const { price: grandTotal, accessories: accessoriesTotal, discount, threshold } = quote(variant, selectedItems);
   const { monthly } = quote(variant, []);
 
   function selectAccessories(ids: string[], enabled: boolean) {
     setSelectedAcc(previous => {
       const next = { ...previous };
-      for (const id of ids) next[id] = enabled;
+      for (const id of ids) {
+        if (enabled) next[id] ??= { skuId: id, quantity: 1 };
+        else delete next[id];
+      }
       return next;
+    });
+  }
+
+  function configureAccessory(id: string, change: Partial<AccessoryChoice>) {
+    setSelectedAcc(previous => {
+      const choice = previous[id];
+      return choice ? { ...previous, [id]: { ...choice, ...change } } : previous;
     });
   }
 
@@ -74,24 +87,23 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
     {
       key: 'shipping',
       title: (
-        <span className="inline-flex items-center gap-2.5 text-sm font-medium text-black">
-          <Truck className="h-4 w-4 text-[#5F646A]" />
-          Free shipping · 30-day returns · lifetime frame warranty
+        <span className="p16-policy-title text-sm font-medium text-black">
+          <Truck aria-hidden="true" className="size-4 text-[#5F646A]" />
+          <span>Free shipping · 30-day returns · lifetime frame warranty</span>
         </span>
       ),
-      content:
-        'Eligible orders ship free to the contiguous U.S. Large equipment is delivered curbside. Eligible returns require approval within 30 days of delivery. The P16 frame is covered for life and parts for two years.',
+      content: <p className="p16-policy-body">Eligible orders ship free to the contiguous U.S. Large equipment is delivered curbside. Eligible returns require approval within 30 days of delivery. The P16 frame is covered for life and parts for two years.</p>,
     },
     {
       key: 'promo',
       title: (
-        <span className="inline-flex items-center gap-2.5 text-sm font-medium text-black">
-          <Gift className="h-4 w-4 text-[#5F646A]" />
-          Bundle &amp; save more
+        <span className="p16-policy-title text-sm font-medium text-black">
+          <Gift aria-hidden="true" className="size-4 text-[#5F646A]" />
+          <span>Bundle &amp; save more</span>
         </span>
       ),
       content: (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#5F646A]">
+        <div className="p16-policy-body flex flex-col items-start gap-2 text-sm text-[#5F646A]">
           <span>Spend $1,500 to save $100, $2,500 to save $150, or $3,500 to save $200. Request your offer by email.</span>
           <Button
             variant="outline"
@@ -245,7 +257,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
               </div>
             </div>
 
-            <PackageBuilder selected={selectedAcc} onDetail={setAccModal} onChange={selectAccessories} />
+            <PackageBuilder selected={selectedAcc} onDetail={setAccModal} onChange={selectAccessories} onConfigure={configureAccessory} />
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
               <div className="flex items-center gap-3.5 border-b border-[#E5E5EA] pb-4">
@@ -258,7 +270,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
                   <div className="truncate text-sm font-semibold text-black">MERACH {activeVariant.name}</div>
                   <div className="mt-0.5 text-xs text-[#5F646A]">
                     {accessoriesTotal > 0
-                      ? `Includes +$${accessoriesTotal.toFixed(2)} selected accessories`
+                      ? `Selected accessories · ${formatMoney(accessoriesTotal)}`
                       : 'Includes both free gifts'}
                   </div>
                 </div>
@@ -292,7 +304,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             </div>
 
             <div className="space-y-4 pt-1">
-              <Collapse items={policyCollapse} accordion />
+              <Collapse className="p16-policies" items={policyCollapse} accordion />
               <div className="flex items-center gap-2.5 border-b border-[#E5E5EA] pb-4 text-sm font-medium text-black">
                 <Headphones className="h-4 w-4 text-[#5F646A]" />
                 <a href="https://merachfit.com/pages/merach-smith-assembly" className="hover:underline">Professional assembly available</a>
@@ -390,7 +402,8 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
               className="mx-auto h-40 w-40 rounded-[6px] bg-[#F6F6F6] object-contain p-3"
             />
             <p className="text-sm text-[#5F646A]">{accModal.detail}</p>
-            <div className="text-base font-semibold text-black">${accModal.price.toFixed(2)}</div>
+            {accModal.alternatives && <p className="text-sm">{accModal.note}</p>}
+            <div className="text-base font-semibold text-black">{formatMoney(accModal.price)}</div>
           </div>
         )}
       </Dialog>

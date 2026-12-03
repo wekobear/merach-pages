@@ -15,8 +15,8 @@ export function bundleOffer(subtotal: number) {
     ?? { threshold: 0, discount: 0 };
 }
 
-export function quote(variant: VariantKey, selected: readonly { price: number }[]) {
-  const accessoryCents = selected.reduce((cents, { price }) => cents + toCents(price), 0);
+export function quote(variant: VariantKey, selected: readonly { price: number; quantity?: number }[]) {
+  const accessoryCents = selected.reduce((cents, { price, quantity = 1 }) => cents + toCents(price) * quantity, 0);
   const price = (toCents(VARIANTS[variant].price) + accessoryCents) / 100;
   const { threshold, discount } = bundleOffer(price);
   return {

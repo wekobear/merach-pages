@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import test from 'node:test';
-import { ADDONS, ADDON_CATALOG, GIFTS, GALLERY, PRODUCT_GALLERY, DETAIL_GALLERY, LOGO, VARIANTS } from '../src/data.ts';
+import { accessoryOption, ADDONS, ADDON_CATALOG, GIFTS, GALLERY, PRODUCT_GALLERY, DETAIL_GALLERY, LOGO, VARIANTS } from '../src/data.ts';
 import { bundleOffer, cartQuantity, quote, stickyVisible } from '../src/pricing.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -28,6 +28,19 @@ test('both plans quote each variant and every accessory subset at the published 
       assert.deepEqual(quote(variant, [...selected].reverse()), result);
     }
   }
+});
+
+test('changing accessory SKU and quantity updates the subtotal and its bundle tier', () => {
+  const plates = ADDONS.weights.items[0];
+  const blackPair = accessoryOption(plates, '50803502874799');
+  assert.equal(blackPair.price, 59.99);
+  assert.notEqual(blackPair.img, plates.img);
+  const result = quote('pro', [{ ...blackPair, quantity: 4 }]);
+  assert.equal(result.accessories, 239.96);
+  assert.equal(result.price, 2539.95);
+  assert.equal(result.discount, 150);
+  assert.equal(quote('pro', [{ ...blackPair, quantity: 3 }]).discount, 100);
+  assert.equal(quote('pro', [{ ...accessoryOption(plates), quantity: 2 }]).discount, 200);
 });
 
 test('bundle thresholds apply starting at the listed subtotal', () => {
