@@ -1,11 +1,15 @@
 import { memo, useState } from 'react';
 import {
   CreditCard,
+  DraftingCompass,
   FileText,
   Gift,
   Headphones,
+  Scaling,
+  SlidersVertical,
   TicketPercent,
   Truck,
+  Weight,
 } from 'lucide-react';
 import {
   Button,
@@ -30,6 +34,13 @@ import type { VariantKey } from './data.ts';
 import { PRODUCT_TITLE, REVIEW_SUMMARY } from './productData';
 import { formatMoney, openOfferForm, quote } from './pricing.ts';
 import { usePurchaseFeedback, type PlanProps } from './purchase';
+
+const productHighlights = [
+  { icon: DraftingCompass, text: 'Quick-Tilt™ switches between vertical and 7° Smith bar paths without tools.' },
+  { icon: Weight, text: 'The 3 × 3 in steel frame supports up to 2,000 lb.' },
+  { icon: SlidersVertical, text: 'Independent 2:1 cable systems use aluminum pulleys with 31 height settings.' },
+  { icon: Scaling, text: 'Seven workout stations share a 38 sq ft footprint.' },
+];
 
 export default function PlanTwo({ planSwitcher }: PlanProps) {
   const [variant, setVariant] = useState<VariantKey>('pro');
@@ -164,23 +175,13 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             </div>
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
-              <ul className="space-y-2 text-xs leading-relaxed text-[#18181B]">
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>Quick-Tilt™ switches between vertical and 7° Smith bar paths without tools.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>The 3 × 3 in steel frame supports up to 2,000 lb.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>Independent 2:1 cable systems use aluminum pulleys with 31 height settings.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>Seven workout stations share a 38 sq ft footprint.</span>
-                </li>
+              <ul aria-label="Product highlights" className="space-y-2.5 text-xs leading-relaxed text-[#18181B]">
+                {productHighlights.map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex items-start gap-2.5">
+                    <Icon aria-hidden="true" size={17} strokeWidth={1.75} className="mt-px shrink-0 text-[#0077A8]" />
+                    <span>{text}</span>
+                  </li>
+                ))}
               </ul>
               <div className="mt-3">
                 <Link href="#p2-overview" variant="brand" className="text-xs font-medium">Learn more</Link>
