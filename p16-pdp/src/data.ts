@@ -3,6 +3,7 @@ export const media = (file: string, width: number) => `https://merachfit.com/cdn
 
 interface VariantConfig {
   name: string;
+  shopifyId: string;
   price: number;
   packages: string;
   shortSpec: string;
@@ -14,16 +15,18 @@ interface VariantConfig {
 export const VARIANTS: Record<VariantKey, VariantConfig> = {
   pro: {
     name: 'P16 PRO',
+    shopifyId: '50711497015471',
     price: 2299.99,
-    packages: '7 packages (PRO)',
+    packages: '7 packages',
     shortSpec: '220 lb/side · Plate-loaded',
     subSpec: 'Bring your own Olympic plates',
     summary: 'Best for lifters who already own plates and want maximum load flexibility.',
   },
   elite: {
     name: 'P16 ELITE',
-    price: 2999.99,
-    packages: '11 packages (ELITE)',
+    shopifyId: '50711497048239',
+    price: 2899.99,
+    packages: '11 packages',
     shortSpec: 'Dual 145 lb stacks · 365 lb/side',
     subSpec: 'Train out of the box',
     summary: 'Dual built-in weight stacks for instant pin-select changes with zero plates to buy.',
@@ -35,94 +38,130 @@ function galleryImage(file: string, alt: string) {
   return { src: media(file, 1000), thumb: media(file, 160), alt };
 }
 
-export const GALLERY = [
-  galleryImage('P16-BF-price-gurantee_1.png', 'MERACH P16 All-in-one Angled Smith Machine Front View'),
-  galleryImage('P16B2-bf-price-gurantee.png', 'MERACH P16 ELITE Dual Weight Stacks'),
-  galleryImage('P16-zt-1.jpg', 'MERACH P16 Home Gym Setup'),
-  galleryImage('p16-shop-feature_8.jpg', 'MERACH P16 3x3 Commercial Steel Uprights'),
-  galleryImage('p16-shop-feature_9.jpg', 'MERACH P16 2:1 Cable Crossover'),
+export const PRODUCT_GALLERY = [
+  { src: './assets/p16-pro.webp', thumb: './assets/p16-pro.webp', alt: 'MERACH P16 PRO' },
+  { src: './assets/p16-elite.webp', thumb: './assets/p16-elite.webp', alt: 'MERACH P16 ELITE with dual 145 lb weight stacks' },
+  { src: './assets/p16-christmas-gifts.webp', thumb: './assets/p16-christmas-gifts.webp', alt: 'P16 Christmas gifts: hip abduction seat and barbell collars' },
+  galleryImage('P16-zt-1.jpg', 'Equipment included with the P16'),
 ];
 
+export const DETAIL_GALLERY = [
+  galleryImage("p16-detail_7.jpg", "MERACH P16 equipment detail · 1"),
+  galleryImage("p16-detail_13.jpg", "MERACH P16 equipment detail · 2"),
+  galleryImage("p16-detail_1.jpg", "MERACH P16 equipment detail · 3"),
+  galleryImage("p16-detail_3.jpg", "MERACH P16 equipment detail · 4"),
+  galleryImage("P16-lifestyle_8.jpg", "Training with the MERACH P16 · 5"),
+  galleryImage("P16-lifestyle_1.jpg", "Training with the MERACH P16 · 6"),
+  galleryImage("P16-lifestyle_5.jpg", "Training with the MERACH P16 · 7"),
+  galleryImage("p16-detail_2.jpg", "MERACH P16 equipment detail · 8"),
+  galleryImage("p16-detail_6.jpg", "MERACH P16 equipment detail · 9"),
+  galleryImage("p16-detail_4.jpg", "MERACH P16 equipment detail · 10"),
+  galleryImage("p16-detail_8.jpg", "MERACH P16 equipment detail · 11"),
+  galleryImage("p16-detail_5.jpg", "MERACH P16 equipment detail · 12"),
+  galleryImage("p16-detail_9.jpg", "MERACH P16 equipment detail · 13"),
+  galleryImage("p16-detail_10.jpg", "MERACH P16 equipment detail · 14"),
+  galleryImage("p16-detail_11.jpg", "MERACH P16 equipment detail · 15"),
+  galleryImage("p16-detail_12.jpg", "MERACH P16 equipment detail · 16"),
+  galleryImage("p16-detail_14.jpg", "MERACH P16 equipment detail · 17"),
+  galleryImage("P16-lifestyle_3.jpg", "Training with the MERACH P16 · 18"),
+  galleryImage("P16-lifestyle_6.jpg", "Training with the MERACH P16 · 19"),
+  galleryImage("P16-lifestyle_2.jpg", "Training with the MERACH P16 · 20"),
+];
+export const GALLERY = [...PRODUCT_GALLERY, ...DETAIL_GALLERY];
+
 export const GIFTS = [
-  {
-    id: 'plates',
-    desc: 'Commercial rubber plates · Worth $249.99',
-    name: 'Bumper Plates 100 lb',
-    sub: 'Commercial rubber plates, ready for PRO or ELITE.',
-    value: '$249.99',
-    img: media('P15B-100.png', 120),
-  },
-  {
-    id: 'bench',
-    desc: 'Incline, flat & decline · Worth $199.99',
-    name: 'Adjustable Weight Bench',
-    sub: 'Incline, flat & decline support for Smith and cable presses.',
-    value: '$199.99',
-    img: media('P14-bench-1.jpg', 120),
-  },
+  { id: 'seat', name: 'Hip abduction seat', value: '$89.99', desc: 'Included with the P16', sub: 'Hip abduction seat' },
+  { id: 'collars', name: 'Barbell collars', value: '$39.99', desc: 'Included with the P16', sub: 'Barbell collars' },
 ] as const;
 
-export type GiftId = (typeof GIFTS)[number]['id'];
+export type Gift = (typeof GIFTS)[number];
 
-function accessory(id: string, name: string, file: string, price: number, options?: { note?: string; originalPrice?: number }) {
-  return { id, name, img: media(file, 120), price, ...options };
+export interface Accessory {
+  id: string;
+  name: string;
+  img: string;
+  price: number;
+  originalPrice?: number;
+  note?: string;
+  detail: string;
 }
 
-const changePlates = accessory('w2', 'MERACH Change Weight Plates', 'P15B-100.png', 79.99, { note: '1.25–17.5 lb' });
-const adjustableBench = accessory('b1', 'FID Adjustable Bench P18 · 1,700 lb', 'P18-ZT_2.jpg', 329.99);
-const tiles = accessory('a1', 'Interlocking Rubber Floor Tiles', '1-5_509bb149-721b-4f90-aa85-f73341c633d1.jpg', 89.99);
-const walkingPad = accessory('a2', 'Merach UltraWalk W60 Plus', 'w60-mian-pp-0928-3.png', 299.99, {
-  originalPrice: 499.99, note: 'Save $200',
-});
+const bench: Accessory = {
+  id: "50794492887215", name: "FID Adjustable Weight Bench P18",
+  img: media("P18-ZT_2.jpg", 240), price: 329.99,
+  note: "1,700 lb capacity",
+  detail: "The P18 supports flat, incline and decline training. Its adjustable headrest has five positions.",
+};
+const bumpers: Accessory = {
+  id: "50803502842031", name: "Color Bumper Plates- Pair",
+  img: media("p15-c-260.png", 240), price: 729.99,
+  note: "Multicolor / 260LB",
+  detail: "Color-coded plates for Olympic bars. The displayed price is for the multicolor 260 lb set.",
+};
+const tiles: Accessory = {
+  id: "50811797799087", name: "Interlocking Rubber Gym Floor Tiles",
+  img: media("1-5_509bb149-721b-4f90-aa85-f73341c633d1.jpg", 240), price: 99.99,
+  note: "6 interlocking tiles",
+  detail: "Six interlocking rubber tiles cover approximately 16 sq ft.",
+};
+const barbell: Accessory = {
+  id: "50802837520559", name: "Performance Olympic Barbell – 20KG, 1,000 LB Capacity",
+  img: media("p17ms1.jpg", 240), price: 149.99,
+  note: "20 kg · 1,000 lb capacity",
+  detail: "A 20 kg Olympic bar with a 1,000 lb static load rating, diamond knurling and needle bearings.",
+};
+const walkingPad: Accessory = {
+  id: "46968350310575", name: "MERACH UltraWalk W60 Plus",
+  img: media("T27S2A.jpg", 240), price: 349.99, originalPrice: 499.99,
+  note: "Silver",
+  detail: "UltraWalk W60 Plus in silver.",
+};
+const rower: Accessory = {
+  id: "44061212115119", name: "NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor",
+  img: media("1_7.png", 240), price: 559.99, originalPrice: 759.99,
+  note: "Backlit monitor",
+  detail: "An air rower with local workout storage and a backlit LCD monitor.",
+};
+const bike: Accessory = {
+  id: "45777037197487", name: "S29 Eco Self-Powered & Auto-Resistance Exercise Bike",
+  img: media("Frame_1288116241_2.jpg", 240), price: 399.99, originalPrice: 639.99,
+  note: "Self-powered",
+  detail: "An exercise bike with self-powered operation and automatic resistance.",
+};
 
 export const ADDONS = {
-  weights: {
-    title: 'Weights',
-    items: [accessory('w1', 'MERACH Color Bumper Plates — Pair', 'p15-c-260.png', 729.99, { note: '8 weights / colors' }), changePlates],
-  },
-  bench: {
-    title: 'Bench & Lower Body',
-    items: [
-      adjustableBench,
-      accessory('b2', 'Seated Hip Abductor Machine', '2519BL-01_cbec0396-556b-48b4-b64f-950a9b0e9e47.webp', 89.99, {
-        originalPrice: 239.99, note: 'Save $150',
-      }),
-    ],
-  },
-  acc: { title: 'Gym Accessories', items: [tiles, walkingPad] },
-  cardio: {
-    title: 'Cardio Companions',
-    items: [
-      { ...walkingPad, name: 'UltraWalk W60 Plus Walking Pad', note: undefined },
-      accessory('c2', 'NovaRow R50 Pro Air Rower', '1_7.png', 474.99, { originalPrice: 759.99 }),
-      accessory('c3', 'S29 Eco Self-Powered Bike', 'Frame_1288116241_2.jpg', 379.99, { originalPrice: 639.99 }),
-    ],
-  },
+  weights: { title: 'Barbell & weights', items: [bumpers, barbell] },
+  bench: { title: 'Benches', items: [bench] },
+  acc: { title: 'Flooring', items: [tiles] },
+  cardio: { title: 'Cardio', items: [walkingPad, rower, bike] },
 };
 
 export type AddonCategory = keyof typeof ADDONS;
-export const ADDON_CATALOG = [...new Map(Object.values(ADDONS).flatMap(({ items }) => items.map((item) => [item.id, item]))).values()];
-
-export const INLINE_ACCESSORIES = [
-  { ...adjustableBench, detail: 'Heavy-duty 1,700 lb rated commercial bench with 7 backrest positions and transport wheels.' },
-  { ...tiles, detail: 'High-density shock-absorbing tiles sized for the 38 sq ft P16 footprint.' },
-  { ...changePlates, name: 'MERACH Change Weight Plates (1.25–17.5 lb)',
-    detail: 'Micro-loading fractional plates for progressive overload on Smith and cable lifts.' },
+export const PACKAGE_GROUPS = [
+  { key: 'gym', name: 'Complete your homegym', summary: 'Bench, plates, flooring and barbell', items: [bench, bumpers, tiles, barbell] },
+  { key: 'cardio', name: 'Cardio', summary: 'Walking pad, air rower and exercise bike', items: ADDONS.cardio.items },
 ];
+export const ADDON_CATALOG = PACKAGE_GROUPS.flatMap(({ items }) => items);
 
 export const BOX_ITEMS = [
-  { img: media('p16-box_13.jpg', 200), name: 'Curl bar ×1', value: '$59' },
-  { img: media('p16-box_14.jpg', 200), name: 'Straight bar ×1', value: '$69' },
-  { img: media('p16-box_15.jpg', 200), name: 'T-bar ×1', value: '$49' },
-  { img: media('p16-box_16.jpg', 200), name: 'Triceps rope ×1', value: '$19' },
-  { img: media('p16-box_17.jpg', 200), name: 'Ankle strap ×1', value: '$15' },
-  { img: media('p16-box_2.jpg', 200), name: 'Cable handles ×2', value: '$39' },
-  { img: media('p16-box_8.jpg', 200), name: 'Safety arms pair', value: '$129' },
-  { img: media('p16-box_7.jpg', 200), name: 'Sandwich J-hooks', value: '$69' },
-  { img: media('p16-box_10.jpg', 200), name: '360° landmine', value: '$79' },
-  { img: media('p16-box_11.jpg', 200), name: 'Row footboard', value: '$49' },
-  { img: media('p16-box_3.jpg', 200), name: '11-pos leg holder', value: '$59' },
-  { img: media('p16-box_12.jpg', 200), name: 'Pegboard + 8 hooks', value: '$89' },
+  { img: media("p16-box_13.jpg", 200), name: "Curl bar × 1", value: "Included" },
+  { img: media("p16-box_14.jpg", 200), name: "Straight bar × 1", value: "Included" },
+  { img: media("p16-box_15.jpg", 200), name: "T-bar × 1", value: "Included" },
+  { img: media("p16-box_16.jpg", 200), name: "Triceps rope × 1", value: "Included" },
+  { img: media("p16-box_17.jpg", 200), name: "Ankle strap × 1", value: "Included" },
+  { img: media("p16-box_18.jpg", 200), name: "Extension strap × 1", value: "Included" },
+  { img: media("p16-box_2.jpg", 200), name: "Cable handles × 2", value: "Included" },
+  { img: media("p16-box_8.jpg", 200), name: "Safety arms 1 pair", value: "Included" },
+  { img: media("p16-box_11.jpg", 200), name: "Row footboard × 1", value: "Included" },
+  { img: media("p16-box_12.jpg", 200), name: "Pegboard × 1", value: "Included" },
+  { img: media("p16-box_9.jpg", 200), name: "Smith bars 1 pair", value: "Included" },
+  { img: media("p16-box_10.jpg", 200), name: "360° landmine × 1", value: "Included" },
+  { img: media("p16-box_7.jpg", 200), name: "Sandwich J-hooks 1 pair", value: "Included" },
+  { img: media("p16-box_3.jpg", 200), name: "11-position leg holder × 1", value: "Included" },
+  { img: media("p16-box_4.jpg", 200), name: "Lat pulldown extender × 1", value: "Included" },
+  { img: media("p16-box_5.jpg", 200), name: "145 lb weight stack × 2", value: "ELITE" },
+  { img: media("p16-box_1.jpg", 200), name: "Barbell collars × 6", value: "Included" },
+  { img: media("p16-box_19.jpg", 200), name: "Accessory hooks × 8", value: "Included" },
 ];
 
 export const LOGO = './assets/merach-logo-dark.svg';

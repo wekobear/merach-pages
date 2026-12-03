@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import { CornerDownRight, ThumbsUp } from 'lucide-react';
 import { Avatar } from './Avatar';
 import { Rate } from './Rate';
@@ -16,7 +16,7 @@ export interface MerachCommentProps extends MerachCommonProps {
   content?: ReactNode;
   /** Star rating shown read-only (0–5). */
   rating?: number;
-  /** Verification label, e.g. `已购认证`. */
+  /** Verification label or a styled Tag. */
   badge?: ReactNode;
   likes?: number;
   /** @default false */
@@ -60,7 +60,9 @@ export const Comment: React.FC<MerachCommentProps> = ({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="text-[14px] font-semibold text-[var(--foreground)]">{author}</span>
-          {badge != null && <Tag size="sm" intent="brand">{badge}</Tag>}
+          {badge != null && (isValidElement(badge) && badge.type === Tag
+            ? badge
+            : <Tag size="sm" intent="brand">{badge}</Tag>)}
           {datetime != null && (
             <span className="ml-auto text-[12px] tabular-nums text-[var(--muted)]">{datetime}</span>
           )}

@@ -116,20 +116,19 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       const plan2Bar = document.querySelector('[data-sticky-bar="plan2"]');
       if (getComputedStyle(plan2Bar).backgroundColor !== 'rgb(255, 255, 255)') throw new Error('Plan 2 sticky bar is not opaque white');
       const plan2Scoped = plan2.closest('#p2-top');
-      plan2Scoped.querySelector('[aria-label="Select gallery image 5"]').click();
+      plan2Scoped.querySelector('[aria-label="Select gallery image 4"]').click();
       await frame();
-      if (plan2Scoped.querySelector('[aria-label="Select gallery image 5"]').getAttribute('aria-pressed') !== 'true') throw new Error('Gallery selection failed');
-      textButton(plan2, /Adjustable Weight Bench/).click();
+      if (plan2Scoped.querySelector('[aria-label="Select gallery image 4"]').getAttribute('aria-pressed') !== 'true') throw new Error('Gallery selection failed');
       plan2.querySelector('[role="checkbox"], input[type="checkbox"]').click();
       await frame();
       if (!plan2.textContent.includes('$2,629.98')) throw new Error('Accessory price was not applied');
-      textButton(plan2, /^Add to Cart$/).click();
+      textButton(plan2, /^Add to cart$/i).click();
       await frame();
       if (!document.body.textContent.includes('Cart (1)')) throw new Error('Cart did not increment');
       textButton(Array.from(document.querySelectorAll('[aria-label="Design plan switcher"]')).at(-1), /^方案 1$/).click();
       await frame();
       await frame();
-      if (!textButton(document.querySelector('#buy'), /^Add to cart/).textContent.includes('$2,999.99')) throw new Error('Plan 1 variant state was lost');
+      if (!textButton(document.querySelector('#buy'), /^Add to cart/).textContent.includes('$2,899.99')) throw new Error('Plan 1 variant state was lost');
     }
     return { pastGeometry, plan2Nodes, plan1Nodes, plan1Update, plan2Update, stickyPast, stickyAtCTA, ...work };
   });

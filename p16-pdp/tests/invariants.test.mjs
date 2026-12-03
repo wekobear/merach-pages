@@ -1,46 +1,51 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import test from 'node:test';
-import { ADDONS, ADDON_CATALOG, GIFTS, GALLERY, INLINE_ACCESSORIES, LOGO, VARIANTS } from '../src/data.ts';
-import { cartQuantity, quote, stickyVisible } from '../src/pricing.ts';
+import { ADDONS, ADDON_CATALOG, GIFTS, GALLERY, PRODUCT_GALLERY, DETAIL_GALLERY, LOGO, VARIANTS } from '../src/data.ts';
+import { bundleOffer, cartQuantity, quote, stickyVisible } from '../src/pricing.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const cents = (usd) => Math.round(usd * 100);
 const tsx = readdirSync(new URL('../src/', import.meta.url)).filter((name) => name.endsWith('.tsx'));
 const cssFiles = () => readdirSync(new URL('../dist/assets/', import.meta.url)).filter((name) => name.endsWith('.css'));
 
-for (const [name, catalog] of [
-  ['Plan 1', ADDON_CATALOG],
-  ['Plan 2', INLINE_ACCESSORIES],
-]) {
-  test(`${name} satisfies pricing algebra for every variant, gift, and accessory subset`, () => {
-    assert.equal(new Set(catalog.map(({ id }) => id)).size, catalog.length);
-    assert.equal(new Set(GIFTS.map(({ id }) => id)).size, GIFTS.length);
-    for (const [variant, { price: base }] of Object.entries(VARIANTS)) {
-      for (const { id } of GIFTS) {
-        for (let mask = 0; mask < 2 ** catalog.length; mask++) {
-          const selection = catalog.filter((_, index) => mask & (1 << index));
-          const result = quote(variant, id, selection);
-          const sum = selection.reduce((total, item) => total + cents(item.price), 0);
-          assert.equal(result.gift.id, id);
-          assert.equal(cents(result.accessories), sum);
-          assert.equal(cents(result.price), cents(base) + sum);
-          assert.equal(cents(result.earlyBird), cents(result.price) - 15000);
-          assert.equal(result.monthly, result.price / 4);
-          assert.ok(result.earlyBird >= 0 && result.accessories >= 0);
-          assert.deepEqual(quote(variant, id, [...selection].reverse()), result);
-          catalog.forEach((item, index) => {
-            if (!(mask & (1 << index))) {
-              const added = quote(variant, id, [...selection, item]);
-              assert.ok(added.price >= result.price);
-              assert.equal(cents(added.price) - cents(result.price), cents(item.price));
-            }
-          });
-        }
-      }
+test('both plans quote each variant and every accessory subset at the published bundle tier', () => {
+  assert.equal(ADDON_CATALOG.length, 7);
+  assert.equal(new Set(ADDON_CATALOG.map(({ id }) => id)).size, 7);
+  assert.deepEqual(GIFTS.map(({ id }) => id), ['seat', 'collars']);
+  for (const [variant, { price: base }] of Object.entries(VARIANTS)) {
+    for (let mask = 0; mask < 2 ** ADDON_CATALOG.length; mask++) {
+      const selected = ADDON_CATALOG.filter((_, i) => mask & (1 << i));
+      const accessories = selected.reduce((total, item) => total + cents(item.price), 0);
+      const total = cents(base) + accessories;
+      const discount = total >= 350000 ? 200 : total >= 250000 ? 150 : 100;
+      const result = quote(variant, selected);
+      assert.equal(cents(result.accessories), accessories);
+      assert.equal(cents(result.price), total);
+      assert.equal(result.discount, discount);
+      assert.equal(cents(result.discountedPrice), total - cents(discount));
+      assert.equal(result.monthly, result.price / 4);
+      assert.deepEqual(quote(variant, [...selected].reverse()), result);
     }
-  });
-}
+  }
+});
+
+test('bundle thresholds apply starting at the listed subtotal', () => {
+  for (const [subtotal, threshold, discount] of [
+    [1499.99, 0, 0], [1500, 1500, 100],
+    [2499.99, 1500, 100], [2500, 2500, 150],
+    [3499.99, 2500, 150], [3500, 3500, 200],
+  ]) assert.deepEqual(bundleOffer(subtotal), { threshold, discount });
+});
+
+test('published product imagery and the 3D preview resolve from the built Pages subpath', () => {
+  assert.equal(PRODUCT_GALLERY.length, 4);
+  assert.equal(DETAIL_GALLERY.length, 20);
+  for (const file of [...new Set(PRODUCT_GALLERY.flatMap(({ src, thumb }) => [src, thumb])),'./assets/p16-preview.glb']) {
+    if (file.startsWith('./')) assert.ok(existsSync(new URL('../dist/' + file, import.meta.url)), file);
+    else assert.equal(new URL(file).hostname, 'merachfit.com');
+  }
+});
 
 test('Plan 1 cart counts active add-ons once and reverses a removal', () => {
   const ids = ADDON_CATALOG.map(({ id }) => id);
@@ -73,7 +78,7 @@ test('all JSX excludes arrow characters, external Link, and gallery counters', (
     const source = read(`../src/${file}`);
     assert.doesNotMatch(source, /[→↓←↑‹›↗]|<Link\b[^>]*\bexternal\b|imgCounter|\b01\s*\/\s*04\b/u, file);
   }
-  assert.equal(GALLERY.length, 5);
+  assert.equal(GALLERY.length, PRODUCT_GALLERY.length + DETAIL_GALLERY.length);
 });
 
 test('Tailwind scans the design system and emits declarations for relied-on utilities', () => {

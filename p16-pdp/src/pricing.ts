@@ -1,22 +1,36 @@
-import { GIFTS, VARIANTS, type GiftId, type VariantKey } from './data.ts';
+import { VARIANTS, type VariantKey } from './data.ts';
 
-export const EARLY_BIRD_DISCOUNT = 150;
-export const PROMO_CODE = 'P16-150OFF';
+const tiers = [
+  { threshold: 3500, discount: 200 },
+  { threshold: 2500, discount: 150 },
+  { threshold: 1500, discount: 100 },
+] as const;
+
 const toCents = (dollars: number) => Math.round(dollars * 100);
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 export const formatMoney = (dollars: number) => money.format(dollars);
 
-export function quote(variant: VariantKey, giftId: GiftId, selected: readonly { price: number }[]) {
-  const gift = GIFTS.find(({ id }) => id === giftId)!;
+export function bundleOffer(subtotal: number) {
+  return tiers.find(({ threshold }) => toCents(subtotal) >= threshold * 100)
+    ?? { threshold: 0, discount: 0 };
+}
+
+export function quote(variant: VariantKey, selected: readonly { price: number }[]) {
   const accessoryCents = selected.reduce((cents, { price }) => cents + toCents(price), 0);
   const price = (toCents(VARIANTS[variant].price) + accessoryCents) / 100;
+  const { threshold, discount } = bundleOffer(price);
   return {
-    gift,
-    accessories: accessoryCents / 100,
-    price,
-    earlyBird: (toCents(price) - toCents(EARLY_BIRD_DISCOUNT)) / 100,
+    accessories: accessoryCents / 100, price, threshold, discount,
+    discountedPrice: (toCents(price) - toCents(discount)) / 100,
     monthly: price / 4,
   };
+}
+
+export function openOfferForm(variant: VariantKey) {
+  const url = new URL('https://merachfit.com/products/all-in-one-angled-smith-machine-p16');
+  url.searchParams.set('variant', VARIANTS[variant].shopifyId);
+  url.hash = 'shopify-block-AaWZZZnRnaVBOaG51Q__hulk_contact_form_builder_form_block_UMyLE4';
+  window.open(url.href, '_blank', 'noopener,noreferrer');
 }
 
 export function cartQuantity(machineCount: number, addOns: Readonly<Record<string, boolean>>) {

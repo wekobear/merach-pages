@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { PROMO_CODE, stickyVisible } from './pricing.ts';
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { stickyVisible } from './pricing.ts';
 
 export interface PlanProps {
   planSwitcher: ReactNode;
@@ -7,26 +7,10 @@ export interface PlanProps {
 
 export function usePurchaseFeedback() {
   const [toast, setToast] = useState<{ open: boolean; title: string; desc?: string }>({ open: false, title: '' });
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number>(undefined);
   const triggerToast = useCallback((title: string, desc?: string) => setToast({ open: true, title, desc }), []);
   const closeToast = useCallback(() => setToast((toast) => ({ ...toast, open: false })), []);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  async function handleCopyCode() {
-    try {
-      await navigator.clipboard.writeText(PROMO_CODE);
-      setCopied(true);
-      triggerToast(`Code ${PROMO_CODE} copied`, 'Apply at checkout for an extra $150 off.');
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      triggerToast('Copy unavailable', `Enter ${PROMO_CODE} at checkout for an extra $150 off.`);
-    }
-  }
-
-  return { toast, copied, triggerToast, closeToast, handleCopyCode };
+  return { toast, triggerToast, closeToast };
 }
 
 export function useStickyCTA() {

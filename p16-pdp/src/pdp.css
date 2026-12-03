@@ -3,3 +3,62 @@
 @source "../../design-system/src/components/merach-ui";
 @source not "../tests";
 @source not "../INVARIANTS.md";
+
+.p16-spec-table [role="listitem"] > :first-child {
+  flex: 0 0 min(42%, 10.5rem);
+}
+
+.p16-ticket-action::before,
+.p16-ticket-action::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+.p16-ticket-action::before { top: -5px; }
+.p16-ticket-action::after { bottom: -5px; }
+
+.p16-media-controls {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0;
+  background: transparent;
+}
+.p16-media-controls [role="tab"] {
+  justify-content: center;
+  padding-inline: 16px;
+  background: var(--default);
+  color: var(--default-foreground);
+  box-shadow: none;
+}
+.p16-media-controls [role="tab"]:hover { background: var(--default-hover); }
+.p16-media-controls [aria-selected="true"] {
+  background: #000;
+  color: #fff;
+}
+.p16-media-controls [aria-selected="true"]:hover { background: #18181b; }
+@media (max-width: 480px) {
+  .p16-media-controls {
+    container: media-tabs / inline-size;
+    gap: 6px;
+  }
+  .p16-media-controls [role="tab"] {
+    flex: 1 0 auto;
+    min-height: 44px;
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  @container media-tabs (width < 344px) {
+    .p16-media-controls [role="tab"] {
+      flex-basis: calc((100% - 6px) / 2);
+      padding-inline: 16px;
+    }
+  }
+}

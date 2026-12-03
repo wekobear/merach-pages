@@ -2,8 +2,9 @@ import { memo } from 'react';
 import type { ReactNode } from 'react';
 import { Card, Collapse, Comment, Descriptions, Table, Tag } from '@/components/merach-ui';
 import type { MerachCollapseItem, MerachDescriptionItem, MerachTableColumn } from '@/components/merach-ui';
-import { BOX_ITEMS, LOGO } from './data.ts';
-import { formatMoney, quote } from './pricing.ts';
+import { BOX_ITEMS, LOGO, VARIANTS } from './data.ts';
+import { REVIEWS } from './productData';
+import { formatMoney } from './pricing.ts';
 
 interface CompareRow extends Record<string, unknown> {
   id: string;
@@ -12,28 +13,26 @@ interface CompareRow extends Record<string, unknown> {
   elite: string;
 }
 
-function comparePrice(variant: 'pro' | 'elite', marker = '') {
-  const { price, earlyBird } = quote(variant, 'plates', []);
-  return `${formatMoney(earlyBird)}${marker} (reg. ${formatMoney(price)})`;
-}
-
 const COMPARE_ROWS: CompareRow[] = [
   { id: '1', feature: 'Resistance per side', pro: '220 lb (plate-loaded)', elite: '365 lb (145 lb stack + 220 lb plates)' },
-  { id: '2', feature: 'Dual weight stacks', pro: '—', elite: '145 lb × 2, magnetic selector pins' },
-  { id: '3', feature: 'Setup experience', pro: 'Load your own plates', elite: 'Ready out of the box — zero plates needed' },
+  { id: '2', feature: 'Dual weight stacks', pro: '—', elite: 'Two 145 lb stacks' },
+  { id: '3', feature: 'Loading system', pro: 'Olympic plates', elite: 'Built-in stacks with additional plate loading' },
   { id: '4', feature: 'Packages shipped', pro: '7 boxes', elite: '11 boxes' },
   { id: '5', feature: 'Frame & Smith rail', pro: '3×3" uprights · 7° + vertical · 2:1 cables', elite: '3×3" uprights · 7° + vertical · 2:1 cables' },
-  { id: '6', feature: 'Best for', pro: 'Lifters who already own plates; budget flexibility', elite: 'Complete home gym — families & zero-setup buyers' },
-  { id: '7', feature: 'Early-Bird price', pro: comparePrice('pro'), elite: comparePrice('elite', '*') },
+  { id: '6', feature: 'Footprint', pro: '38 sq ft', elite: '38 sq ft' },
+  { id: '7', feature: 'Price', pro: formatMoney(VARIANTS.pro.price), elite: formatMoney(VARIANTS.elite.price) },
 ];
 
 const SPEC_ITEMS: MerachDescriptionItem[] = [
   { key: 'fp', label: 'Footprint', value: '38 sq ft' },
   { key: 'dim', label: 'Dimensions (W×D×H)', value: '78.74 × 69.41 × 85.08 in' },
   { key: 'ceil', label: 'Min. ceiling height', value: '96 in (8 ft) recommended' },
-  { key: 'up', label: 'Uprights', value: '3×3 in, 14-gauge steel' },
+  { key: 'wt', label: 'Product weight', value: '811.3 lb (368 kg)' },
+  { key: 'up', label: 'Uprights', value: '3×3 in, 14-gauge steel, front and rear' },
   { key: 'sm', label: 'Smith machine', value: 'Vertical or 7° · 20 lock points · 35 lb bar' },
   { key: 'cb', label: 'Cable system', value: '2:1 ratio · 31 pulley heights' },
+  { key: 'bar', label: 'Max Smith bar load', value: '400 lb (180 kg)' },
+  { key: 'stack', label: 'ELITE weight stacks', value: '145 lb per side' },
   { key: 'res', label: 'Resistance per side', value: '220 lb (PRO) · 365 lb (ELITE)' },
   { key: 'sa', label: 'Safety arms', value: '500 lb drop · 1,500 lb static' },
   { key: 'usr', label: 'Max user weight', value: '330 lb (150 kg)' },
@@ -43,68 +42,24 @@ const SPEC_ITEMS: MerachDescriptionItem[] = [
 
 const FAQ_ITEMS: MerachCollapseItem[] = [
   {
-    key: 'q1',
-    title: 'How much ceiling height do I need?',
-    content: 'At least 96 in (8 ft) is recommended. The steel frame stands 85.08 in tall.',
+    key: 'q1', title: 'How much ceiling height do I need?',
+    content: 'The machine is 85.08 in tall. Allow at least 96 in (8 ft) of ceiling height.',
   },
   {
-    key: 'q2',
-    title: "What's the difference between P16 PRO and ELITE?",
-    content:
-      'Same commercial 3×3" frame, 7°/vertical Smith machine, and 2:1 cables. PRO is plate-loaded (220 lb/side). ELITE adds dual 145 lb weight stacks for 365 lb/side.',
+    key: 'q2', title: 'Will third-party rack attachments fit?',
+    content: 'Check the attachment against the upright dimensions. The uprights have 1 in holes spaced 2 in apart.',
   },
   {
-    key: 'q3',
-    title: 'Will third-party rack attachments fit?',
-    content:
-      'Most will — 1 in holes on 2 in centers, the common commercial pattern for J-cups, dip bars, and rack attachments.',
+    key: 'q3', title: 'How do the PRO and ELITE differ?',
+    content: 'Both have the same frame, Smith bar and cable system. PRO takes up to 220 lb of plates per side. ELITE adds a 145 lb stack on each side, bringing the maximum to 365 lb per side.',
   },
   {
-    key: 'q4',
-    title: 'How long does delivery take, and how does it ship?',
-    extra: <Tag intent="success" size="sm">NEW</Tag>,
-    content:
-      'Free curbside delivery. PRO ships in 7 boxes, ELITE in 11 — boxes may arrive on different days. Typical delivery: 2–3 weeks after ordering.',
+    key: 'q4', title: 'How does the P16 ship?',
+    content: 'PRO ships in seven packages and ELITE in eleven. MERACH also offers optional professional assembly.',
   },
   {
-    key: 'q5',
-    title: 'How hard is assembly?',
-    extra: <Tag intent="success" size="sm">NEW</Tag>,
-    content:
-      'Two people, roughly 3–5 hours with the included tools and manual. You can also book white-glove assembly service at checkout.',
-  },
-  {
-    key: 'q6',
-    title: "What's your return policy on a machine this size?",
-    extra: <Tag intent="success" size="sm">NEW</Tag>,
-    content:
-      '30-day money-back guarantee. We arrange freight pick-up so you do not need to re-pack all 7–11 boxes.',
-  },
-  {
-    key: 'q7',
-    title: 'Do I need to bolt it to the floor?',
-    extra: <Tag intent="success" size="sm">NEW</Tag>,
-    content:
-      'No — the P16 is free-standing and stable on flat floors. Interlocking rubber floor tiles (optional add-on) protect flooring and reduce noise.',
-  },
-  {
-    key: 'q8',
-    title: 'What warranty comes with the P16?',
-    content:
-      'Lifetime frame coverage; pulleys, cables, and the Smith carriage are covered for 2 years. Extended AIG protection is available.',
-  },
-];
-
-const SHORT_FAQ = [...FAQ_ITEMS.slice(0, 2),
-  {
-    key: 'q3',
-    title: 'How long does delivery take, and how hard is assembly?',
-    content: 'Free curbside delivery in 7 boxes (PRO) or 11 boxes (ELITE), typically 2–3 weeks. Two people take 3–5 hours, or book white-glove assembly at checkout.',
-  },
-  {
-    key: 'q4',
-    title: "What's your return policy on a machine this size?",
-    content: '30-day money-back guarantee. We arrange freight pick-up so you do not need to re-pack all boxes.',
+    key: 'q5', title: 'What does the warranty cover?',
+    content: 'The frame has lifetime coverage. Moving parts, including cables, pulleys and the Smith carriage, have two years of coverage.',
   },
 ];
 
@@ -129,7 +84,7 @@ const compareColumns: Array<MerachTableColumn<CompareRow>> = [
       <span className="inline-flex items-center gap-2">
         <span>P16 ELITE</span>
         <Tag intent="brand" variant="solid" size="sm">
-          Most Complete
+          Dual stacks
         </Tag>
       </span>
     ),
@@ -162,7 +117,7 @@ export const BoxGrid = memo(function BoxGrid() {
             <img src={item.img} alt={item.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />
           </div>
           <div className="mt-2.5 text-xs font-semibold text-black">{item.name}</div>
-          <div className="mt-0.5 text-xs text-[#5F646A] line-through">{item.value}</div>
+          <div className="mt-0.5 text-xs text-[#5F646A]">{item.value}</div>
         </Card>
       ))}
     </div>
@@ -174,32 +129,22 @@ export const SpecsAndFAQ = memo(function SpecsAndFAQ({ compact = false }: { comp
   return (
     <div className={`grid grid-cols-1 gap-8 lg:grid-cols-2 ${compact ? '' : 'mt-8'}`}>
       <Card surface="white" className="self-start border-[#D9D9D6]">
-        <Descriptions title="Technical Specifications" items={compact ? shortSpecs : SPEC_ITEMS} columns={1} bordered />
+        <Descriptions className="p16-spec-table" title="Technical specifications" items={compact ? shortSpecs : SPEC_ITEMS} columns={1} bordered />
       </Card>
-      <Collapse items={compact ? SHORT_FAQ : FAQ_ITEMS} defaultActiveKeys={firstFaq} accordion />
+      <Collapse items={FAQ_ITEMS} defaultActiveKeys={firstFaq} accordion />
     </div>
   );
 });
 
-const REVIEWS = [
-  { author: "Sarah K.", rating: 5, datetime: "P16 ELITE · Texas",
-    full: "Replaced my rack and cable machine. The 7° path feels natural on incline presses, and switching back is one pull. Assembly took my husband and me about 4 hours.",
-    short: "Replaced my rack and cable machine. The 7° path feels natural on incline presses, and switching back is one pull." },
-  { author: "Marcus T.", rating: 5, datetime: "P16 PRO · Colorado",
-    full: "Cable feel is smooth for the price class — no stick on long sets. I loaded 315 on the smith with the safety arms set low. Rock solid.",
-    short: "Cable feel is smooth for the price class — no stick on long sets. Loaded 315 on the smith with safety arms set low. Rock solid." },
-  { author: "Jen & Ryan", rating: 4, datetime: "P16 ELITE · Florida",
-    full: "We train together on opposite stacks — that is the whole reason we upgraded. Wish I had booked the assembly service though, 11 boxes is a lot.",
-    short: "We train together on opposite stacks — that is the whole reason we upgraded. Super stable footprint." },
-];
-const verified = <Tag intent="success" size="sm">Verified</Tag>;
+const verifiedBadge = <Tag intent="success" size="sm">Verified</Tag>;
 
 export const ReviewCards = memo(function ReviewCards({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`grid grid-cols-1 gap-4 md:grid-cols-3 ${compact ? '' : 'mt-6'}`}>
-      {REVIEWS.map(({ author, rating, datetime, full, short }) => (
+      {REVIEWS.map(({ author, rating, date, body, verified, url }) => (
         <Card key={author} surface="white" hoverable className="border-[#D9D9D6]">
-          <Comment author={author} rating={rating} badge={verified} datetime={datetime} content={compact ? short : full} />
+          <Comment author={author} rating={rating} badge={verified ? verifiedBadge : undefined} datetime={date}
+            content={<a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Read the full review by ${author}`} className="hover:underline">{body}</a>} />
         </Card>
       ))}
     </div>
@@ -207,8 +152,8 @@ export const ReviewCards = memo(function ReviewCards({ compact = false }: { comp
 });
 
 const NAV = {
-  plan1: [['buy', 'Black Friday'], ['compare', 'Strength'], ['box', 'Cardio'], ['reviews', 'Explore']],
-  plan2: [['p2-buy', 'Promotions'], ['p2-overview', 'Smith Machines'], ['p2-box', 'Accessories'], ['p2-specs', 'Specs']],
+  plan1: [['buy', 'Christmas special'], ['compare', 'PRO vs. ELITE'], ['box', 'In the box'], ['reviews', 'Reviews']],
+  plan2: [['p2-buy', 'Christmas special'], ['p2-overview', 'P16 overview'], ['p2-box', 'In the box'], ['p2-specs', 'Specs']],
 };
 
 export function PlanHeader({ compact = false, planSwitcher, cartCount, onCart }: {
@@ -227,7 +172,7 @@ export function PlanHeader({ compact = false, planSwitcher, cartCount, onCart }:
   const logo = (
     <a href={compact ? '#p2-top' : '#top'} aria-label="MERACH" className={`inline-flex items-center gap-2.5 ${compact ? '' : 'md:justify-self-center'}`}>
       <img src={LOGO} alt="MERACH" width={97} height={20} className={compact ? 'h-5 w-auto' : 'h-[22px] w-auto'} />
-      {compact && <span className="hidden border-l border-[#D9D9D6] pl-2.5 text-xs font-semibold tracking-wider text-[#5F646A] sm:inline">STORE</span>}
+      {compact && <span className="hidden border-l border-[#D9D9D6] pl-2.5 text-xs font-semibold tracking-wider text-[#5F646A] sm:inline">Store</span>}
     </a>
   );
   return (

@@ -1,23 +1,16 @@
 import { memo, useState } from 'react';
 import {
-  Check,
-  Coins,
-  Copy,
   CreditCard,
   FileText,
   Gift,
   Headphones,
-  Image as ImageIcon,
-  Play,
-  Shield,
+  TicketPercent,
   Truck,
 } from 'lucide-react';
 import {
   Button,
-  Checkbox,
   Collapse,
   Dialog,
-  Image,
   Link,
   Price,
   Rate,
@@ -27,31 +20,42 @@ import {
 import type {
   MerachCollapseItem,
 } from '@/components/merach-ui';
-import { BoxGrid, Comparison, GalleryThumbnails, PlanHeader, ReviewCards, SpecsAndFAQ } from './Sections';
-import { GALLERY, GIFTS, INLINE_ACCESSORIES, VARIANTS } from './data.ts';
-import type { GiftId, VariantKey } from './data.ts';
-import { EARLY_BIRD_DISCOUNT, formatMoney, quote } from './pricing.ts';
+import { BoxGrid, Comparison, PlanHeader, ReviewCards, SpecsAndFAQ } from './Sections';
+import ComparisonExplorer from './ComparisonExplorer';
+import { PackageBuilder, type AccessoryDetail } from './PackageBuilder';
+import { GiftImage } from './GiftImage';
+import { ProductMedia } from './ProductMedia';
+import { ADDON_CATALOG, GALLERY, GIFTS, VARIANTS } from './data.ts';
+import type { VariantKey } from './data.ts';
+import { PRODUCT_TITLE, REVIEW_SUMMARY } from './productData';
+import { formatMoney, openOfferForm, quote } from './pricing.ts';
 import { usePurchaseFeedback, type PlanProps } from './purchase';
 
 export default function PlanTwo({ planSwitcher }: PlanProps) {
   const [variant, setVariant] = useState<VariantKey>('pro');
-  const [giftId, setGiftId] = useState<GiftId>('plates');
   const [selectedAcc, setSelectedAcc] = useState<Record<string, boolean>>({});
   const [activeAnchor, setActiveAnchor] = useState<string>('overview');
   const [cartCount, setCartCount] = useState<number>(0);
-  const [accModal, setAccModal] = useState<(typeof INLINE_ACCESSORIES)[number] | null>(null);
-  const { copied, toast, triggerToast, handleCopyCode, closeToast } = usePurchaseFeedback();
+  const [accModal, setAccModal] = useState<AccessoryDetail | null>(null);
+  const { toast, triggerToast, closeToast } = usePurchaseFeedback();
   const activeVariant = VARIANTS[variant];
-  const { price: grandTotal, accessories: accessoriesTotal, gift, monthly } = quote(
-    variant, giftId, INLINE_ACCESSORIES.filter(({ id }) => selectedAcc[id]),
-  );
-  const selectedGiftName = gift.name;
+  const selectedItems = ADDON_CATALOG.filter(({ id }) => selectedAcc[id]);
+  const { price: grandTotal, accessories: accessoriesTotal, discount, threshold } = quote(variant, selectedItems);
+  const { monthly } = quote(variant, []);
+
+  function selectAccessories(ids: string[], enabled: boolean) {
+    setSelectedAcc(previous => {
+      const next = { ...previous };
+      for (const id of ids) next[id] = enabled;
+      return next;
+    });
+  }
 
   const handleAddToCart = (mode: 'cart' | 'buy') => {
     setCartCount((c) => c + 1);
     triggerToast(
-      mode === 'buy' ? 'Proceeding to Express Checkout' : `MERACH ${activeVariant.name} added to cart`,
-      `Total $${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })} · Includes ${selectedGiftName}`
+      mode === 'buy' ? 'Your P16 setup' : `MERACH ${activeVariant.name} added to cart`,
+      `${formatMoney(grandTotal)} before bundle savings · ${activeVariant.packages}`
     );
   };
 
@@ -61,30 +65,30 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
       title: (
         <span className="inline-flex items-center gap-2.5 text-sm font-medium text-black">
           <Truck className="h-4 w-4 text-[#5F646A]" />
-          Free Shipping | 30-Day Returns | Lifetime Frame Warranty
+          Free shipping · 30-day returns · lifetime frame warranty
         </span>
       ),
       content:
-        'Free curbside delivery across the contiguous US. 30-day money-back trial with freight pick-up arranged by MERACH.',
+        'Eligible orders ship free to the contiguous U.S. Large equipment is delivered curbside. Eligible returns require approval within 30 days of delivery. The P16 frame is covered for life and parts for two years.',
     },
     {
       key: 'promo',
       title: (
         <span className="inline-flex items-center gap-2.5 text-sm font-medium text-black">
           <Gift className="h-4 w-4 text-[#5F646A]" />
-          Early-Bird Extra $150 Off (Code: P16-150OFF)
+          Bundle &amp; save more
         </span>
       ),
       content: (
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#5F646A]">
-          <span>Use code P16-150OFF at checkout · 187/300 spots claimed.</span>
+          <span>Spend $1,500 to save $100, $2,500 to save $150, or $3,500 to save $200. Request your offer by email.</span>
           <Button
             variant="outline"
             size="sm"
-            icon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            onClick={handleCopyCode}
+            icon={<TicketPercent className="h-3.5 w-3.5" />}
+            onClick={() => openOfferForm(variant)}
           >
-            {copied ? 'Copied' : 'Copy Code'}
+            Get offer
           </Button>
         </div>
       ),
@@ -96,9 +100,9 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
 
       <div className="bg-[#040507] px-4 py-2 text-xs text-white">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 md:px-6">
-          <span className="font-medium text-white/95">ASTM Lab Certified Commercial Home Gym · Free Gift Worth Up to $249.99</span>
+          <span className="font-medium text-white/95">Christmas special · save up to $200 on your P16 setup</span>
           <div className="hidden items-center gap-4 text-white/80 sm:flex">
-            <span>Free Shipping on All P16 Orders</span>
+            <span>Free shipping on eligible orders</span>
             <span className="text-white/60">|</span>
             <span>United States (English / USD)</span>
           </div>
@@ -106,77 +110,76 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
       </div>
 
       <PlanHeader planSwitcher={planSwitcher} cartCount={cartCount}
-        compact onCart={() => triggerToast('Shopping Cart', `${cartCount} item(s) in cart.`)} />
+        compact onCart={() => triggerToast('Shopping cart', `${cartCount} item(s) in cart.`)} />
 
       <main id="p2-top" className="mx-auto max-w-[1360px] px-4 md:px-9">
         <section id="p2-buy" className="grid grid-cols-1 items-start gap-10 py-8 lg:grid-cols-12 lg:gap-14 lg:py-12">
 
-          <ProductGallery />
+          <ProductMedia key={variant} variant={variant} />
 
           <div className="space-y-7 lg:col-span-5">
 
             <div>
-              <div className="mb-1.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#D32F2F]">NEW RELEASE</div>
-              <h1 className="text-3xl font-semibold tracking-[-0.02em] text-black sm:text-[40px] sm:leading-[1.1]">MERACH P16</h1>
-              <p className="mt-1 text-base text-[#5F646A]">All-in-one Angled Smith Machine</p>
+              <div className="mb-1.5 text-xs font-semibold tracking-[0.08em] text-[#D32F2F]">New release · Christmas special</div>
+              <h1 className="text-3xl font-semibold tracking-[-0.02em] text-black sm:text-[40px] sm:leading-[1.1]">{PRODUCT_TITLE}</h1>
+              <p className="mt-1 text-base text-[#5F646A]">Switch between vertical and 7° Smith bar paths with one pull.</p>
 
               <div className="mt-3 flex items-center gap-2 text-xs text-[#5F646A]">
-                <Rate value={4.9} allowHalf readOnly size="sm" ariaLabel="4.9 out of 5 stars" />
-                <span className="font-semibold text-black">4.9</span>
-                <Link href="#p2-reviews" variant="default" className="text-xs">1.2k+ reviews</Link>
+                <Rate value={REVIEW_SUMMARY.rating} allowHalf readOnly size="sm" ariaLabel={`${REVIEW_SUMMARY.rating} out of 5 stars`} />
+                <span className="font-semibold text-black">{REVIEW_SUMMARY.rating.toFixed(1)}</span>
+                <Link href="#p2-reviews" variant="default" className="text-xs">{REVIEW_SUMMARY.count} reviews</Link>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Price
                   price={activeVariant.price}
-                  originalPrice={activeVariant.price + EARLY_BIRD_DISCOUNT}
                   symbol="$"
                   size="xl"
                   tone="default"
                 />
-                <span className="rounded-[4px] bg-[#D32F2F] px-2.5 py-1 text-xs font-semibold text-white">Save $150</span>
+                <span className="rounded-[4px] bg-[#D32F2F] px-2.5 py-1 text-xs font-semibold text-white">Save ${discount} with code</span>
+              </div>
+              <div className="mt-2 flex items-center gap-2 text-xs text-[#5F646A]">
+                <CreditCard className="h-4 w-4 shrink-0"/>
+                <span>Pay over time · <strong className="font-semibold text-black">{formatMoney(monthly)} today</strong> (25%) · <Link href="https://merachfit.com/pages/flex-hsa-fsa" variant="brand" className="text-xs">HSA/FSA eligible</Link></span>
               </div>
             </div>
 
-            <div className="divide-y divide-[#E5E5EA] rounded-[6px] bg-[#F6F6F6] px-4 py-1 text-xs">
-              <div className="flex items-center gap-3 py-3.5">
-                <CreditCard className="h-4 w-4 shrink-0 text-[#5F646A]" />
-                <div className="flex flex-wrap items-center gap-1.5 text-[#18181B]">
-                  <span className="rounded-[4px] bg-white px-2 py-0.5 font-semibold text-[#0077A8]">Zero interest</span>
-                  <span>
-                    or as low as <strong className="font-semibold">{formatMoney(monthly)}/mo</strong> ·{' '}
-                    <Link href="#p2-specs" variant="brand" className="text-xs">HSA/FSA eligible</Link>
-                  </span>
+            <div aria-label="Bundle savings coupon" className="flex overflow-hidden rounded-[6px] bg-[#18181B] text-white">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D32F2F]"><TicketPercent size={18}/></span>
+                  <strong className="whitespace-nowrap text-[clamp(1.4rem,2.2vw,2.125rem)] leading-none font-bold tracking-tight">${discount} off</strong>
+                </div>
+                <div className="text-xs leading-tight">
+                  <div className="font-semibold">Bundle &amp; save more</div>
+                  <div className="mt-1 text-white/80">Spend ${threshold.toLocaleString('en-US')}+</div>
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-3 py-3.5">
-                <div className="flex items-center gap-3 text-[#18181B]">
-                  <Coins className="h-4 w-4 shrink-0 text-[#5F646A]" />
-                  <span>
-                    Code <strong className="font-semibold">P16-150OFF</strong> · Extra $150 off (187/300 claimed)
-                  </span>
-                </div>
-                <Button variant="outline" size="sm" onClick={handleCopyCode} className="bg-white">{copied ? 'Copied' : 'Copy'}</Button>
-              </div>
+              <button type="button" onClick={() => openOfferForm(variant)} aria-label="Get your bundle offer by email"
+                className="p16-ticket-action relative flex min-h-14 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 border-l border-dashed border-white/70 bg-[#D32F2F] px-3.5 text-white hover:bg-[#B62424] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:px-4">
+                <span className="text-sm font-bold">Get code</span>
+                <span className="text-[11px] font-medium">Email offer</span>
+              </button>
             </div>
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
               <ul className="space-y-2 text-xs leading-relaxed text-[#18181B]">
                 <li className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>Dual 7° + Vertical Smith bar paths — switch mid-session with one pull.</span>
+                  <span>Quick-Tilt™ switches between vertical and 7° Smith bar paths without tools.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>2,000 lb commercial 3×3&quot; 14-gauge steel frame, ASTM lab drop-tested.</span>
+                  <span>The 3 × 3 in steel frame supports up to 2,000 lb.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>2:1 independent cable crossover with 31 pulley heights in 38 sq ft.</span>
+                  <span>Independent 2:1 cable systems use aluminum pulleys with 31 height settings.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                  <span>19 attachments + 6 safety pieces ($700+ value) ship free inside the box.</span>
+                  <span>Seven workout stations share a 38 sq ft footprint.</span>
                 </li>
               </ul>
               <div className="mt-3">
@@ -194,6 +197,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
                     <button
                       key={key}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => setVariant(key)}
                       className={`merach-card-hover-shadow w-full cursor-pointer rounded-[6px] border p-4 text-left transition-all ${
                         selected
@@ -201,20 +205,16 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
                           : 'border-[#E5E5EA] bg-white hover:border-[#0077A8]'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
                         <div>
                           <div className="text-sm font-semibold text-black">MERACH {item.name}</div>
                           <div className="mt-1 flex items-baseline gap-2">
                             <span className="text-sm font-semibold text-black tabular-nums">
                               ${item.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-                              {key === 'elite' ? '*' : ''}
                             </span>
-                            <s className="text-xs text-[#5F646A]">
-                              ${(item.price + EARLY_BIRD_DISCOUNT).toLocaleString('en-US', { minimumFractionDigits: 2 })}
-                            </s>
                           </div>
                         </div>
-                        <span className="shrink-0 rounded-[4px] bg-[#B93812]/10 px-2 py-0.5 text-[11px] font-semibold text-[#B93812]">{key === 'elite' ? 'Save $150 · Stacks Included' : 'Save $150'}</span>
+                        <span className="shrink-0 rounded-[4px] bg-[#B93812]/10 px-2 py-0.5 text-[11px] font-semibold text-[#B93812]">{key === 'elite' ? 'Dual 145 lb stacks' : 'Plate-loaded'}</span>
                       </div>
                       <div className="mt-2 text-xs text-[#5F646A]">{item.shortSpec} · {item.subSpec}</div>
                     </button>
@@ -225,94 +225,38 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
 
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-black">Free Early-Bird Gift</h2>
-                <span className="text-xs text-[#066A50] font-medium">Choose 1 · Included Free</span>
+                <h2 className="text-sm font-semibold text-black">Free gifts · $129.98 value</h2>
+                <span className="text-xs text-[#066A50] font-medium">Both included</span>
               </div>
               <div className="space-y-2.5">
-                {GIFTS.map((gift) => {
-                  const selected = giftId === gift.id;
-                  return (
-                    <button
-                      key={gift.id}
-                      type="button"
-                      onClick={() => setGiftId(gift.id)}
-                      className={`merach-card-hover-shadow flex w-full cursor-pointer items-center gap-3.5 rounded-[6px] border p-3.5 text-left transition-all ${
-                        selected
-                          ? 'border-2 border-[#0077A8] bg-[#14C3FF]/[0.04]'
-                          : 'border-[#E5E5EA] bg-white hover:border-[#0077A8]'
-                      }`}
-                    >
-                      <img loading="lazy" decoding="async"
-                        src={gift.img}
-                        alt={gift.name}
-                        className="h-12 w-12 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain p-1"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-semibold text-black">{gift.name}</div>
-                        <div className="mt-0.5 text-xs text-[#5F646A]">{gift.desc}</div>
-                      </div>
-                      <span className="text-xs font-semibold text-[#066A50]">FREE</span>
-                    </button>
-                  );
-                })}
+                {GIFTS.map(gift => (
+                  <div key={gift.id} className="flex w-full items-center gap-3.5 rounded-[6px] border border-[#E5E5EA] bg-white p-3.5 text-left">
+                    <GiftImage gift={gift} className="h-12 w-12 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain p-1" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-semibold text-black">{gift.name}</div>
+                      <div className="mt-0.5 text-xs text-[#5F646A]">{gift.desc}</div>
+                    </div>
+                    <span className="text-xs font-semibold text-[#066A50]">Free</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div>
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-black">Accessories</h2>
-                <span className="text-xs text-[#5F646A]">Optional add-ons</span>
-              </div>
-              <div className="space-y-2.5">
-                {INLINE_ACCESSORIES.map((acc) => {
-                  const checked = Boolean(selectedAcc[acc.id]);
-                  return (
-                    <div
-                      key={acc.id}
-                      className={`merach-card-hover-shadow flex items-center gap-3 rounded-[6px] border p-3.5 transition-all ${
-                        checked ? 'border-[#0077A8] bg-[#14C3FF]/[0.04]' : 'border-[#E5E5EA] bg-white'
-                      }`}
-                    >
-                      <Checkbox
-                        checked={checked}
-                        onChange={(val) => setSelectedAcc((prev) => ({ ...prev, [acc.id]: val }))}
-                        ariaLabel={`Add ${acc.name}`}
-                      />
-                      <img loading="lazy" decoding="async"
-                        src={acc.img}
-                        alt={acc.name}
-                        className="h-12 w-12 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain p-1"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium text-black">{acc.name}</div>
-                        <div className="mt-0.5 text-xs font-semibold text-[#18181B] tabular-nums">${acc.price.toFixed(2)}</div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setAccModal(acc)}
-                        className="shrink-0 cursor-pointer text-xs font-medium text-[#0077A8] hover:underline"
-                      >
-                        Learn More
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <PackageBuilder selected={selectedAcc} onDetail={setAccModal} onChange={selectAccessories} />
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
               <div className="flex items-center gap-3.5 border-b border-[#E5E5EA] pb-4">
                 <img loading="lazy" decoding="async"
-                  src={GALLERY[0].thumb}
+                  src={GALLERY[variant === 'pro' ? 0 : 1].thumb}
                   alt="Selected P16"
                   className="h-12 w-12 rounded-[4px] bg-white object-contain p-1"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold text-black">MERACH {activeVariant.name} | {selectedGiftName}</div>
+                  <div className="truncate text-sm font-semibold text-black">MERACH {activeVariant.name}</div>
                   <div className="mt-0.5 text-xs text-[#5F646A]">
                     {accessoriesTotal > 0
                       ? `Includes +$${accessoriesTotal.toFixed(2)} selected accessories`
-                      : 'Free gift & 19 attachments included'}
+                      : 'Includes both free gifts'}
                   </div>
                 </div>
               </div>
@@ -320,10 +264,10 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
               <div className="pt-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Price price={grandTotal} symbol="$" size="lg" tone="default" />
-                  <span className="rounded-[4px] bg-[#D32F2F] px-2 py-0.5 text-[11px] font-semibold text-white">Save $150</span>
+                  <span className="rounded-[4px] bg-[#D32F2F] px-2 py-0.5 text-[11px] font-semibold text-white">Save ${discount} with code</span>
                 </div>
                 <p className="mt-1.5 text-xs text-[#5F646A]">
-                  Estimated arrival date: <strong className="font-medium text-black">Dec 08 – Dec 19</strong> ·{' '}
+                  Curbside delivery · <strong className="font-medium text-black">Contiguous U.S.</strong> ·{' '}
                   {activeVariant.packages.split(' (')[0]}
                 </p>
 
@@ -335,10 +279,10 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
                     onClick={() => handleAddToCart('cart')}
                     className="bg-white"
                   >
-                    Add to Cart
+                    Add to cart
                   </Button>
                   <Button variant="primary" size="lg" block onClick={() => handleAddToCart('buy')}>
-                    Buy Now
+                    Buy now
                   </Button>
                 </div>
               </div>
@@ -348,15 +292,15 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
               <Collapse items={policyCollapse} accordion />
               <div className="flex items-center gap-2.5 border-b border-[#E5E5EA] pb-4 text-sm font-medium text-black">
                 <Headphones className="h-4 w-4 text-[#5F646A]" />
-                <span>24/7 Customer Support &amp; White-Glove Assembly</span>
+                <a href="https://merachfit.com/pages/merach-smith-assembly" className="hover:underline">Professional assembly available</a>
               </div>
               <div>
                 <div className="mb-2.5 flex items-center gap-2 text-xs font-semibold text-black">
                   <CreditCard className="h-4 w-4 text-[#5F646A]" />
-                  <span>Payment Method</span>
+                  <span>Payment methods</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['Shop Pay', 'Klarna', 'HSA / FSA', 'Visa', 'Mastercard', 'Apple Pay'].map((m) => (
+                  {['Klarna', 'HSA / FSA', 'Visa', 'Mastercard', 'PayPal', 'Apple Pay'].map((m) => (
                     <span
                       key={m}
                       className="rounded-[4px] border border-[#E5E5EA] bg-[#F6F6F6] px-2.5 py-1 text-[11px] font-medium text-[#5F646A]"
@@ -376,7 +320,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
           {[
             { id: 'overview', label: 'Overview', href: '#p2-overview' },
             { id: 'compare', label: 'PRO vs ELITE', href: '#p2-compare' },
-            { id: 'box', label: 'In the Box', href: '#p2-box' },
+            { id: 'box', label: 'In the box', href: '#p2-box' },
             { id: 'specs', label: 'Specs & FAQ', href: '#p2-specs' },
             { id: 'reviews', label: 'Reviews', href: '#p2-reviews' },
           ].map((tab) => {
@@ -405,24 +349,24 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3.5 md:px-9">
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold text-black">MERACH {activeVariant.name}</div>
-            <div className="hidden text-xs text-[#5F646A] sm:block">Estimated arrival date: Dec 08 – Dec 19 · {selectedGiftName} included</div>
+            <div className="hidden text-xs text-[#5F646A] sm:block">Curbside delivery · {activeVariant.packages}</div>
           </div>
 
           <div className="flex shrink-0 items-center gap-4 sm:gap-5">
             <div className="hidden text-right md:block">
               <div className="flex items-center justify-end gap-2">
                 <span className="text-lg font-semibold text-black tabular-nums">${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
-                <span className="rounded-[4px] bg-[#D32F2F] px-2 py-0.5 text-[11px] font-semibold text-white">Save $150</span>
+                <span className="rounded-[4px] bg-[#D32F2F] px-2 py-0.5 text-[11px] font-semibold text-white">Save ${discount} with code</span>
               </div>
-              <div className="text-[11px] text-[#5F646A]">Tax excluded · Free shipping</div>
+              <div className="text-[11px] text-[#5F646A]">Before coupon · free shipping on eligible orders</div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5">
               <Button variant="outline" size="md" onClick={() => handleAddToCart('cart')} className="shrink-0 bg-white">
-                Add to Cart
+                Add to cart
               </Button>
               <Button variant="primary" size="md" className="shrink-0" onClick={() => handleAddToCart('buy')}>
-                Buy Now
+                Buy now
               </Button>
             </div>
           </div>
@@ -466,10 +410,10 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
     <>
       <section id="p2-overview" className="mx-auto max-w-[1360px] px-4 py-16 md:px-9">
         <div className="mb-10 text-center">
-          <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[#0077A8]">OVERVIEW</div>
-          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-black sm:text-5xl">Two Bar Paths. Commercial Strength.</h2>
+          <div className="text-xs font-semibold tracking-[0.12em] text-[#0077A8]">Angled Smith machine</div>
+          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-black sm:text-5xl">Two bar paths. One pull.</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-[#5F646A]">
-            Engineered to replace an entire commercial rack, Smith machine, and dual cable crossover in 38 square feet.
+            Switch to a 7° path for rows, incline presses and split squats, then return the bar to vertical.
           </p>
         </div>
 
@@ -482,8 +426,8 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
               className="h-full w-full object-cover opacity-85"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <span className="text-xs font-semibold tracking-wider uppercase text-[#14C3FF]">1-PULL QUICK-TILT</span>
-              <h3 className="mt-1 text-2xl font-semibold text-white">7° + Vertical Dual Paths</h3>
+              <span className="text-xs font-semibold tracking-wider text-[#14C3FF]">One-pull Quick-Tilt</span>
+              <h3 className="mt-1 text-2xl font-semibold text-white">7° and vertical bar paths</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-white/85">Switch between angled and vertical travel mid-workout without tools.</p>
             </div>
           </div>
@@ -491,17 +435,17 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
           <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-5 min-h-[210px]">
             <img loading="lazy" decoding="async"
               src="https://merachfit.com/cdn/shop/files/p16-shop-feature_9.jpg?width=800"
-              alt="2:1 Cable Crossover"
+              alt="2:1 cable crossover"
               className="h-full w-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <h3 className="text-xl font-semibold text-white">2:1 Independent Cable Crossover</h3>
+              <h3 className="text-xl font-semibold text-white">2:1 cable crossover</h3>
               <p className="mt-1 text-xs text-white/85">Machined aluminum pulleys · 31 height positions</p>
             </div>
           </div>
 
           <div className="flex flex-col justify-between rounded-[6px] bg-[#040507] p-6 text-white md:col-span-3 min-h-[210px]">
-            <span className="text-xs font-semibold tracking-wider uppercase text-[#14C3FF]">ASTM LAB TESTED</span>
+            <span className="text-xs font-semibold tracking-wider text-[#14C3FF]">Drop test</span>
             <div>
               <div className="text-4xl font-semibold tracking-tight text-white">2,000 lb</div>
               <p className="mt-1 text-xs text-white/80">Total load · 500 lb drop-tested safety arms</p>
@@ -511,11 +455,11 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
           <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-4 min-h-[210px]">
             <img loading="lazy" decoding="async"
               src="https://merachfit.com/cdn/shop/files/p16-shop-feature_8.jpg?width=800"
-              alt="3x3 Uprights"
+              alt="3 × 3 in uprights"
               className="h-full w-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <h3 className="text-lg font-semibold text-white">3×3&quot; Commercial Uprights</h3>
+              <h3 className="text-lg font-semibold text-white">3×3 power rack uprights</h3>
               <p className="mt-1 text-xs text-white/85">14-gauge steel with 1 in holes on 2 in centers</p>
             </div>
           </div>
@@ -523,11 +467,11 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
           <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-4 min-h-[210px]">
             <img loading="lazy" decoding="async"
               src="https://merachfit.com/cdn/shop/files/p16-shop-feature_2.jpg?width=800"
-              alt="Weight Stack + Plate Load"
+              alt="Weight stack and plate load"
               className="h-full w-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <h3 className="text-lg font-semibold text-white">Up to 365 lb Per Side</h3>
+              <h3 className="text-lg font-semibold text-white">Up to 365 lb per side</h3>
               <p className="mt-1 text-xs text-white/85">Dual 145 lb weight stacks + 220 lb plate load (ELITE)</p>
             </div>
           </div>
@@ -537,8 +481,8 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
           <div className="flex items-center gap-3">
             <FileText className="h-5 w-5 text-[#0077A8]" />
             <div>
-              <div className="text-sm font-semibold text-black">Independently tested to ASTM standards</div>
-              <div className="text-xs text-[#5F646A]">Full laboratory strength, safety &amp; durability report</div>
+              <div className="text-sm font-semibold text-black">Full test report</div>
+              <div className="text-xs text-[#5F646A]">500 lb drop test · 1,500 lb static safety-arm rating</div>
             </div>
           </div>
           <Button
@@ -552,29 +496,29 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
             }
             className="bg-white"
           >
-            View Test Report
+            View test report
           </Button>
         </div>
       </section>
 
-      <section id="p2-compare" className="bg-[#F6F6F6] py-16">
+      <section id="p2-compare" className="scroll-mt-32 bg-[#F6F6F6] py-16">
         <div className="mx-auto max-w-[1360px] px-4 md:px-9">
           <div className="mb-8 text-center">
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black sm:text-4xl">P16 PRO vs. ELITE</h2>
             <p className="mt-2 text-sm text-[#5F646A]">Identical commercial frame and cables — choose plate-loaded or dual built-in weight stacks.</p>
           </div>
-          <Comparison compact />
+          <ComparisonExplorer><Comparison compact /></ComparisonExplorer>
         </div>
       </section>
 
       <section id="p2-box" className="mx-auto max-w-[1360px] px-4 py-16 md:px-9">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black">19 Attachments Included Free</h2>
-            <p className="mt-1.5 text-sm text-[#5F646A]">Over $700 in commercial attachments &amp; safety hardware inside the box.</p>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black">In the box</h2>
+            <p className="mt-1.5 text-sm text-[#5F646A]">Included attachments, safety hardware and storage accessories.</p>
           </div>
           <Tag intent="brand" variant="solid">
-            $700+ Value Included
+            Included with P16
           </Tag>
         </div>
         <BoxGrid />
@@ -590,11 +534,11 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
       <section id="p2-reviews" className="mx-auto max-w-[1360px] px-4 py-16 md:px-9">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black">Verified Customer Reviews</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black">Customer reviews</h2>
             <div className="mt-2 flex items-center gap-2 text-sm text-[#5F646A]">
-              <Rate value={4.9} allowHalf readOnly size="sm" ariaLabel="4.9 out of 5 stars" />
-              <span className="font-semibold text-black">4.9 / 5</span>
-              <span>based on 1.2k+ MERACH store reviews</span>
+              <Rate value={REVIEW_SUMMARY.rating} allowHalf readOnly size="sm" ariaLabel={`${REVIEW_SUMMARY.rating} out of 5 stars`} />
+              <span className="font-semibold text-black">{REVIEW_SUMMARY.rating.toFixed(1)} / 5</span>
+              <span>based on {REVIEW_SUMMARY.count} P16 reviews</span>
             </div>
           </div>
         </div>
@@ -602,65 +546,5 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
       </section>
 
     </>
-  );
-});
-
-const ProductGallery = memo(function ProductGallery() {
-  const [imgIdx, setImgIdx] = useState<number>(0);
-  const [mediaMode, setMediaMode] = useState<'gallery' | 'video'>('gallery');
-  return (
-    <div className="lg:sticky lg:top-24 lg:col-span-7">
-      <div className="relative flex aspect-[4/3.6] items-center justify-center overflow-hidden rounded-[6px] bg-[#F6F6F6] p-6 sm:p-10">
-        {mediaMode === 'gallery' ? (
-          <Image
-            src={GALLERY[imgIdx].src}
-            alt={GALLERY[imgIdx].alt}
-            fit="contain"
-            radius="none"
-            previewable
-            className="h-full w-full"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-4 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white">
-              <Play className="ml-0.5 h-6 w-6 fill-current" />
-            </div>
-            <div>
-              <div className="text-base font-semibold text-black">MERACH P16 7° Quick-Tilt &amp; 500 lb Drop Test</div>
-              <p className="mt-1 text-xs text-[#5F646A]">Official product walkthrough &amp; ASTM lab demonstration</p>
-            </div>
-          </div>
-        )}
-
-        <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-1.5 rounded-[4px] bg-white px-2.5 py-1.5 text-xs font-semibold text-black border border-[#E5E5EA]">
-          <Shield className="h-3.5 w-3.5 text-[#0077A8]" />
-          ASTM Certified
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-        <GalleryThumbnails gallery={GALLERY} compact active={mediaMode === 'gallery' ? imgIdx : null}
-          onSelect={(index) => { setMediaMode('gallery'); setImgIdx(index); }} />
-      </div>
-
-      <div className="mt-4 flex items-center justify-center gap-2.5">
-        <Button
-          variant={mediaMode === 'gallery' ? 'primary' : 'secondary'}
-          size="sm"
-          icon={<ImageIcon className="h-3.5 w-3.5" />}
-          onClick={() => setMediaMode('gallery')}
-        >
-          Gallery
-        </Button>
-        <Button
-          variant={mediaMode === 'video' ? 'primary' : 'secondary'}
-          size="sm"
-          icon={<Play className="h-3.5 w-3.5" />}
-          onClick={() => setMediaMode('video')}
-        >
-          Video
-        </Button>
-      </div>
-    </div>
   );
 });
