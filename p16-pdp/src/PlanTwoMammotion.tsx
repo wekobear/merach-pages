@@ -157,28 +157,30 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             </div>
 
             <div aria-label="Bundle savings coupon" className="flex overflow-hidden rounded-[6px] bg-[#18181B] text-white">
-              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D32F2F]"><TicketPercent size={18}/></span>
-                  <strong className="whitespace-nowrap text-[clamp(1.4rem,2.2vw,2.125rem)] leading-none font-bold tracking-tight">${discount} off</strong>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 max-[359px]:flex-nowrap sm:gap-x-3 sm:gap-y-1.5 sm:px-4 sm:py-3.5">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#D32F2F] max-[359px]:hidden sm:size-8"><TicketPercent aria-hidden="true" className="size-3.5 sm:size-[18px]"/></span>
+                  <strong className="whitespace-nowrap text-lg leading-none font-bold tracking-tight sm:text-[clamp(1.4rem,2.2vw,2.125rem)]">${discount} off</strong>
                 </div>
-                <div className="text-xs leading-tight">
+                <div className="text-[11px] leading-tight sm:text-xs">
                   <div className="font-semibold">Bundle &amp; save more</div>
-                  <div className="mt-1 text-white/80">Spend ${threshold.toLocaleString('en-US')}+</div>
+                  <div className="mt-0.5 text-white/80 sm:mt-1">Spend ${threshold.toLocaleString('en-US')}+</div>
                 </div>
               </div>
               <button type="button" onClick={() => openOfferForm(variant)} aria-label="Get your bundle offer by email"
-                className="p16-ticket-action relative flex min-h-14 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 border-l border-dashed border-white/70 bg-[#D32F2F] px-3.5 text-white hover:bg-[#B62424] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:px-4">
-                <span className="text-sm font-bold">Get code</span>
+                className="p16-ticket-action relative flex min-h-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 border-l border-dashed border-white/70 bg-[#D32F2F] px-2.5 text-white hover:bg-[#B62424] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:min-h-14 sm:px-4">
+                <span className="text-[13px] leading-tight font-bold sm:text-sm">Get code</span>
                 <span className="text-[11px] font-medium">Email offer</span>
               </button>
             </div>
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
-              <ul aria-label="Product highlights" className="space-y-2.5 text-xs leading-relaxed text-[#18181B]">
+              <ul aria-label="Product highlights" className="space-y-2.5 text-xs leading-5 text-[#18181B]">
                 {productHighlights.map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex items-start gap-2.5">
-                    <Icon aria-hidden="true" size={17} strokeWidth={1.75} className="mt-px shrink-0 text-[#0077A8]" />
+                  <li key={text} className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-2">
+                    <span aria-hidden="true" className="grid size-6 place-items-center text-[#0077A8]">
+                      <Icon size={18} strokeWidth={1.75} />
+                    </span>
                     <span>{text}</span>
                   </li>
                 ))}

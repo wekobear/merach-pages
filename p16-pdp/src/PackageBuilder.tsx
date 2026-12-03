@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Plus } from 'lucide-react';
+import { Check, ChevronRight, Plus } from 'lucide-react';
 import { Checkbox } from '@/components/merach-ui';
 import { ADDON_CATALOG, PACKAGE_GROUPS, type Accessory } from './data';
 import { formatMoney } from './pricing';
@@ -20,11 +20,15 @@ export function PackageBuilder({ selected, onChange, onDetail }: Props) {
     return (
       <div key={item.id} className="flex min-h-14 items-center gap-2 border-t border-[#E5E5EA] py-2 text-black sm:gap-3">
         <Checkbox className="min-h-11 min-w-11 shrink-0 justify-center" checked={Boolean(selected[item.id])} onChange={enabled => onChange([item.id], enabled)} ariaLabel={`Add ${item.name}`} />
-        <img src={item.img} loading="lazy" alt="" className="h-10 w-10 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain"/>
-        <div className="min-w-0 flex-1">
-          <button type="button" onClick={() => onDetail(item)} className="min-h-11 cursor-pointer text-left text-sm leading-tight font-medium underline-offset-2 hover:underline">{item.name}</button>
-          <div className="text-xs text-[#5F646A]">{formatMoney(item.price)}{item.note && ` · ${item.note}`}</div>
-        </div>
+        <button type="button" aria-label={item.name} aria-haspopup="dialog" onClick={() => onDetail(item)}
+          className="group flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-[4px] text-left focus-visible:outline-2 focus-visible:outline-[#0077A8] sm:gap-3">
+          <img src={item.img} loading="lazy" alt="" className="size-10 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain"/>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm leading-tight font-medium underline-offset-2 group-hover:underline">{item.name}</span>
+            <span className="mt-1 block text-xs text-[#5F646A]">{formatMoney(item.price)}{item.note && ` · ${item.note}`}</span>
+          </span>
+          <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-[#5F646A] group-hover:text-[#0077A8]"/>
+        </button>
       </div>
     );
   }
