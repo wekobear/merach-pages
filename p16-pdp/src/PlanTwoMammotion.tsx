@@ -422,47 +422,153 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
 const PlanTwoDetails = memo(function PlanTwoDetails() {
   return (
     <>
-      <section id="p2-overview" className="mx-auto max-w-[1360px] px-4 py-16 md:px-9">
-        <div className="mb-10 text-center">
-          <div className="text-xs font-semibold tracking-[0.12em] text-[#0077A8]">Angled Smith machine</div>
-          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-black sm:text-5xl">Two bar paths. One pull.</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-[#5F646A]">
-            Switch to a 7° path for rows, incline presses and split squats, then return the bar to vertical.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-
-          <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-4 md:row-span-2 min-h-[380px]">
-            <img loading="lazy" decoding="async"
-              src="https://merachfit.com/cdn/shop/files/P16-explore-pc-3_3.png?width=1000"
-              alt="Quick-Tilt 7 degree Smith rail"
-              className="h-full w-full object-cover opacity-85"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <span className="text-xs font-semibold tracking-wider text-[#14C3FF]">One-pull Quick-Tilt</span>
-              <h3 className="mt-1 text-2xl font-semibold text-white">7° and vertical bar paths</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-white/85">Switch between angled and vertical travel mid-workout without tools.</p>
-            </div>
+      <section id="p2-overview" className="p16-bento-section scroll-mt-32">
+        <div className="p16-bento-container">
+          <div className="p16-bento-header">
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0077A8]">Angled Smith machine</div>
+            <h2 className="p16-bento-title">Two bar paths. One pull.</h2>
+            <p className="p16-bento-subtitle">
+              Switch to a 7° path for rows, incline presses and split squats, then return the bar to vertical.
+            </p>
           </div>
 
-          <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-5 min-h-[210px]">
-            <img loading="lazy" decoding="async"
-              src="https://merachfit.com/cdn/shop/files/p16-shop-feature_9.jpg?width=800"
-              alt="2:1 cable crossover"
-              className="h-full w-full object-cover opacity-80"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <h3 className="text-xl font-semibold text-white">2:1 cable crossover</h3>
-              <p className="mt-1 text-xs text-white/85">Machined aluminum pulleys · 31 height positions</p>
-            </div>
+          <div className="p16-bento-grid">
+            {/* Card 1: 2-col Strong Metric Visual Card */}
+            <article className="p16-bento-card p16-bento-card--span2">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="https://merachfit.com/cdn/shop/files/p16-shop-feature_2.jpg?width=1200"
+                alt="MERACH P16 2,000 lb commercial load capacity"
+                className="p16-bento-bg"
+              />
+              <div aria-hidden="true" className="p16-bento-scrim" />
+              <div className="p16-bento-content">
+                <span className="p16-bento-kicker">Total load rating</span>
+                <h3 className="p16-bento-card-title">Commercial-grade steel chassis</h3>
+                <div className="p16-bento-metric-row">
+                  <span className="p16-bento-metric-value">2,000</span>
+                  <span className="p16-bento-metric-unit">LB MAX LOAD · 500 LB DROP-TESTED</span>
+                </div>
+              </div>
+            </article>
+
+            {/* Card 2: 1x1 Standard Visual Feature Card */}
+            <article className="p16-bento-card">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="https://merachfit.com/cdn/shop/files/p16-shop-feature_9.jpg?width=800"
+                alt="2:1 cable crossover machined aluminum pulleys"
+                className="p16-bento-bg"
+              />
+              <div aria-hidden="true" className="p16-bento-scrim" />
+              <div className="p16-bento-content">
+                <span className="p16-bento-kicker">2:1 cable crossover</span>
+                <h3 className="p16-bento-card-title">Machined aluminum pulleys</h3>
+                <p className="p16-bento-card-desc">
+                  Dual independent cable stacks with sealed bearings for frictionless crossover pulls.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 3: 1x2 Vertical Scene Card (bottom-aligned copy) */}
+            <article className="p16-bento-card p16-bento-card--tall">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="https://merachfit.com/cdn/shop/files/P16-explore-pc-3_3.png?width=1000"
+                alt="Quick-Tilt 7 degree Smith rail in action"
+                className="p16-bento-bg"
+              />
+              <div aria-hidden="true" className="p16-bento-scrim" />
+              <div className="p16-bento-content p16-bento-content--bottom">
+                <span className="p16-bento-kicker">One-pull Quick-Tilt</span>
+                <h3 className="p16-bento-card-title">7° and vertical bar paths</h3>
+                <p className="p16-bento-card-desc">
+                  Switch between angled press geometry and true vertical squats mid-workout without tools.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 4: 2-col Architecture / Bar-Path Diagram Card */}
+            <article className="p16-bento-card p16-bento-card--diagram">
+              <div className="p16-bento-diagram-copy">
+                <span className="p16-bento-kicker">Dual-path geometry</span>
+                <h3 className="p16-bento-card-title">Zero-tool rail switch</h3>
+                <p className="p16-bento-card-desc">
+                  Pull the spring-loaded lock pin to pivot the linear guide rails from 0° vertical to a 7° natural biomechanics angle.
+                </p>
+              </div>
+              <div className="p16-bento-diagram-visual" aria-label="Dual-path 0 degree vertical and 7 degree Quick-Tilt diagram">
+                <svg viewBox="0 0 360 176" className="h-auto w-full" fill="none" role="img" aria-label="Bar path geometry diagram">
+                  {/* Subtle grid lines */}
+                  <line x1="24" y1="152" x2="336" y2="152" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+                  <line x1="24" y1="30" x2="336" y2="30" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 4" strokeWidth="1" />
+
+                  {/* Dashed baseline: 0 deg vertical rail */}
+                  <line x1="128" y1="26" x2="128" y2="152" stroke="rgba(255,255,255,0.34)" strokeWidth="2" strokeDasharray="5 5" />
+                  <circle cx="128" cy="26" r="4" fill="#FFFFFF" fillOpacity="0.6" />
+                  <circle cx="128" cy="152" r="5" fill="#FFFFFF" fillOpacity="0.9" />
+
+                  {/* Highlight path: 7 deg Quick-Tilt rail */}
+                  <path d="M 128 152 L 178 26" stroke="#14C3FF" strokeWidth="3" strokeLinecap="round" />
+                  <circle cx="178" cy="26" r="5.5" fill="#14C3FF" />
+                  <circle cx="153" cy="89" r="4.5" fill="#0D121A" stroke="#14C3FF" strokeWidth="2.5" />
+
+                  {/* Angle arc */}
+                  <path d="M 128 96 A 56 56 0 0 1 149 100" stroke="#14C3FF" strokeWidth="1.5" strokeDasharray="2 2" />
+                  <text x="155" y="122" fill="#14C3FF" fontSize="11" fontWeight="700" fontFamily="Inter, sans-serif">7° TILT</text>
+
+                  {/* Callout nodes & labels */}
+                  <text x="36" y="42" fill="rgba(255,255,255,0.72)" fontSize="10" fontWeight="600" letterSpacing="0.06em" fontFamily="Inter, sans-serif">0° VERTICAL</text>
+                  <line x1="106" y1="38" x2="124" y2="38" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+
+                  <line x1="184" y1="26" x2="220" y2="26" stroke="#14C3FF" strokeWidth="1.25" />
+                  <text x="226" y="29" fill="#14C3FF" fontSize="10" fontWeight="700" letterSpacing="0.06em" fontFamily="Inter, sans-serif">QUICK-TILT PATH</text>
+
+                  <line x1="159" y1="89" x2="220" y2="89" stroke="rgba(255,255,255,0.35)" strokeWidth="1" strokeDasharray="3 3" />
+                  <text x="226" y="92" fill="rgba(255,255,255,0.85)" fontSize="10" fontWeight="600" letterSpacing="0.06em" fontFamily="Inter, sans-serif">LINEAR BEARINGS</text>
+
+                  <line x1="134" y1="152" x2="220" y2="152" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+                  <text x="226" y="155" fill="rgba(255,255,255,0.72)" fontSize="10" fontWeight="600" letterSpacing="0.06em" fontFamily="Inter, sans-serif">ONE-PULL LOCK PIN</text>
+                </svg>
+              </div>
+            </article>
+
+            {/* Card 5: 1x1 Centered Big Number Stat Card */}
+            <article className="p16-bento-card p16-bento-card--stat">
+              <div className="p16-bento-big-number">31</div>
+              <h3 className="p16-bento-card-title mt-3">Height positions</h3>
+              <p className="p16-bento-card-desc mt-1.5 text-center">
+                1 in holes · 2 in spacing · Up to 365 lb per side
+              </p>
+            </article>
+
+            {/* Card 6: 1x1 Flat Pill Badge Detail Card (bottom-aligned) */}
+            <article className="p16-bento-card">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="https://merachfit.com/cdn/shop/files/p16-shop-feature_8.jpg?width=800"
+                alt="3 by 3 inch 14-gauge steel power rack uprights"
+                className="p16-bento-bg"
+              />
+              <div aria-hidden="true" className="p16-bento-scrim" />
+              <div className="p16-bento-content p16-bento-content--bottom">
+                <span className="p16-bento-pill-badge">14-gauge steel</span>
+                <h3 className="p16-bento-card-title mt-2.5">3×3 power rack uprights</h3>
+              </div>
+            </article>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[6px] bg-[#040507] p-6 text-white md:col-span-3 min-h-[210px]">
-            <span className="text-xs font-semibold tracking-wider text-[#14C3FF]">Drop test</span>
-            <div>
-              <div className="text-4xl font-semibold tracking-tight text-white">2,000 lb</div>
-              <p className="mt-1 text-xs text-white/80">Total load · 500 lb drop-tested safety arms</p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E5E5EA] bg-[#F6F6F6] px-6 py-4">
+            <div className="flex items-center gap-3">
+              <FileText className="h-5 w-5 text-[#0077A8]" />
+              <div>
+                <div className="text-sm font-semibold text-black">Full test report</div>
+                <div className="text-xs text-[#5F646A]">500 lb drop test · 1,500 lb static safety-arm rating</div>
+              </div>
             </div>
             <Button
               variant="outline"
@@ -470,8 +576,7 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
               onClick={() =>
                 window.open(
                   'https://cdn.shopify.com/s/files/1/0507/1611/5119/files/MR-P16_ASTM.pdf?v=1793359052',
-                  '_blank',
-                  'noopener,noreferrer'
+                  '_blank', 'noopener,noreferrer'
                 )
               }
               className="bg-white"
@@ -479,53 +584,6 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
               View test report
             </Button>
           </div>
-
-          <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-4 min-h-[210px]">
-            <img loading="lazy" decoding="async"
-              src="https://merachfit.com/cdn/shop/files/p16-shop-feature_8.jpg?width=800"
-              alt="3 × 3 in uprights"
-              className="h-full w-full object-cover opacity-80"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <h3 className="text-lg font-semibold text-white">3×3 power rack uprights</h3>
-              <p className="mt-1 text-xs text-white/85">14-gauge steel with 1 in holes on 2 in centers</p>
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-4 min-h-[210px]">
-            <img loading="lazy" decoding="async"
-              src="https://merachfit.com/cdn/shop/files/p16-shop-feature_2.jpg?width=800"
-              alt="Weight stack and plate load"
-              className="h-full w-full object-cover opacity-80"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/75 to-black/75 p-6 flex flex-col justify-end">
-              <h3 className="text-lg font-semibold text-white">Up to 365 lb per side</h3>
-              <p className="mt-1 text-xs text-white/85">Dual 145 lb weight stacks + 220 lb plate load (ELITE)</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E5E5EA] bg-[#F6F6F6] px-6 py-4">
-          <div className="flex items-center gap-3">
-            <FileText className="h-5 w-5 text-[#0077A8]" />
-            <div>
-              <div className="text-sm font-semibold text-black">Full test report</div>
-              <div className="text-xs text-[#5F646A]">500 lb drop test · 1,500 lb static safety-arm rating</div>
-            </div>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              window.open(
-                'https://cdn.shopify.com/s/files/1/0507/1611/5119/files/MR-P16_ASTM.pdf?v=1793359052',
-                '_blank', 'noopener,noreferrer'
-              )
-            }
-            className="bg-white"
-          >
-            View test report
-          </Button>
         </div>
       </section>
 
