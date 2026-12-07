@@ -170,9 +170,8 @@ export function PlanHeader({ compact = false, planSwitcher, cartCount, onCart }:
     </nav>
   );
   const logo = (
-    <a href={compact ? '#p2-top' : '#top'} aria-label="MERACH" className={`inline-flex items-center gap-2.5 ${compact ? '' : 'md:justify-self-center'}`}>
+    <a href={compact ? '#p2-top' : '#top'} aria-label="MERACH" className={`inline-flex items-center ${compact ? '' : 'md:justify-self-center'}`}>
       <img src={LOGO} alt="MERACH" width={97} height={20} className={compact ? 'h-5 w-auto' : 'h-[22px] w-auto'} />
-      {compact && <span className="hidden border-l border-[#D9D9D6] pl-2.5 text-xs font-semibold tracking-wider text-[#5F646A] sm:inline">Store</span>}
     </a>
   );
   return (
