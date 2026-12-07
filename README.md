@@ -11,6 +11,11 @@
 | `brand-experience/` | Scroll-driven 3D MERACH 品牌体验页原型 | `wekobear/merach-brand-experience` |
 | `p16-pdp/` | MERACH P16 Angled Smith Machine PDP（基于 `design-system/` 组件库，右上角支持「方案 1 极简层级」/「方案 2 Mammotion 风格」切换） | 本次新建 |
 | `p16-pdp-html/` | MERACH P16 PDP 静态单文件 HTML 稿（Tonal 2 参考风格） | 本次新建 |
+| `rowing-machines/` | [划船机集合页](https://wekobear.github.io/merach-pages/collections/rowing-machines/?highlights=icons)，含两套设计与经典页 | Merach Design System |
+
+## 划船机集合页
+
+在 `rowing-machines/` 运行 `npm ci` 和 `npm run dev` 可启动本地预览。`npm run build:pages` 输出到 `dist/`，对应发布分支的 `collections/rowing-machines/`，含 `scheme-1/` 和 `classic/` 的独立入口。
 
 ## 本地运行 P16 PDP（React + Merach Design System）
 

@@ -1,0 +1,89 @@
+{
+  "benefits": {
+    "title": "Advantages of Rowing Machine",
+    "description": "Why a rowing machine is your smartest home fitness investment?",
+    "items": [
+      {
+        "title": "Full-Body Workout",
+        "description": "Trains your body as a coordinated unit — strengthening legs, core, back, and arms in one motion.",
+        "subtitle": "",
+        "image": "/assets/rowing/benefit-1.webp",
+        "link": null
+      },
+      {
+        "title": "Muscle Growth",
+        "description": "Trains 86% of muscles without joint stress—perfect for high-weight or recovery needs.",
+        "subtitle": "",
+        "image": "/assets/rowing/benefit-2.webp",
+        "link": null
+      },
+      {
+        "title": "Cardio Burn",
+        "description": "Maximizes calorie burn per minute. An ideal HIIT driver for sustained afterburn fat loss.",
+        "subtitle": "",
+        "image": "/assets/rowing/benefit-3.webp",
+        "link": null
+      }
+    ]
+  },
+  "guide": {
+    "title": "Rowing Machine Buying Guide",
+    "description": "Find the perfect match between your goals and the three main types of rowing machines.",
+    "items": [
+      {
+        "title": "Air Rowing Machine",
+        "description": "Replicates the authentic, wind-powered rhythm of on-water rowing. Built for performance-driven athletes and HIIT enthusiasts seeking a machine that truly responds to their intensity.",
+        "subtitle": "Dynamic & Reactive",
+        "image": "/assets/rowing/guide-1.gif",
+        "animation": "/assets/rowing/guide-1.animated.avif",
+        "poster": "/assets/rowing/guide-1.webp",
+        "link": {
+          "label": "Air →",
+          "href": "https://merachfit.com/collections/air-rowing-machine"
+        }
+      },
+      {
+        "title": "Water Rowing Machine",
+        "description": "Combines fluid motion with tranquil water sounds for an authentically rhythmic experience. Achieve mindful focus through a full-body workout with intuitively natural resistance.",
+        "subtitle": "Smooth & Immersive",
+        "image": "/assets/rowing/guide-2.gif",
+        "animation": "/assets/rowing/guide-2.animated.avif",
+        "poster": "/assets/rowing/guide-2.webp",
+        "link": {
+          "label": "Water →",
+          "href": "https://merachfit.com/collections/water-rowing-machine"
+        }
+      },
+      {
+        "title": "Magnetic Rowing Machine",
+        "description": "Engineered for quiet precision. Delivers near-silent operation and finely adjustable resistance—ideal for home use, consistent training, and customizable intensity.",
+        "subtitle": "Silent & Adjustable",
+        "image": "/assets/rowing/guide-3.gif",
+        "animation": "/assets/rowing/guide-3.animated.avif",
+        "poster": "/assets/rowing/guide-3.webp",
+        "link": {
+          "label": "Magnetic →",
+          "href": "https://merachfit.com/collections/magnetic-rowing-machine"
+        }
+      }
+    ]
+  },
+  "service": {
+    "title": "You Can Count on Merach",
+    "items": [
+      {
+        "label": "Free shipping",
+        "image": "/assets/rowing/service-1.webp"
+      },
+      {
+        "label": "Customer service",
+        "image": "/assets/rowing/service-2.webp"
+      },
+      {
+        "label": "Secure payment",
+        "image": "/assets/rowing/service-3.webp"
+      }
+    ]
+  },
+  "faqTitle": "FAQs about Merach Rowing Machines"
+}

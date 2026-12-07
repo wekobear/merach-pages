@@ -1,0 +1,669 @@
+{
+  "sale": {
+    "label": "Christmas Sale",
+    "href": "https://merachfit.com/pages/sale"
+  },
+  "menus": [
+    {
+      "label": "Cardio",
+      "tag": "Hot",
+      "blocks": [
+        {
+          "title": "Treadmill",
+          "links": [
+            {
+              "label": "Walking Pad",
+              "href": "https://merachfit.com/collections/walking-pad"
+            },
+            {
+              "label": "Treadmill",
+              "href": "https://merachfit.com/collections/treadmills"
+            },
+            {
+              "label": "Merach UltraWalk W60 Plus",
+              "href": "https://merachfit.com/products/merach-ultrawalk-w60-plus"
+            },
+            {
+              "label": "Merach UltraWalk W60 Plus · Explore",
+              "href": "https://merachfit.com/pages/ultrawalk-w60-explore"
+            },
+            {
+              "label": "NovaWalk W50 TrekPad",
+              "href": "https://merachfit.com/products/novawalk-w50-trekpad"
+            },
+            {
+              "label": "NovaWalk W50 TrekPad · Explore",
+              "href": "https://merachfit.com/pages/novawalk-w50-trekpad-guide"
+            },
+            {
+              "label": "T12 Foldable Treadmill",
+              "href": "https://merachfit.com/products/t12-foldable-incline-treadmill-with-15-auto-incline"
+            },
+            {
+              "label": "T12 Aura Treadmill",
+              "href": "https://merachfit.com/products/t12-aure-treadmill-with-15-6-hd-screen"
+            },
+            {
+              "label": "T12 Foldable Treadmill With Handles",
+              "href": "https://merachfit.com/products/merach-treadmills-for-seniors-with-handles-300lbs-capacity-tredmill-7-layer-belt-treadmill-for-seniors-treadmills-for-home-0-5-5-5mph-3-0hp-app-oversized-lcd-heart-rate-display"
+            }
+          ]
+        },
+        {
+          "title": "Rowing Machine",
+          "links": [
+            {
+              "label": "Air Rowing Machine",
+              "href": "https://merachfit.com/collections/air-rowing-machine"
+            },
+            {
+              "label": "Water Rowing Machine",
+              "href": "https://merachfit.com/collections/water-rowing-machine"
+            },
+            {
+              "label": "Magnetic Rowing Machine",
+              "href": "https://merachfit.com/collections/magnetic-rowing-machine"
+            },
+            {
+              "label": "NovaRow R50 Pro Air Rower",
+              "href": "https://merachfit.com/products/novarow-r50-air-resistance-rower"
+            },
+            {
+              "label": "NovaRow R50 Pro Air Rower · Explore",
+              "href": "https://merachfit.com/pages/r50-rower-machine-guide"
+            },
+            {
+              "label": "NovaRow R50 Aura Air Rower",
+              "href": "https://merachfit.com/products/novarow-r50-air-immersive-rowing-machine-for-cardio"
+            },
+            {
+              "label": "UltraRow R60N Dual Resistance Rower",
+              "href": "https://merachfit.com/products/ultrarow-r60n-air-magnetic-rower"
+            },
+            {
+              "label": "NovaRow 950 Water Rower",
+              "href": "https://merachfit.com/products/novarow-950-dual-resistance-rowing-machine"
+            },
+            {
+              "label": "NovaRow 950 Water Rower · Explore",
+              "href": "https://merachfit.com/pages/water-rower-explore"
+            },
+            {
+              "label": "CoreRow R28 Water Rower",
+              "href": "https://merachfit.com/products/corerow-r28-wooden-water-rower-machine"
+            },
+            {
+              "label": "CoreRow R300 Water Rower",
+              "href": "https://merachfit.com/products/corerow-r300-rubberwood-water-rower"
+            },
+            {
+              "label": "NovaRow RS3 Magnetic Rower",
+              "href": "https://merachfit.com/products/novarow-rs3-magnetic-rowing-machine"
+            },
+            {
+              "label": "NovaRow R7 Aura Magnetic Rower",
+              "href": "https://merachfit.com/products/quiet-home-rowing-machine-with-rotating-screen"
+            },
+            {
+              "label": "Q1S Self-Powered Magnetic Rower",
+              "href": "https://merachfit.com/products/q1s-self-powered-auto-magnetic-rower"
+            }
+          ]
+        },
+        {
+          "title": "Exercise Bike",
+          "links": [
+            {
+              "label": "Indoor Cycling Bike",
+              "href": "https://merachfit.com/collections/indoor-cycling-bikes"
+            },
+            {
+              "label": "Recumbent Bike",
+              "href": "https://merachfit.com/collections/recumbent-bikes"
+            },
+            {
+              "label": "S26 Aura Exercise Bike with 15.6'' HD Screen",
+              "href": "https://merachfit.com/products/s26-exercise-bike-with-hd-screen-4-way-seat"
+            },
+            {
+              "label": "S26 Aura Exercise Bike with 15.6'' HD Screen · Explore",
+              "href": "https://merachfit.com/pages/s26-aura-exercise-bike-guide"
+            },
+            {
+              "label": "S29 Eco Self-Powered & Auto-Resistance Exercise Bike",
+              "href": "https://merachfit.com/products/s29-heavy-duty-exercise-bike-auto-resistance"
+            },
+            {
+              "label": "S29 Aura Exercise Bike with 21.5'' Big Screen",
+              "href": "https://merachfit.com/products/s29-aura-high-intensity-exercise-bike-with-21-hd-screen"
+            },
+            {
+              "label": "S23 Recumbent Bike With Resistance Bands",
+              "href": "https://merachfit.com/products/s23-recumbent-exercise-bike-with-resistance-bands"
+            },
+            {
+              "label": "S19 Pro Recumbent Exercise Bike",
+              "href": "https://merachfit.com/products/s19-pro-home-recumbent-bike"
+            },
+            {
+              "label": "S19 Recumbent Cross Trainer Bike",
+              "href": "https://merachfit.com/products/s19-recumbent-cross-trainer-bike"
+            }
+          ]
+        },
+        {
+          "title": "Essential",
+          "links": [
+            {
+              "label": "Vibration",
+              "href": "https://merachfit.com/collections/vibration"
+            },
+            {
+              "label": "CV40 Curved 440 lbs High-Power Vibration Plate for Weight Loss",
+              "href": "https://merachfit.com/products/merach-440-lbs-vibration-plate-fat-loss-lymphatic-drainage-machine"
+            },
+            {
+              "label": "CV55 Curved 4D Low-Impact Vibration Plate for Recovery",
+              "href": "https://merachfit.com/products/surgevib-v55-4d-vibrating-workout-plate-with-triple-motor-system"
+            },
+            {
+              "label": "Training",
+              "href": "https://merachfit.com/collections/training"
+            },
+            {
+              "label": "Dual-Track Ab Machine for Core Training",
+              "href": "https://merachfit.com/products/merach-ab-trainer-dual-track-core-machine"
+            },
+            {
+              "label": "Multi-Functional Adjustable Ab Trainer",
+              "href": "https://merachfit.com/products/multi-functional-adjustable-ab-trainer"
+            },
+            {
+              "label": "Stepper",
+              "href": "https://merachfit.com/collections/stepper"
+            },
+            {
+              "label": "Folding Vertical Stair Stepper",
+              "href": "https://merachfit.com/products/folding-vertical-cardio-exercise-climber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Strength",
+      "tag": "New",
+      "blocks": [
+        {
+          "title": "Smith Machine",
+          "links": [
+            {
+              "label": "All-In-One Smith Machine",
+              "href": "https://merachfit.com/collections/smith-machine"
+            },
+            {
+              "label": "MERACH P16 Adjustable Quick-Tilt All-in-one Smith Machine",
+              "href": "https://merachfit.com/products/all-in-one-angled-smith-machine-p16"
+            },
+            {
+              "label": "MERACH P16 Adjustable Quick-Tilt All-in-one Smith Machine · Explore",
+              "href": "https://merachfit.com/pages/p16-all-in-one-angled-smith-machine"
+            }
+          ]
+        },
+        {
+          "title": "Accessories",
+          "links": [
+            {
+              "label": "Barbell & Weights",
+              "href": "https://merachfit.com/collections/barbell-weights"
+            },
+            {
+              "label": "Benches",
+              "href": "https://merachfit.com/collections/benches"
+            },
+            {
+              "label": "Mats",
+              "href": "https://merachfit.com/collections/training-1"
+            },
+            {
+              "label": "Color Bumper Plates- Pair",
+              "href": "https://merachfit.com/products/merach-color-bumper-plates"
+            },
+            {
+              "label": "Change Weight Plates",
+              "href": "https://merachfit.com/products/merach-change-weight-plates"
+            },
+            {
+              "label": "Pro Olympic Barbell – 20KG, 1,500 LB Capacity",
+              "href": "https://merachfit.com/products/merach-pro-olympic-weightlifting-barbell"
+            },
+            {
+              "label": "FID Adjustable Weight Bench P18",
+              "href": "https://merachfit.com/products/merach-adjustable-weight-bench-p18"
+            },
+            {
+              "label": "P14 Adjustable Foldable Weight Bench",
+              "href": "https://merachfit.com/products/p14-adjustable-foldable-weight-bench"
+            },
+            {
+              "label": "Seated Hip Abductor Machine for Home",
+              "href": "https://merachfit.com/products/seated-hip-abductor-machine-for-home"
+            },
+            {
+              "label": "Interlocking Rubber Gym Floor Tiles",
+              "href": "https://merachfit.com/products/merach-interlocking-rubber-gym-floor-tiles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nova Series",
+      "tag": "",
+      "blocks": [
+        {
+          "title": "Nova Row",
+          "links": [
+            {
+              "label": "Nova Row",
+              "href": "https://merachfit.com/collections/novarow"
+            },
+            {
+              "label": "NovaRow R50 Pro Air Rower",
+              "href": "https://merachfit.com/products/novarow-r50-air-resistance-rower"
+            },
+            {
+              "label": "NovaRow R50 Pro Air Rower · Explore",
+              "href": "https://merachfit.com/pages/r50-rower-machine-guide"
+            },
+            {
+              "label": "NovaRow RS3 Magnetic Rower",
+              "href": "https://merachfit.com/products/novarow-rs3-magnetic-rowing-machine"
+            },
+            {
+              "label": "NovaRow 950 Water Rower",
+              "href": "https://merachfit.com/products/novarow-950-dual-resistance-rowing-machine"
+            },
+            {
+              "label": "NovaRow 950 Water Rower · Explore",
+              "href": "https://merachfit.com/pages/water-rower-explore"
+            }
+          ]
+        },
+        {
+          "title": "Nova Walk",
+          "links": [
+            {
+              "label": "Nova Walk",
+              "href": "https://merachfit.com/collections/novawalk"
+            },
+            {
+              "label": "NovaWalk W50 TrekPad",
+              "href": "https://merachfit.com/products/novawalk-w50-trekpad"
+            },
+            {
+              "label": "NovaWalk W50 TrekPad · Explore",
+              "href": "https://merachfit.com/pages/novawalk-w50-trekpad-guide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Explore",
+      "tag": "",
+      "blocks": [
+        {
+          "title": "About Us",
+          "links": [
+            {
+              "label": "Why Merach",
+              "href": "https://merachfit.com/pages/about-us"
+            },
+            {
+              "label": "Merach Blog",
+              "href": "https://merachfit.com/blogs/news"
+            },
+            {
+              "label": "Reviews",
+              "href": "https://merachfit.com/pages/merach-reviews"
+            },
+            {
+              "label": "Warm Up with Christmas Deals",
+              "href": "https://merachfit.com/pages/sale"
+            }
+          ]
+        },
+        {
+          "title": "Help",
+          "links": [
+            {
+              "label": "Contact Us",
+              "href": "https://merachfit.com/pages/contact-us"
+            },
+            {
+              "label": "Warranty",
+              "href": "https://merachfit.com/pages/warranty"
+            },
+            {
+              "label": "Order Status",
+              "href": "https://merachfit.com/apps/track123"
+            },
+            {
+              "label": "Assembly Guides",
+              "href": "https://merachfit.com/pages/assembly-guides"
+            },
+            {
+              "label": "Extended Warranty",
+              "href": "https://merachfit.com/pages/warranty-additional-12-month-warranty"
+            },
+            {
+              "label": "Warm Up with Christmas Deals",
+              "href": "https://merachfit.com/pages/sale"
+            }
+          ]
+        },
+        {
+          "title": "Program",
+          "links": [
+            {
+              "label": "Hero Discount",
+              "href": "https://merachfit.com/pages/group-discount-page"
+            },
+            {
+              "label": "Affiliate Program",
+              "href": "https://merachfit.com/pages/affiliate-program?icid=header"
+            },
+            {
+              "label": "Warm Up with Christmas Deals",
+              "href": "https://merachfit.com/pages/sale"
+            }
+          ]
+        },
+        {
+          "title": "Policy",
+          "links": [
+            {
+              "label": "Terms of Service",
+              "href": "https://merachfit.com/pages/terms-of-service"
+            },
+            {
+              "label": "Privacy Policy",
+              "href": "https://merachfit.com/pages/privacy-policy"
+            },
+            {
+              "label": "Return & Refund Policy",
+              "href": "https://merachfit.com/policies/refund-policy"
+            },
+            {
+              "label": "Shipping Policy",
+              "href": "https://merachfit.com/policies/shipping-policy"
+            },
+            {
+              "label": "Warm Up with Christmas Deals",
+              "href": "https://merachfit.com/pages/sale"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "App",
+              "href": "https://merachfit.com/pages/merach-app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Shop by Goal",
+      "tag": "",
+      "blocks": [
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "Cardio",
+              "href": "https://merachfit.com/pages/cardio"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "Weight Loss",
+              "href": "https://merachfit.com/pages/weight-loss"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "Strength",
+              "href": "https://merachfit.com/pages/strength"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "Relaxation",
+              "href": "https://merachfit.com/pages/relaxation"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "Home Gym",
+              "href": "https://merachfit.com/pages/home-gym"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "links": [
+            {
+              "label": "Home Office",
+              "href": "https://merachfit.com/pages/office-gym"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "promos": [
+    {
+      "label": "🎄Christmas Sale | Up to 40% OFF",
+      "href": "https://merachfit.com/pages/sale"
+    },
+    {
+      "label": "Unlock P16 Tiered Savings | Free Gift 🎁",
+      "href": "https://merachfit.com/products/all-in-one-angled-smith-machine-p16"
+    }
+  ],
+  "countries": [
+    {
+      "label": "Canada",
+      "href": "https://www.merachfit.ca/"
+    },
+    {
+      "label": "Australia",
+      "href": "https://au.merachfit.com/"
+    },
+    {
+      "label": "Mexico",
+      "href": "https://merachfit.mx/"
+    },
+    {
+      "label": "Europe",
+      "href": "https://merachfit.eu/"
+    },
+    {
+      "label": "Germany",
+      "href": "https://merachfit.de/"
+    },
+    {
+      "label": "UK",
+      "href": "https://uk.merachfit.com/"
+    },
+    {
+      "label": "France",
+      "href": "https://fr.merachfit.com/"
+    }
+  ],
+  "footer": [
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Shipping",
+          "href": "https://merachfit.com/policies/shipping-policy"
+        },
+        {
+          "label": "Return & Refund",
+          "href": "https://merachfit.com/policies/refund-policy"
+        },
+        {
+          "label": "Warranty",
+          "href": "https://merachfit.com/pages/warranty"
+        },
+        {
+          "label": "Assembly Guides",
+          "href": "https://merachfit.com/pages/assembly-guides"
+        },
+        {
+          "label": "Get a 2-year warranty",
+          "href": "https://merachfit.com/pages/warranty-additional-12-month-warranty"
+        },
+        {
+          "label": "HSA/FSA Eligible",
+          "href": "https://merachfit.com/pages/flex-hsa-fsa"
+        },
+        {
+          "label": "Review",
+          "href": "https://merachfit.com/pages/merach-reviews"
+        },
+        {
+          "label": "Merach Smith Assembly",
+          "href": "https://merachfit.com/pages/merach-smith-assembly"
+        }
+      ]
+    },
+    {
+      "title": "Service",
+      "links": [
+        {
+          "label": "Track your order",
+          "href": "https://merachfit.com/apps/track123"
+        },
+        {
+          "label": "Contact us",
+          "href": "https://merachfit.com/pages/contact-us?ref=footer"
+        },
+        {
+          "label": "Payment Info",
+          "href": "https://merachfit.com/pages/copy-of-faq-payment-methods"
+        },
+        {
+          "label": "FAQ",
+          "href": "https://merachfit.com/pages/faqs"
+        },
+        {
+          "label": "About us",
+          "href": "https://merachfit.com/pages/about-us-2"
+        },
+        {
+          "label": "Special Group Discounts & Offers",
+          "href": "https://merachfit.com/pages/group-discount-page"
+        },
+        {
+          "label": "Affiliate Program",
+          "href": "https://merachfit.com/pages/affiliate-program"
+        }
+      ]
+    },
+    {
+      "title": "Policy",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "https://merachfit.com/pages/privacy-policy"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "https://merachfit.com/policies/terms-of-service"
+        },
+        {
+          "label": "Accessibility",
+          "href": "https://merachfit.com/pages/accessibility"
+        },
+        {
+          "label": "Cookie Settings",
+          "href": "https://merachfit.com/pages/cookies"
+        },
+        {
+          "label": "American Privacy Rights Request",
+          "href": "https://merachfit.com/pages/american-privacy-rights-request"
+        },
+        {
+          "label": "INTELLECTUAL PROPERTY RIGHTS",
+          "href": "https://merachfit.com/pages/intellectual-property-rights"
+        }
+      ]
+    }
+  ],
+  "contactLines": [
+    "If you have any questions, please contact us！",
+    "Email: info.us@merachfit.com",
+    "Phone: +1 (833) 529-6620 Tel Service Hours: Mon–Fri | 8 AM–8 PM (ET)"
+  ],
+  "social": [
+    {
+      "label": "Follow on Facebook",
+      "href": "https://www.facebook.com/merachfit.us/"
+    },
+    {
+      "label": "Follow on Twitter",
+      "href": "https://twitter.com/Merachfit"
+    },
+    {
+      "label": "Follow on Instagram",
+      "href": "https://www.instagram.com/merachfit/"
+    },
+    {
+      "label": "Follow on Pinterest",
+      "href": "https://www.pinterest.com/MERACHFIT/"
+    },
+    {
+      "label": "Follow on YouTube",
+      "href": "https://www.youtube.com/@Merachfit"
+    },
+    {
+      "label": "Follow on TikTok",
+      "href": "https://www.tiktok.com/@merach.us"
+    },
+    {
+      "label": "Follow on LinkedIn",
+      "href": "https://www.linkedin.com/company/merachfit/"
+    }
+  ],
+  "country": {
+    "label": "CA",
+    "href": "https://www.merachfit.ca/"
+  },
+  "copyright": [
+    "© 2026 MERACH. MERACH, LLC, No.298 Weiye Road Room 805, Hangzhou Zhejiang 31001, China"
+  ],
+  "services": [
+    "Free Shipping",
+    "30-Day Returns",
+    "2 Year Warranty"
+  ]
+}

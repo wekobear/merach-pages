@@ -1,0 +1,162 @@
+{
+  "hero": {
+    "title": "Merach Rowing Machine Series",
+    "description": "Achieve your goals with the Merach at-home rowing machine.",
+    "desktop": "/assets/rowing/hero-desktop.webp",
+    "mobile": "/assets/rowing/hero-mobile.webp"
+  },
+  "groups": [
+    {
+      "title": "Water Resistance Rower",
+      "products": [
+        {
+          "label": "NovaRow 950 Dual Resistance Rowing Machine",
+          "href": "https://merachfit.com/products/novarow-950-dual-resistance-rowing-machine",
+          "image": "/assets/rowing/novarow-950-dual-resistance-rowing-machine.webp",
+          "alt": "wooden water rowing machine",
+          "price": "458.99",
+          "originalPrice": "819.99",
+          "badges": [
+            "$361 OFF"
+          ]
+        },
+        {
+          "label": "CoreRow R28 Wooden Water Rowing Machine for Beginners",
+          "href": "https://merachfit.com/products/corerow-r28-wooden-water-rower-machine",
+          "image": "/assets/rowing/corerow-r28-wooden-water-rower-machine.webp",
+          "alt": "budget friendly water rowing machine for beginners",
+          "price": "299.99",
+          "originalPrice": "489.99",
+          "badges": [
+            "Clearance",
+            "$190 OFF"
+          ]
+        },
+        {
+          "label": "CoreRow R300 Rubberwood Water Rower",
+          "href": "https://merachfit.com/products/corerow-r300-rubberwood-water-rower",
+          "image": "/assets/rowing/corerow-r300-rubberwood-water-rower.webp",
+          "alt": "CoreRow R300 Rubberwood Water Rower",
+          "price": "329.99",
+          "originalPrice": "499.99",
+          "badges": [
+            "$170 OFF"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Air Resistance Rower",
+      "products": [
+        {
+          "label": "NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor",
+          "href": "https://merachfit.com/products/novarow-r50-air-resistance-rower",
+          "image": "/assets/rowing/novarow-r50-air-resistance-rower.webp",
+          "alt": "NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor",
+          "price": "559.99",
+          "originalPrice": "759.99",
+          "badges": [
+            "HOT",
+            "$200 OFF"
+          ]
+        },
+        {
+          "label": "NovaRow R50 Aura Air Immersive Rowing Machine with HD Display",
+          "href": "https://merachfit.com/products/novarow-r50-air-immersive-rowing-machine-for-cardio",
+          "image": "/assets/rowing/novarow-r50-air-immersive-rowing-machine-for-cardio.webp",
+          "alt": "NovaRow R50 Aura Air Immersive Rowing Machine with HD Display",
+          "price": "569.99",
+          "originalPrice": "859.99",
+          "badges": [
+            "$290 OFF"
+          ]
+        },
+        {
+          "label": "UltraRow R60N Air & Magnetic Rowing Machine for HIIT",
+          "href": "https://merachfit.com/products/ultrarow-r60n-air-magnetic-rower",
+          "image": "/assets/rowing/ultrarow-r60n-air-magnetic-rower.webp",
+          "alt": "UltraRow R60N Air & Magnetic Rowing Machine for HIIT",
+          "price": "799.99",
+          "originalPrice": "1099.99",
+          "badges": [
+            "New",
+            "$300 OFF"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Magnetic Resistance Rower",
+      "products": [
+        {
+          "label": "NovaRow RS3 Indoor Double-Scull Magnetic Rowing Machine for Muscle Imbalance",
+          "href": "https://merachfit.com/products/novarow-rs3-magnetic-rowing-machine",
+          "image": "/assets/rowing/novarow-rs3-magnetic-rowing-machine.webp",
+          "alt": "NovaRow RS3 Indoor Double-Scull Magnetic Rowing Machine for Muscle Imbalance",
+          "price": "359.99",
+          "originalPrice": "529.99",
+          "badges": [
+            "$170 OFF"
+          ]
+        },
+        {
+          "label": "R15 Pro Electromagnetic Rowing Machine",
+          "href": "https://merachfit.com/products/r15-pro-electromagnetic-rowing-machine",
+          "image": "/assets/rowing/r15-pro-electromagnetic-rowing-machine.webp",
+          "alt": "R15 Pro Electromagnetic Rowing Machine",
+          "price": "269.99",
+          "originalPrice": "459.99",
+          "badges": [
+            "$190 OFF"
+          ]
+        },
+        {
+          "label": "NovaRow R7 Self-powered Magnetic Rowing Machine for Beginners with LED Display",
+          "href": "https://merachfit.com/products/r7-self-powered-magnetic-rowing-machine-for-beginners-with-display",
+          "image": "/assets/rowing/r7-self-powered-magnetic-rowing-machine-for-beginners-with-display.webp",
+          "alt": "NovaRow R7 Self-powered Magnetic Rowing Machine for Beginners with LED Display",
+          "price": "359.99",
+          "originalPrice": "599.99",
+          "badges": [
+            "$240 OFF"
+          ]
+        },
+        {
+          "label": "Q1S Self-Powered Auto Magnetic Rower",
+          "href": "https://merachfit.com/products/q1s-self-powered-auto-magnetic-rower",
+          "image": "/assets/rowing/q1s-self-powered-auto-magnetic-rower.webp",
+          "alt": "magnetic rower rowing machine",
+          "price": "249.99",
+          "originalPrice": "359.99",
+          "badges": [
+            "Clearance",
+            "$110 OFF"
+          ]
+        },
+        {
+          "label": "Q1S Interactive Rowing Machine with 15.6\" HD Display",
+          "href": "https://merachfit.com/products/q1s-interactive-rowing-machine-with-hd-display",
+          "image": "/assets/rowing/q1s-interactive-rowing-machine-with-hd-display.webp",
+          "alt": "Q1S Interactive Rowing Machine with 15.6\" HD Display",
+          "price": "309.99",
+          "originalPrice": "729.99",
+          "badges": [
+            "$420 OFF"
+          ]
+        },
+        {
+          "label": "NovaRow R7 Aura Magnetic Quiet Rowing Machine with Rotating Screen",
+          "href": "https://merachfit.com/products/quiet-home-rowing-machine-with-rotating-screen",
+          "image": "/assets/rowing/quiet-home-rowing-machine-with-rotating-screen.webp",
+          "alt": "NovaRow R7 Aura Magnetic Quiet Rowing Machine with Rotating Screen",
+          "price": "499.99",
+          "originalPrice": "699.99",
+          "badges": [
+            "New",
+            "$200 OFF"
+          ]
+        }
+      ]
+    }
+  ]
+}

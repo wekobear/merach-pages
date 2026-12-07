@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@source not "../README.md";
+@source not "../llms.txt";
+@source not "./components/merach-ui/manifest.json";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   Documentation theme and Merach homepage design tokens
+   ========================================================================== */
+
+:root {
+  --background: #f6f6f6;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --surface-secondary: #efeff1;
+  --surface-tertiary: #e9e9ec;
+  --overlay: #ffffff;
+  --muted: #65656e;
+  --muted-subtle: #8c8c96;
+  --default: #ececee;
+  --default-hover: #e3e3e6;
+  --default-foreground: #18181b;
+  --accent: #006fee;
+  --accent-soft: rgba(0, 111, 238, 0.12);
+  --accent-foreground: #fcfcfc;
+  --border: #e4e4e7;
+  --separator: #e9e9ec;
+  --radius: 4px;
+  --field-radius: 4px;
+  --surface-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 0 1px 0 rgba(0, 0, 0, 0.06);
+  --overlay-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  /* Merach Homepage Official Design Constraints (DESIGN_SPEC_V1) */
+  --merach-white: #ffffff;
+  --merach-black: #000000;
+  --merach-studio-dark: #040507;
+  --merach-drawer-dark: #111111;
+  --merach-primary: #14c3ff;
+  --merach-primary-text: #0077a8;
+  --merach-error: #d32f2f;
+  --merach-gray-1: #f9f8f5;
+  --merach-gray-surface: #f6f6f6;
+  --merach-gray-3: #d9d9d6;
+  --merach-gray-5: #b1b3b3;
+  --merach-gray-6: #97999b;
+  --merach-gray-7: #5f646a;
+  --merach-radius-btn: 4px;
+  --merach-radius-card: 6px;
+  --merach-radius-modal: 16px;
+  --merach-radius-pill: 200px;
+  --merach-shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+  --merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.24);
+  --merach-transition-fast: 0.2s ease;
+  --merach-transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --pill-bg: #ececee;
+  --pill-hover: #e2e2e5;
+  --hero-card-bg: #f8f8f9;
+  --hero-card-border: #ececef;
+  --promo-bg: #eeeeef;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  --background: #0a0a0c;
+  --foreground: #fafafa;
+  --surface: #141417;
+  --surface-secondary: #1b1b1f;
+  --surface-tertiary: #232328;
+  --overlay: #18181c;
+  --muted: #9898a1;
+  --muted-subtle: #666670;
+  --default: #1f1f24;
+  --default-hover: #292930;
+  --default-foreground: #fafafa;
+  --border: rgba(255, 255, 255, 0.09);
+  --separator: rgba(255, 255, 255, 0.07);
+  --surface-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --pill-bg: #1c1c21;
+  --pill-hover: #26262d;
+  --hero-card-bg: #111114;
+  --hero-card-border: rgba(255, 255, 255, 0.08);
+  --promo-bg: #16161a;
+  --merach-primary-text: #14c3ff;
+  --merach-gray-1: #161619;
+  --merach-gray-surface: #141417;
+  --merach-gray-3: rgba(255, 255, 255, 0.14);
+  --merach-gray-5: #71717a;
+  --merach-gray-6: #9898a1;
+  --merach-gray-7: #d4d4d8;
+  --merach-shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Accent Theme Presets */
+[data-accent="default"] {
+  --accent: #006fee;
+  --accent-soft: rgba(0, 111, 238, 0.12);
+}
+[data-accent="sky"] {
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.14);
+}
+[data-accent="lavender"] {
+  --accent: #7828c8;
+  --accent-soft: rgba(120, 40, 200, 0.13);
+}
+[data-accent="mint"] {
+  --accent: #17c964;
+  --accent-soft: rgba(23, 201, 100, 0.14);
+}
+[data-accent="rose"] {
+  --accent: #f31260;
+  --accent-soft: rgba(243, 18, 96, 0.12);
+}
+[data-accent="mono"] {
+  --accent: #18181b;
+  --accent-soft: rgba(24, 24, 27, 0.1);
+}
+.dark[data-accent="mono"] {
+  --accent: #fafafa;
+  --accent-foreground: #111113;
+  --accent-soft: rgba(250, 250, 250, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+code,
+pre {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Documentation scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.4);
+}
+
+/* Hide sidebar scrollbar at rest for clean borderless docs chrome */
+.sidebar-scroll {
+  scrollbar-width: none;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Interactive surface utility */
+.hero-surface {
+  background-color: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.hero-overlay {
+  background-color: var(--overlay);
+  box-shadow: var(--overlay-shadow);
+}
+
+.hero-pill {
+  background-color: var(--pill-bg);
+  color: var(--foreground);
+  transition: background-color 0.15s ease, transform 0.12s ease, color 0.15s ease;
+}
+
+.hero-pill:hover {
+  background-color: var(--pill-hover);
+}
+
+.hero-pill:active {
+  transform: scale(0.97);
+}
+
+.docs-link {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  font-weight: 500;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+.docs-link:hover {
+  text-decoration-color: var(--foreground);
+}
+
+/* Press feedback for buttons and interactive controls */
+.hero-pressable {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.hero-pressable:active {
+  transform: scale(0.965);
+}
+
+/* Showcase card mesh gradients */
+.phone-card-components {
+  background:
+    radial-gradient(110% 100% at 88% 36%, rgba(167, 198, 255, 0.72) 0%, rgba(196, 181, 253, 0.38) 38%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(90% 80% at 25% 15%, rgba(244, 245, 249, 0.9) 0%, rgba(255, 255, 255, 0.96) 100%);
+}
+.phone-card-themes {
+  background:
+    radial-gradient(100% 110% at 24% 35%, rgba(203, 166, 247, 0.68) 0%, rgba(216, 180, 254, 0.34) 44%, rgba(245, 243, 255, 0.85) 85%),
+    radial-gradient(85% 90% at 88% 72%, rgba(244, 180, 224, 0.42) 0%, rgba(255, 255, 255, 0) 70%),
+    #faf8ff;
+}
+
+.phone-dark .phone-card-components {
+  background:
+    radial-gradient(110% 100% at 88% 36%, rgba(56, 114, 255, 0.38) 0%, rgba(99, 102, 241, 0.18) 42%, rgba(24, 24, 29, 0.95) 78%),
+    #19191f;
+}
+.phone-dark .phone-card-themes {
+  background:
+    radial-gradient(100% 110% at 24% 35%, rgba(168, 85, 247, 0.38) 0%, rgba(139, 92, 246, 0.16) 48%, rgba(24, 24, 29, 0.95) 84%),
+    #1a1820;
+}
+
+/* ==========================================================================
+   Merach UI motion — scale-spring overlay zoom, drawer slides, toast drop
+   ========================================================================== */
+.merach-zoom-in {
+  animation: merach-zoom-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-zoom-in {
+  from { opacity: 0; transform: scale(0.94) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.merach-zoom-out {
+  animation: merach-zoom-out 0.14s ease-in forwards;
+}
+@keyframes merach-zoom-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96) translateY(4px); }
+}
+.merach-slide-left {
+  animation: merach-slide-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-left {
+  from { transform: translateX(28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.merach-slide-right {
+  animation: merach-slide-right 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-right {
+  from { transform: translateX(-28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.merach-slide-up {
+  animation: merach-slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-up {
+  from { transform: translateY(36px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.merach-slide-down {
+  animation: merach-slide-down 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-down {
+  from { transform: translateY(-16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

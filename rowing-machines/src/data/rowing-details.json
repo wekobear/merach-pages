@@ -1,0 +1,361 @@
+{
+  "https://merachfit.com/products/novarow-950-dual-resistance-rowing-machine": {
+    "capacityLb": null,
+    "features": [
+      "Water + magnetic resistance",
+      "Folding wooden frame"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": 4.9,
+    "reviews": 69,
+    "variants": [
+      {
+        "id": "43913241231535",
+        "title": "Default Title",
+        "available": true,
+        "price": 458.99
+      }
+    ],
+    "highlights": [
+      "16 magnetic levels",
+      "App-controlled resistance",
+      "Dual slide rails",
+      "Live stroke rate"
+    ]
+  },
+  "https://merachfit.com/products/corerow-r28-wooden-water-rower-machine": {
+    "capacityLb": 400,
+    "features": [
+      "Natural water resistance",
+      "180° folding frame"
+    ],
+    "purposes": [
+      "Cardio",
+      "Beginner training"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": 4.5,
+    "reviews": 4,
+    "variants": [
+      {
+        "id": "44950255173807",
+        "title": "Default Title",
+        "available": true,
+        "price": 299.99
+      }
+    ],
+    "highlights": [
+      "180° folding frame",
+      "Leak-resistant tank",
+      "Bluetooth tracking",
+      "Transport wheels"
+    ]
+  },
+  "https://merachfit.com/products/corerow-r300-rubberwood-water-rower": {
+    "capacityLb": null,
+    "features": [
+      "12-blade water tank",
+      "Solid wood frame"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body",
+      "Legs",
+      "Core",
+      "Back",
+      "Arms"
+    ],
+    "rating": null,
+    "reviews": 0,
+    "variants": [
+      {
+        "id": "44975602630831",
+        "title": "Default Title",
+        "available": true,
+        "price": 329.99
+      }
+    ],
+    "highlights": [
+      "15 L water tank",
+      "Upright storage",
+      "Backlit LCD",
+      "Raised seat rail"
+    ]
+  },
+  "https://merachfit.com/products/novarow-r50-air-resistance-rower": {
+    "capacityLb": 350,
+    "features": [
+      "Backlit LCD monitor",
+      "Offline workout tracking"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": 4.84,
+    "reviews": 31,
+    "variants": [
+      {
+        "id": "44061212115119",
+        "title": "Default Title",
+        "available": true,
+        "price": 559.99
+      }
+    ],
+    "highlights": [
+      "Offline workout log",
+      "MERACH App sync",
+      "Contoured seat",
+      "2-inch pedal straps"
+    ]
+  },
+  "https://merachfit.com/products/novarow-r50-air-immersive-rowing-machine-for-cardio": {
+    "capacityLb": null,
+    "features": [
+      "10 air resistance levels",
+      "Rotating display"
+    ],
+    "purposes": [
+      "Cardio",
+      "Endurance"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": null,
+    "reviews": 0,
+    "variants": [
+      {
+        "id": "46459141718191",
+        "title": "Default Title",
+        "available": true,
+        "price": 569.99
+      }
+    ],
+    "highlights": [
+      "Wireless streaming",
+      "350 lb capacity",
+      "Tool-free disassembly",
+      "Transport wheels"
+    ]
+  },
+  "https://merachfit.com/products/ultrarow-r60n-air-magnetic-rower": {
+    "capacityLb": 500,
+    "features": [
+      "Air + magnetic resistance",
+      "Self-powered console"
+    ],
+    "purposes": [
+      "Cardio",
+      "HIIT"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": null,
+    "reviews": 0,
+    "variants": [
+      {
+        "id": "47088519119023",
+        "title": "Default Title",
+        "available": true,
+        "price": 799.99
+      }
+    ],
+    "highlights": [
+      "Self-powered console",
+      "Anti-glare LCD",
+      "Cast aluminum rail",
+      "Tool-free disassembly"
+    ]
+  },
+  "https://merachfit.com/products/novarow-rs3-magnetic-rowing-machine": {
+    "capacityLb": 350,
+    "features": [
+      "120° dual-oar motion",
+      "16 magnetic levels"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body",
+      "Back",
+      "Arms"
+    ],
+    "rating": 4.93,
+    "reviews": 15,
+    "variants": [
+      {
+        "id": "45157682577583",
+        "title": "Default Title",
+        "available": true,
+        "price": 359.99
+      }
+    ],
+    "highlights": [
+      "16 magnetic levels",
+      "Up to 80 lb resistance",
+      "Single-arm rowing",
+      "Bluetooth workouts"
+    ]
+  },
+  "https://merachfit.com/products/r15-pro-electromagnetic-rowing-machine": {
+    "capacityLb": 350,
+    "features": [
+      "16 electromagnetic levels",
+      "51.2-inch rail"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": null,
+    "reviews": 0,
+    "variants": [
+      {
+        "id": "44966720274607",
+        "title": "Default Title",
+        "available": true,
+        "price": 269.99
+      }
+    ],
+    "highlights": [
+      "Up to 88 lb resistance",
+      "Handle controls",
+      "51.2-inch rail",
+      "Bluetooth tracking"
+    ]
+  },
+  "https://merachfit.com/products/r7-self-powered-magnetic-rowing-machine-for-beginners-with-display": {
+    "capacityLb": 399,
+    "features": [
+      "Self-powered resistance",
+      "LED workout display"
+    ],
+    "purposes": [
+      "Cardio",
+      "Beginner training"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": 5.0,
+    "reviews": 3,
+    "variants": [
+      {
+        "id": "45671274184879",
+        "title": "Default Title",
+        "available": true,
+        "price": 359.99
+      }
+    ],
+    "highlights": [
+      "Up to 130 lb resistance",
+      "Handle controls",
+      "Auto resistance",
+      "LED workout display"
+    ]
+  },
+  "https://merachfit.com/products/q1s-self-powered-auto-magnetic-rower": {
+    "capacityLb": 350,
+    "features": [
+      "Self-powered flywheel",
+      "16 magnetic levels"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": 5.0,
+    "reviews": 3,
+    "variants": [
+      {
+        "id": "44600276320431",
+        "title": "Default Title",
+        "available": true,
+        "price": 249.99
+      }
+    ],
+    "highlights": [
+      "16 magnetic levels",
+      "App-controlled resistance",
+      "Kinomap compatible",
+      "Upright storage"
+    ]
+  },
+  "https://merachfit.com/products/q1s-interactive-rowing-machine-with-hd-display": {
+    "capacityLb": 350,
+    "features": [
+      "15.6-inch display",
+      "Wireless screen casting"
+    ],
+    "purposes": [
+      "Cardio"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": null,
+    "reviews": 0,
+    "variants": [
+      {
+        "id": "45710042923183",
+        "title": "Default Title",
+        "available": true,
+        "price": 309.99
+      }
+    ],
+    "highlights": [
+      "Wireless casting",
+      "Swivel screen",
+      "Dual slide rails",
+      "Bluetooth workout log"
+    ]
+  },
+  "https://merachfit.com/products/quiet-home-rowing-machine-with-rotating-screen": {
+    "capacityLb": null,
+    "features": [
+      "21.5-inch rotating display",
+      "16 magnetic levels"
+    ],
+    "purposes": [
+      "Cardio",
+      "Strength training"
+    ],
+    "muscles": [
+      "Full body"
+    ],
+    "rating": 5.0,
+    "reviews": 1,
+    "variants": [
+      {
+        "id": "45886659199151",
+        "title": "Default Title",
+        "available": true,
+        "price": 499.99
+      }
+    ],
+    "highlights": [
+      "Up to 130 lb resistance",
+      "3 automatic modes",
+      "Quiet belt drive",
+      "Screen mirroring"
+    ]
+  }
+}

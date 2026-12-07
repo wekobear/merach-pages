@@ -1,0 +1,24 @@
+.rower-image > div { background: var(--merach-gray-surface); }
+.rower-image img { mix-blend-mode: multiply; }
+
+.rower-image-fallback {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px;
+  color: var(--merach-gray-7);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.rower-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  color: var(--merach-gray-7);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
