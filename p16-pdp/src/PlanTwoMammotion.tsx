@@ -464,6 +464,20 @@ const PlanTwoDetails = memo(function PlanTwoDetails() {
               <div className="text-4xl font-semibold tracking-tight text-white">2,000 lb</div>
               <p className="mt-1 text-xs text-white/80">Total load · 500 lb drop-tested safety arms</p>
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                window.open(
+                  'https://cdn.shopify.com/s/files/1/0507/1611/5119/files/MR-P16_ASTM.pdf?v=1793359052',
+                  '_blank',
+                  'noopener,noreferrer'
+                )
+              }
+              className="bg-white"
+            >
+              View test report
+            </Button>
           </div>
 
           <div className="relative overflow-hidden rounded-[6px] bg-[#040507] md:col-span-4 min-h-[210px]">
