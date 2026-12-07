@@ -1,0 +1,1 @@
+function e(e){return`/merach-pages/collections/rowing-machines/`+e.replace(/^\//,``)}var t=`/merach-pages/collections/rowing-machines/`,n={1:t+`scheme-1/`,2:t};function r(e){return new URLSearchParams(e).get(`highlights`)===`icons`}export{r as n,e as r,n as t};
