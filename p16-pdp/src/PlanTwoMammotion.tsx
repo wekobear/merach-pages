@@ -26,6 +26,7 @@ import type {
 } from '@/components/merach-ui';
 import { BoxGrid, Comparison, PlanHeader, ReviewCards, SpecsAndFAQ } from './Sections';
 import ComparisonExplorer from './ComparisonExplorer';
+import { FullComparison } from './FullComparison';
 import { PackageBuilder, type AccessoryChoice, type AccessorySelection } from './PackageBuilder';
 import { GiftImage } from './GiftImage';
 import { ProductMedia } from './ProductMedia';
@@ -424,29 +425,6 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
   );
 }
 
-const DARK_COMPARE_ROWS: ReadonlyArray<{ label: string; pro: string; elite: string }> = [
-  { label: 'Series', pro: 'P16 All-in-One Smith', elite: 'P16 All-in-One Smith' },
-  { label: 'Positioning', pro: 'Plate-Loaded Power Rack & Smith', elite: 'Dual-Stack Commercial All-in-One' },
-  { label: 'Target User', pro: 'Lifters who already own Olympic plates', elite: 'Home & studio athletes wanting quick pin-select sets' },
-  { label: 'Loading System', pro: 'Olympic plates (2 in sleeves)', elite: 'Built-in dual 145 lb stacks + Olympic plates' },
-  { label: 'Dual Weight Stacks', pro: '—', elite: '2 × 145 lb (290 lb total)' },
-  { label: 'Max Resistance per Side', pro: '220 lb (plate-loaded)', elite: '365 lb (145 lb stack + 220 lb plates)' },
-  { label: 'Smith Machine Path', pro: 'Vertical (0°) & 7° Quick-Tilt', elite: 'Vertical (0°) & 7° Quick-Tilt' },
-  { label: 'Smith Bar & Lock Points', pro: '35 lb bar · 20 lock points', elite: '35 lb bar · 20 lock points' },
-  { label: 'Max Smith Bar Load', pro: '400 lb (180 kg)', elite: '400 lb (180 kg)' },
-  { label: 'Cable Crossover System', pro: '2:1 ratio · Machined aluminum pulleys', elite: '2:1 ratio · Machined aluminum pulleys' },
-  { label: 'Pulley Height Positions', pro: '31 laser-etched stops', elite: '31 laser-etched stops' },
-  { label: 'Frame & Uprights', pro: '3×3 in, 14-gauge steel · 1 in holes (2 in spacing)', elite: '3×3 in, 14-gauge steel · 1 in holes (2 in spacing)' },
-  { label: 'Total Load Rating', pro: '2,000 lb total capacity', elite: '2,000 lb total capacity' },
-  { label: 'Safety Arms Rating', pro: '500 lb ASTM drop-tested · 1,500 lb static', elite: '500 lb ASTM drop-tested · 1,500 lb static' },
-  { label: 'Dimensions (W×D×H)', pro: '78.74 × 69.41 × 85.08 in', elite: '78.74 × 69.41 × 85.08 in' },
-  { label: 'Footprint & Min. Ceiling', pro: '38 sq ft · 96 in (8 ft) ceiling', elite: '38 sq ft · 96 in (8 ft) ceiling' },
-  { label: 'Included Free Gifts', pro: '2 × Weight Horns + Landmine Attachment ($129.98)', elite: '2 × Weight Horns + Landmine Attachment ($129.98)' },
-  { label: 'Shipping Packages', pro: '7 boxes · Curbside delivery', elite: '11 boxes · Curbside delivery' },
-  { label: 'Warranty', pro: 'Lifetime frame · 2-year parts', elite: 'Lifetime frame · 2-year parts' },
-  { label: 'Price', pro: formatMoney(VARIANTS.pro.price), elite: formatMoney(VARIANTS.elite.price) },
-];
-
 const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSelectVariant: (variant: VariantKey) => void }) {
   return (
     <>
@@ -638,56 +616,7 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
         <BoxGrid />
       </section>
 
-      <section id="p2-full-compare" aria-labelledby="p2-full-compare-heading" className="p16-dark-compare scroll-mt-32">
-        <div aria-hidden="true" className="p16-dark-compare__glow" />
-        <div className="p16-dark-compare__inner">
-          <div className="p16-dark-compare__header">
-            <h2 id="p2-full-compare-heading" className="p16-dark-compare__title">Ready to Lift?</h2>
-            <p className="p16-dark-compare__subtitle">
-              Two configurations, one commercial-grade chassis. Both include free curbside delivery, a lifetime frame
-              warranty, and 2-year parts coverage. Pick the resistance system that matches your training.
-            </p>
-          </div>
-
-          <div className="p16-dark-compare__table-wrap">
-            <table className="p16-dark-compare__table">
-              <thead>
-                <tr>
-                  <th scope="col">Specification</th>
-                  <th scope="col">P16 PRO</th>
-                  <th scope="col">P16 ELITE</th>
-                </tr>
-              </thead>
-              <tbody>
-                {DARK_COMPARE_ROWS.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td>{row.pro}</td>
-                    <td>{row.elite}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="p16-dark-compare__actions">
-            <button
-              type="button"
-              onClick={() => onSelectVariant('pro')}
-              className="p16-dark-compare__btn p16-dark-compare__btn--solid"
-            >
-              P16 PRO — Plate-Loaded · {formatMoney(VARIANTS.pro.price)}
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectVariant('elite')}
-              className="p16-dark-compare__btn p16-dark-compare__btn--outline"
-            >
-              P16 ELITE — Dual 145 lb Stacks · {formatMoney(VARIANTS.elite.price)}
-            </button>
-          </div>
-        </div>
-      </section>
+      <FullComparison onSelectVariant={onSelectVariant} />
 
       <section id="p2-specs" className="bg-[#F6F6F6] py-16">
         <div className="mx-auto max-w-[1360px] px-4 md:px-9">

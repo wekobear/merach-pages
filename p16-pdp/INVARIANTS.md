@@ -28,6 +28,10 @@ The review switch in the PRO vs. ELITE section keeps the original table. The mod
 
 The hero uses the selected model’s official product shot. The campaign photo, detail gallery and walkthrough video also come from the official P16 page. The optional 3D tab loads the existing P16 photo-reference draft v001, derived from photos and unsuitable for dimension checks. Device AR requires compatible hardware and browser support.
 
+## Full product comparison
+
+The two display buttons in “Ready to Lift?” switch only this section. It opens in the light collection-style layout. The dark layout and the light layout use the same specifications and model-selection action. The light layout adds model photos and a feature matrix. A cross denotes a confirmed absence, such as built-in weight stacks on PRO. Both gift cells use the purchase section’s gift list.
+
 ## Reproduce
 
 Run `npm run build && node --test tests/*.mjs` with Node 22.18 or newer. The tests use Node built-ins and native type stripping for the TypeScript domain modules.
