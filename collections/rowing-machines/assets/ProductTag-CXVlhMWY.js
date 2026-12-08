@@ -1,0 +1,1 @@
+import{T as e,n as t}from"./product-offer-CrZ5G7xJ.js";import{t as n}from"./jsx-runtime-BzRiPO61.js";var r=n();function i({label:n}){let i=t(n),a=n===`Clearance`;return(0,r.jsx)(e,{size:`sm`,intent:i||a?`danger`:`default`,variant:i?`solid`:`outline`,className:a?`product-badge-clearance`:i?void 0:`product-badge-status`,children:n})}export{i as t};
