@@ -253,13 +253,13 @@ export function App() {
   const SidebarContent = (
     <div className="flex h-full flex-col px-4 pb-8 pt-5">
       {/* Logo */}
-      <button
-        type="button"
-        onClick={() => navigateTo('intro')}
-        className="mb-5 flex w-fit cursor-pointer items-center px-1.5 text-left"
+      <a
+        href="https://wekobear.github.io/merach-pages/"
+        aria-label="返回 MERACH 统一入口"
+        className="mb-5 flex w-fit items-center px-1.5"
       >
         <HeroWordmark size="sm" />
-      </button>
+      </a>
 
       {/* Platform Switcher: 网页 | 移动端 */}
       <div className="mb-6 inline-flex w-fit items-center rounded-full bg-[var(--default)] p-[3px]">
@@ -366,7 +366,9 @@ export function App() {
           >
             <Menu className="h-4 w-4" />
           </button>
-          <HeroWordmark size="sm" />
+          <a href="https://wekobear.github.io/merach-pages/" aria-label="返回 MERACH 统一入口">
+            <HeroWordmark size="sm" />
+          </a>
         </div>
 
         {/* Desktop spacer */}

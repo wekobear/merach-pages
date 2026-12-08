@@ -38,6 +38,7 @@
       display: flex;
       align-items: center;
     }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; }
     .nav img { height: 22px; width: auto; display: block; }
     main {
       max-width: 1120px;
@@ -139,7 +140,9 @@
 <body>
   <header>
     <div class="nav">
-      <img src="./p16-pdp/assets/merach-logo-dark.svg" alt="MERACH" width="97" height="20" />
+      <a href="./" aria-label="返回 MERACH 统一入口">
+        <img src="./p16-pdp/assets/merach-logo-dark.svg" alt="MERACH" width="97" height="20" />
+      </a>
     </div>
   </header>
 

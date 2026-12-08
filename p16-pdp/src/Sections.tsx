@@ -170,7 +170,7 @@ export function PlanHeader({ compact = false, planSwitcher, cartCount, onCart }:
     </nav>
   );
   const logo = (
-    <a href={compact ? '#p2-top' : '#top'} aria-label="MERACH" className={`inline-flex items-center ${compact ? '' : 'md:justify-self-center'}`}>
+    <a href="https://wekobear.github.io/merach-pages/" aria-label="MERACH preview hub" className={`inline-flex items-center ${compact ? '' : 'md:justify-self-center'}`}>
       <img src={LOGO} alt="MERACH" width={97} height={20} className={compact ? 'h-5 w-auto' : 'h-[22px] w-auto'} />
     </a>
   );

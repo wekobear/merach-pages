@@ -41,8 +41,8 @@ function MarketLinks() {
     <li key={item.href}><Link variant="quiet" href={item.href}>{item.label}</Link></li>)}</ul>;
 }
 
-function BrandLink() {
-  return <Link className="brand-link" href={store + '/'} aria-label="Merach home" underline={false}>
+function BrandLink({ href = store + '/', label = 'Merach home' }: { href?: string; label?: string }) {
+  return <Link className="brand-link" href={href} aria-label={label} underline={false}>
     <img src={publicAsset('assets/logo/logo-en.svg')} width="148" height="19" alt="Merach" />
   </Link>;
 }
@@ -80,7 +80,7 @@ export function StoreHeader({ scheme, cart = <StoreCartLink /> }: { scheme?: Col
       <header className="store-header">
         <div className="header-inner">
           <Button variant="ghost" className="square-control mobile-menu" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu /></Button>
-          <BrandLink />
+          <BrandLink href="https://wekobear.github.io/merach-pages/" label="MERACH preview hub" />
           <nav className="desktop-nav" aria-label="Main navigation">
             <Link className="sale-link" href={nav.sale.href} underline={false}>{nav.sale.label}</Link>
             {nav.menus.map(menu => (
