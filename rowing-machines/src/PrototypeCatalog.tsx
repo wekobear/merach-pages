@@ -294,7 +294,7 @@ export function PrototypeCatalog() {
         </div>
       </Dialog>
 
-      {comparison.length > 0 && (
+      {(comparison.length > 0 || compareOpen) && (
         <div className="rower-comparison-tray" role="region" aria-label="Rower comparison">
           <ul className="rower-tray-items" ref={trayItemsRef} aria-label="Selected rowers">
             {compared.map((product, index) => (

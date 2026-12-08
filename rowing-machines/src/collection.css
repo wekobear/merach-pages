@@ -163,7 +163,6 @@ main:focus { outline: none; }
   box-shadow: none; translate: none; transform: none;
 }
 .product-tile {
-  --product-price-gap: 20px;
   max-width: none; height: 100%; padding: 0; overflow: hidden;
   background: var(--merach-white);
 }
@@ -182,24 +181,12 @@ main:focus { outline: none; }
 .product-badge-clearance { border-color: var(--merach-error); }
 .product-tile > :last-child { padding: 18px 20px 20px; }
 .product-tile > :last-child > :first-child { font-size: clamp(16px, 1.27vw, 23px); font-weight: 600; line-height: 1.32; color: var(--merach-black); letter-spacing: -.02em; }
-.product-tile > :last-child > :last-child { margin-top: auto; padding-top: var(--product-price-gap); padding-right: 25px; }
-.product-tile--with-scenario { --scenario-line-height: 16px; --scenario-top-gap: 2px; }
-.product-tile--with-scenario > :last-child > .truncate {
-  margin-top: var(--scenario-top-gap); line-height: var(--scenario-line-height);
-  visibility: hidden; white-space: normal; overflow: visible;
-  interactivity: inert; /* The link exposes the same text as its description. */
-}
-/* A single subtitle line fits the original title-to-price gap. Wrapped lines reserve their own space. */
-.product-tile--with-scenario > :last-child > :last-child {
-  padding-top: calc(var(--product-price-gap) - var(--scenario-line-height) - var(--scenario-top-gap));
-}
-.product-link:focus-visible .product-tile--with-scenario > :last-child > .truncate { visibility: visible; }
+.product-tile > :last-child > :last-child { margin-top: auto; padding-top: 20px; padding-right: 25px; }
 /* The link's accessible name supplies the English original-price label. */
 .product-tile > :last-child .sr-only { display: none; }
 .product-arrow { position: absolute; bottom: 20px; right: 18px; height: 20px; width: 20px; stroke-width: 1.5; }
 @media (hover: hover) and (pointer: fine) {
   .product-link:hover .product-tile { box-shadow: var(--merach-shadow-card-hover); }
-  .product-link:hover .product-tile--with-scenario > :last-child > .truncate { visibility: visible; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .product-link:hover .product-tile { translate: 0 -3px; }

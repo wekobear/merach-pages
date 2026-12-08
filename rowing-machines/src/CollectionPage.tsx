@@ -6,7 +6,7 @@ import collection from './data/collection.json';
 import { StoreHeader, StoreFooter } from './StoreChrome';
 import { Education } from './Education';
 import { ProductTag } from './catalog/ProductTag';
-import { productLinkName, productScenario } from './catalog/product-offer';
+import { productLinkName } from './catalog/product-offer';
 
 type Group = (typeof collection.groups)[number];
 
@@ -62,20 +62,18 @@ function ProductShelf({ group }: { group: Group }) {
         {group.products.map(product => {
           const price = Number(product.price);
           const originalPrice = Number(product.originalPrice);
-          const scenario = productScenario(product.href);
 
           return (
             <li key={product.href}>
               <Link href={product.href} className="product-link" underline={false} aria-label={productLinkName(product, product.badges)}
-                aria-description={scenario}
                 onFocus={({ currentTarget }) => {
                   if (currentTarget.matches(':focus-visible')) {
                     currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
                   }
                 }}
               >
-                <ProductCard className={scenario ? 'collection-card product-tile product-tile--with-scenario' : 'collection-card product-tile'}
-                  title={product.label} subtitle={scenario} price={price}
+                <ProductCard className="collection-card product-tile"
+                  title={product.label} price={price}
                   originalPrice={originalPrice} symbol="$"
                   image={<div className="product-media">
                     <Image className="product-image" src={publicAsset(product.image)} alt={product.alt} height="100%" fit="contain" radius="none"

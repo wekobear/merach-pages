@@ -11,6 +11,7 @@
       "products": [
         {
           "label": "NovaRow 950 Dual Resistance Rowing Machine",
+          "model": "NovaRow 950",
           "href": "https://merachfit.com/products/novarow-950-dual-resistance-rowing-machine",
           "image": "/assets/rowing/novarow-950-dual-resistance-rowing-machine.webp",
           "alt": "wooden water rowing machine",
@@ -22,6 +23,7 @@
         },
         {
           "label": "CoreRow R28 Wooden Water Rowing Machine for Beginners",
+          "model": "CoreRow R28",
           "href": "https://merachfit.com/products/corerow-r28-wooden-water-rower-machine",
           "image": "/assets/rowing/corerow-r28-wooden-water-rower-machine.webp",
           "alt": "budget friendly water rowing machine for beginners",
@@ -34,6 +36,7 @@
         },
         {
           "label": "CoreRow R300 Rubberwood Water Rower",
+          "model": "CoreRow R300",
           "href": "https://merachfit.com/products/corerow-r300-rubberwood-water-rower",
           "image": "/assets/rowing/corerow-r300-rubberwood-water-rower.webp",
           "alt": "CoreRow R300 Rubberwood Water Rower",
@@ -50,6 +53,7 @@
       "products": [
         {
           "label": "NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor",
+          "model": "NovaRow R50 Pro",
           "href": "https://merachfit.com/products/novarow-r50-air-resistance-rower",
           "image": "/assets/rowing/novarow-r50-air-resistance-rower.webp",
           "alt": "NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor",
@@ -62,6 +66,7 @@
         },
         {
           "label": "NovaRow R50 Aura Air Immersive Rowing Machine with HD Display",
+          "model": "NovaRow R50 Aura",
           "href": "https://merachfit.com/products/novarow-r50-air-immersive-rowing-machine-for-cardio",
           "image": "/assets/rowing/novarow-r50-air-immersive-rowing-machine-for-cardio.webp",
           "alt": "NovaRow R50 Aura Air Immersive Rowing Machine with HD Display",
@@ -73,6 +78,7 @@
         },
         {
           "label": "UltraRow R60N Air & Magnetic Rowing Machine for HIIT",
+          "model": "UltraRow R60N",
           "href": "https://merachfit.com/products/ultrarow-r60n-air-magnetic-rower",
           "image": "/assets/rowing/ultrarow-r60n-air-magnetic-rower.webp",
           "alt": "UltraRow R60N Air & Magnetic Rowing Machine for HIIT",
@@ -90,6 +96,7 @@
       "products": [
         {
           "label": "NovaRow RS3 Indoor Double-Scull Magnetic Rowing Machine for Muscle Imbalance",
+          "model": "NovaRow RS3",
           "href": "https://merachfit.com/products/novarow-rs3-magnetic-rowing-machine",
           "image": "/assets/rowing/novarow-rs3-magnetic-rowing-machine.webp",
           "alt": "NovaRow RS3 Indoor Double-Scull Magnetic Rowing Machine for Muscle Imbalance",
@@ -101,6 +108,7 @@
         },
         {
           "label": "R15 Pro Electromagnetic Rowing Machine",
+          "model": "R15 Pro",
           "href": "https://merachfit.com/products/r15-pro-electromagnetic-rowing-machine",
           "image": "/assets/rowing/r15-pro-electromagnetic-rowing-machine.webp",
           "alt": "R15 Pro Electromagnetic Rowing Machine",
@@ -112,6 +120,7 @@
         },
         {
           "label": "NovaRow R7 Self-powered Magnetic Rowing Machine for Beginners with LED Display",
+          "model": "NovaRow R7",
           "href": "https://merachfit.com/products/r7-self-powered-magnetic-rowing-machine-for-beginners-with-display",
           "image": "/assets/rowing/r7-self-powered-magnetic-rowing-machine-for-beginners-with-display.webp",
           "alt": "NovaRow R7 Self-powered Magnetic Rowing Machine for Beginners with LED Display",
@@ -123,6 +132,7 @@
         },
         {
           "label": "Q1S Self-Powered Auto Magnetic Rower",
+          "model": "Q1S Self-Powered",
           "href": "https://merachfit.com/products/q1s-self-powered-auto-magnetic-rower",
           "image": "/assets/rowing/q1s-self-powered-auto-magnetic-rower.webp",
           "alt": "magnetic rower rowing machine",
@@ -135,6 +145,7 @@
         },
         {
           "label": "Q1S Interactive Rowing Machine with 15.6\" HD Display",
+          "model": "Q1S Interactive",
           "href": "https://merachfit.com/products/q1s-interactive-rowing-machine-with-hd-display",
           "image": "/assets/rowing/q1s-interactive-rowing-machine-with-hd-display.webp",
           "alt": "Q1S Interactive Rowing Machine with 15.6\" HD Display",
@@ -146,6 +157,7 @@
         },
         {
           "label": "NovaRow R7 Aura Magnetic Quiet Rowing Machine with Rotating Screen",
+          "model": "NovaRow R7 Aura",
           "href": "https://merachfit.com/products/quiet-home-rowing-machine-with-rotating-screen",
           "image": "/assets/rowing/quiet-home-rowing-machine-with-rotating-screen.webp",
           "alt": "NovaRow R7 Aura Magnetic Quiet Rowing Machine with Rotating Screen",

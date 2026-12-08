@@ -255,17 +255,6 @@
   padding-top: 20px;
 }
 
-.rower-product--with-scenario .rower-product-pricing { padding-top: 4px; }
-
-.rower-scenario {
-  visibility: hidden;
-  color: var(--merach-gray-7);
-  font-size: 12.5px;
-  line-height: 16px;
-}
-
-.rower-product:has(.rower-pdp-link:focus-visible) .rower-scenario { visibility: visible; }
-
 .rower-product-actions {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -394,7 +383,6 @@
 @media (hover: hover) and (pointer: fine) {
   .rower-product:hover,
   .rower-help-card:has(.rower-help-action:hover) { box-shadow: var(--merach-shadow-card-hover); }
-  .rower-product:hover .rower-scenario { visibility: visible; }
 }
 
 @media (max-width: 1279px) {

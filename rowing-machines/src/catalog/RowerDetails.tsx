@@ -1,5 +1,5 @@
 import { ImageOff } from 'lucide-react';
-import { Image, Price, Rate } from '@/components/merach-ui';
+import { Image, Price, Rate, type MerachPriceProps } from '@/components/merach-ui';
 import { dollars } from './product-offer';
 import { wholeNumber, type CatalogProduct } from './rowing-catalog';
 import './rower-details.css';
@@ -18,14 +18,16 @@ export function RowerImage({ product }: { product: CatalogProduct }) {
   );
 }
 
-export function RowerPrice({ product }: { product: CatalogProduct }) {
+type RowerPriceProps = { product: CatalogProduct } & Pick<MerachPriceProps, 'size' | 'tone'>;
+
+export function RowerPrice({ product, size = 'lg', tone = 'promo' }: RowerPriceProps) {
   const present = Number(product.price);
   const original = Number(product.originalPrice);
   return (
     <div className="rower-price">
       <span className="sr-only">Current price {dollars.format(present)}, original price {dollars.format(original)}</span>
       <div aria-hidden="true">
-        <Price price={present} originalPrice={original} size="lg" tone="promo" symbol="$" />
+        <Price price={present} originalPrice={original} size={size} tone={tone} symbol="$" />
       </div>
     </div>
   );
