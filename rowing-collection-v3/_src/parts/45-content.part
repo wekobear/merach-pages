@@ -1,0 +1,462 @@
+<style>
+/* ct: content sections — types / included / faq / explore */
+.ct-type-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.ct-type { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); padding:28px 24px; display:flex; flex-direction:column; }
+.ct-type-ico { width:44px; height:44px; border-radius:50%; background:var(--c-surface); display:flex; align-items:center; justify-content:center; flex:none; }
+.ct-type-ico .icon { width:22px; height:22px; }
+.ct-type-title { font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; margin:16px 0 2px; }
+.ct-type-tag { font-size:15px; font-weight:600; margin:0; }
+.ct-type-body { font-size:14px; line-height:1.55; color:var(--c-text-2); margin:10px 0 0; }
+.ct-noise { display:flex; align-items:center; gap:10px; margin-top:16px; padding:12px 0; border-top:1px solid var(--c-line); }
+.ct-dots { display:inline-flex; align-items:center; gap:5px; flex:none; }
+.ct-dot { width:10px; height:10px; border-radius:50%; background:var(--c-line-2); }
+.ct-dot--on { background:var(--c-black); }
+.ct-noise-lbl { font-size:14px; }
+.ct-lbl { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--c-text-3); margin:0 0 6px; }
+.ct-block { margin-top:16px; }
+.ct-block-txt { font-size:14px; line-height:1.55; margin:0; }
+.ct-type-foot { margin-top:auto; padding-top:16px; border-top:1px solid var(--c-line); }
+.ct-type-foot .ct-lbl { margin-bottom:10px; }
+.ct-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.ct-chip { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px 0 6px; border-radius:var(--r-pill); border:1px solid var(--c-line-2); background:#fff; color:var(--c-black); font:600 14px/1 var(--font); cursor:pointer; transition:border-color .18s ease, box-shadow .18s ease; }
+.ct-chip:hover { border-color:#D4D4D8; box-shadow:var(--sh-hover); }
+.ct-chip-img { width:28px; height:28px; border-radius:4px; object-fit:cover; mix-blend-mode:multiply; flex:none; }
+.ct-chip-name { font-size:14px; font-weight:600; white-space:nowrap; }
+.ct-chip-price { font-size:13px; color:var(--c-text-2); white-space:nowrap; }
+.ct-type-none { font-size:14px; color:var(--c-text-3); margin:0; }
+.ct-type-note { font-size:13px; color:var(--c-text-3); margin:16px 0 0; }
+.ct-inc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.ct-inc { background:var(--c-paper); border-radius:var(--r-card); padding:24px; }
+.ct-inc-ico { display:inline-flex; margin-bottom:12px; }
+.ct-inc-ico .icon { width:24px; height:24px; }
+.ct-inc-title { font-size:15px; font-weight:650; margin:0 0 4px; }
+.ct-inc-txt { font-size:14px; line-height:1.5; color:var(--c-text-2); margin:0; }
+.ct-faq-grid { display:grid; grid-template-columns:1fr; gap:32px; }
+.ct-faq-title { font-size:clamp(26px,2.6vw,36px); font-weight:700; line-height:1.12; letter-spacing:-.025em; margin:10px 0 12px; }
+.ct-faq-lede { font-size:17px; line-height:1.55; color:var(--c-text-2); margin:0 0 24px; }
+.ct-faq-card { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); }
+.ct-faq-h { margin:0; }
+.ct-faq-item { padding:20px 24px; }
+.ct-faq-item + .ct-faq-item { border-top:1px solid var(--c-line); }
+.ct-faq-q { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; min-height:44px; padding:0; border:0; background:none; text-align:left; font:600 16px/1.4 var(--font); color:var(--c-black); cursor:pointer; }
+.ct-faq-ic { display:inline-flex; flex:none; }
+.ct-faq-ic .icon { width:18px; height:18px; }
+.ct-faq-a { margin-top:10px; }
+.ct-faq-ans { font-size:15px; line-height:1.6; color:var(--c-text-2); margin:0; }
+.ct-faq-a .ct-chips { margin-top:14px; }
+.ct-cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.ct-cat { display:flex; flex-direction:column; background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); padding:28px 24px; min-height:168px; color:var(--c-black); text-decoration:none; transition:border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease); }
+.ct-cat:hover { border-color:#D4D4D8; box-shadow:var(--sh-hover); transform:translateY(-2px); }
+.ct-cat-ico { display:inline-flex; }
+.ct-cat-ico .icon { width:26px; height:26px; }
+.ct-cat-bottom { margin-top:auto; padding-top:20px; }
+.ct-cat-txt { display:block; font-size:14px; color:var(--c-text-2); margin:0 0 8px; }
+.ct-cat-title { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; }
+.ct-cat-ar { display:inline-flex; flex:none; }
+.ct-cat-ar .icon { width:18px; height:18px; transition:transform .2s ease; }
+.ct-cat:hover .ct-cat-ar .icon { transform:translateX(4px); }
+.ct-deep { margin-top:48px; }
+.ct-deep-lbl { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--c-text-2); margin:0 0 10px; }
+.ct-deep-links { display:flex; flex-wrap:wrap; gap:4px 28px; }
+.ct-deep-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:500; color:var(--c-black); text-decoration:none; }
+.ct-deep-link:hover { text-decoration:underline; }
+.ct-deep-link .icon { width:16px; height:16px; }
+.ct-btn-ic { display:inline-flex; }
+.ct-btn-ic .icon { width:16px; height:16px; }
+@media (max-width:1023px) {
+  .ct-type-grid, .ct-cat-grid { grid-template-columns:1fr; }
+  .ct-inc-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (min-width:1024px) {
+  .ct-faq-grid { grid-template-columns:320px minmax(0,1fr); gap:64px; }
+  .ct-faq-side { position:sticky; top:calc(var(--subnav-h) + 24px); align-self:start; }
+}
+@media (max-width:639px) {
+  .ct-inc-grid { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-chip, .ct-cat, .ct-cat-ar .icon { transition:none; }
+  .ct-cat:hover { transform:none; }
+}
+</style>
+
+<section id="types" class="sec sec--paper" data-anno="6">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Resistance, explained</p>
+      <h2>Magnetic, air or water — which feel is yours?</h2>
+      <p>Resistance type is the biggest difference between these rowers. Here's what you'll actually notice on each one.</p>
+    </div>
+    <div class="ct-type-grid">
+
+      <article class="ct-type" data-types="magnetic">
+        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="magnet"></div>
+        <h3 class="ct-type-title">Magnetic</h3>
+        <p class="ct-type-tag">Smooth, even and quiet</p>
+        <p class="ct-type-body">The same controlled pull at every level. Set your level and settle into a rhythm — ideal for apartments, early mornings and shared walls.</p>
+        <div class="ct-noise">
+          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span><span class="ct-dot"></span></span>
+          <span class="ct-noise-lbl">Near-silent</span>
+        </div>
+        <div class="ct-block">
+          <p class="ct-lbl">You'll love it if</p>
+          <p class="ct-block-txt">you want to row while others sleep, watch TV or take calls nearby.</p>
+        </div>
+        <div class="ct-block">
+          <p class="ct-lbl">Keep in mind</p>
+          <p class="ct-block-txt">less of the 'real boat' sensation than water or air.</p>
+        </div>
+        <div class="ct-type-foot">
+          <p class="ct-lbl">In this lineup</p>
+          <div class="ct-chips"></div>
+        </div>
+      </article>
+
+      <article class="ct-type" data-types="air">
+        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="fan"></div>
+        <h3 class="ct-type-title">Air</h3>
+        <p class="ct-type-tag">Responsive — it pushes back</p>
+        <p class="ct-type-body">Pull harder and the fan pushes back instantly. Effort and resistance rise together, the way a sprint on water feels.</p>
+        <div class="ct-noise">
+          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span></span>
+          <span class="ct-noise-lbl">You'll hear the fan</span>
+        </div>
+        <div class="ct-block">
+          <p class="ct-lbl">You'll love it if</p>
+          <p class="ct-block-txt">you're after HIIT, intervals and a training-session feel.</p>
+        </div>
+        <div class="ct-block">
+          <p class="ct-lbl">Keep in mind</p>
+          <p class="ct-block-txt">the fan is the loudest of the three — best with a door to close or headphones.</p>
+        </div>
+        <div class="ct-type-foot">
+          <p class="ct-lbl">In this lineup</p>
+          <div class="ct-chips"></div>
+        </div>
+      </article>
+
+      <article class="ct-type" data-types="water,hybrid">
+        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="droplet"></div>
+        <h3 class="ct-type-title">Water</h3>
+        <p class="ct-type-tag">Fluid, with a natural catch</p>
+        <p class="ct-type-body">A smooth, fluid pull and a gentle water swirl. The feel follows your pace — and a wooden tank looks at home in a living room.</p>
+        <div class="ct-noise">
+          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span></span>
+          <span class="ct-noise-lbl">Gentle water swirl</span>
+        </div>
+        <div class="ct-block">
+          <p class="ct-lbl">You'll love it if</p>
+          <p class="ct-block-txt">you want the closest thing to rowing on water, and a machine you're happy to leave on display.</p>
+        </div>
+        <div class="ct-block">
+          <p class="ct-lbl">Keep in mind</p>
+          <p class="ct-block-txt">the tank adds weight, so choose its spot before you fill it.</p>
+        </div>
+        <div class="ct-type-foot">
+          <p class="ct-lbl">In this lineup</p>
+          <div class="ct-chips"></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="ct-type-note">Noise is a relative guide based on resistance type, not a measured decibel rating.</p>
+  </div>
+</section>
+
+<section id="included" class="sec" data-anno="7">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The Merach standard</p>
+      <h2>Included with every model</h2>
+      <p>Whichever rower you pick, these come as standard.</p>
+    </div>
+    <div class="ct-inc-grid">
+      <div class="ct-inc">
+        <span class="ct-inc-ico" aria-hidden="true" data-ct-icon="truck"></span>
+        <h3 class="ct-inc-title">Free shipping</h3>
+        <p class="ct-inc-txt">Delivered to your door, on us.</p>
+      </div>
+      <div class="ct-inc">
+        <span class="ct-inc-ico" aria-hidden="true" data-ct-icon="rotateCcw"></span>
+        <h3 class="ct-inc-title">30-day returns</h3>
+        <p class="ct-inc-txt">Row at home for a month. Return it for free if it's not right.</p>
+      </div>
+      <div class="ct-inc">
+        <span class="ct-inc-ico" aria-hidden="true" data-ct-icon="shield"></span>
+        <h3 class="ct-inc-title">1-year warranty</h3>
+        <p class="ct-inc-txt">Covered for a full year, with the option to extend to two.</p>
+      </div>
+      <div class="ct-inc">
+        <span class="ct-inc-ico" aria-hidden="true" data-ct-icon="card"></span>
+        <h3 class="ct-inc-title">HSA / FSA eligible</h3>
+        <p class="ct-inc-txt">Pay with your health savings or flexible spending account.</p>
+      </div>
+      <div class="ct-inc">
+        <span class="ct-inc-ico" aria-hidden="true" data-ct-icon="tag"></span>
+        <h3 class="ct-inc-title">30-day price match</h3>
+        <p class="ct-inc-txt">Find it for less on Amazon within 30 days and we'll match it.</p>
+      </div>
+      <div class="ct-inc">
+        <span class="ct-inc-ico" aria-hidden="true" data-ct-icon="smartphone"></span>
+        <h3 class="ct-inc-title">MERACH app</h3>
+        <p class="ct-inc-txt">Trainer-led classes, scenic rows and workout tracking. Kinomap compatible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec sec--paper" data-anno="8">
+  <div class="wrap">
+    <div class="ct-faq-grid">
+      <div class="ct-faq-side">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="ct-faq-title">Questions people ask before they pick</h2>
+        <p class="ct-faq-lede">Short answers, with the models they point to.</p>
+        <button type="button" class="btn btn--ghost" id="ct-quiz-btn">
+          <span class="ct-btn-ic" aria-hidden="true" data-ct-icon="compass"></span>
+          <span>Help me choose</span>
+        </button>
+      </div>
+      <div class="ct-faq-card">
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="true" aria-controls="ct-faq-a1">
+              <span>Which Merach rowing machine is best for beginners?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a1">
+            <p class="ct-faq-ans">Start with the Q1S. It's our most affordable rower, it powers itself as you row, and it stores upright in a 1.6 × 2.1 ft spot — so you can try rowing without committing much space or budget. If you'd rather grow into a stronger machine, the NovaRow R7 Aura adds a built-in screen and up to 130 lb of resistance.</p>
+            <div class="ct-chips" data-ct-chips="q1s,r7aura"></div>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a2">
+              <span>What's the difference between magnetic, air and water rowers?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a2" hidden>
+            <p class="ct-faq-ans">Magnetic rowers are the quietest and give an even, consistent pull at every level. Air rowers respond to your effort — pull harder and the fan pushes back — which makes them the pick for HIIT. Water rowers feel closest to rowing on water, with a smooth pull and a gentle swirl. Our NovaRow 950 combines water and magnetic, so you get the feel plus 16 adjustable levels.</p>
+            <div class="ct-chips" data-ct-chips="q1s,r50,n950"></div>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a3">
+              <span>Which one is the quietest?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a3" hidden>
+            <p class="ct-faq-ans">The magnetic models. The NovaRow R7 Aura is built around a belt drive and a silent rail, and the Q1S is a close second at a much lower price. Air models like the R50 Pro are the loudest, because the fan is the resistance.</p>
+            <div class="ct-chips" data-ct-chips="r7aura,q1s"></div>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a4">
+              <span>I don't have much space. Which one should I get?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a4" hidden>
+            <p class="ct-faq-ans">The Q1S needs about 1.6 × 5.7 ft while you row and stores upright in a 1.6 × 2.1 ft spot. The NovaRow 950 and the R50 Pro also fold up, but they are bigger machines.</p>
+            <div class="ct-chips" data-ct-chips="q1s"></div>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a5">
+              <span>Do I need a built-in screen?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a5" hidden>
+            <p class="ct-faq-ans">Only if you want classes without your phone. Every rower works with the MERACH app on your phone or tablet. The R7 Aura adds a 21.5″ rotating screen with 1000+ interactive classes built in.</p>
+            <div class="ct-chips" data-ct-chips="r7aura,q1s"></div>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a6">
+              <span>Will it support my height and weight?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a6" hidden>
+            <p class="ct-faq-ans">Capacity varies by model — from 330 lb on the NovaRow 950 up to 500 lb on the UltraRow R60N. You'll find weight capacity in the comparison above, and the user height range on every product page.</p>
+            <div class="ct-chips" data-ct-chips="n950,r60n"></div>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a7">
+              <span>Do all models work with the MERACH app?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a7" hidden>
+            <p class="ct-faq-ans">Yes. Every Merach rower connects over Bluetooth to the MERACH app for classes and tracking, and works with Kinomap. On models with auto resistance, the app adjusts your resistance to match the instructor.</p>
+          </div>
+        </div>
+
+        <div class="ct-faq-item">
+          <h3 class="ct-faq-h">
+            <button type="button" class="ct-faq-q" aria-expanded="false" aria-controls="ct-faq-a8">
+              <span>What if I change my mind?</span>
+              <span class="ct-faq-ic" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="ct-faq-a" id="ct-faq-a8" hidden>
+            <p class="ct-faq-ans">Try it at home for 30 days. If it's not right, return it for free. Every rower carries a 1-year warranty, with the option to extend to two.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="explore" class="sec" data-anno="9">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Beyond rowers</p>
+      <h2>Keep exploring</h2>
+    </div>
+    <div class="ct-cat-grid">
+      <a class="ct-cat" href="https://merachfit.com/collections/treadmills" target="_blank" rel="noopener">
+        <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="footprints"></span>
+        <span class="ct-cat-bottom">
+          <span class="ct-cat-txt">Walk, jog or train with incline.</span>
+          <span class="ct-cat-title">Treadmills <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+        </span>
+      </a>
+      <a class="ct-cat" href="https://merachfit.com/collections/indoor-cycling-bikes" target="_blank" rel="noopener">
+        <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="bike"></span>
+        <span class="ct-cat-bottom">
+          <span class="ct-cat-txt">Upright, recumbent and studio rides.</span>
+          <span class="ct-cat-title">Exercise Bikes <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+        </span>
+      </a>
+      <a class="ct-cat" href="https://merachfit.com/collections/training" target="_blank" rel="noopener">
+        <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="dumbbell"></span>
+        <span class="ct-cat-bottom">
+          <span class="ct-cat-txt">Benches, racks and free weights.</span>
+          <span class="ct-cat-title">Strength <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+        </span>
+      </a>
+    </div>
+    <div class="ct-deep">
+      <p class="ct-deep-lbl">Go deeper</p>
+      <div class="ct-deep-links">
+        <a class="ct-deep-link" href="https://merachfit.com/pages/rowing-machine-buyers-guide" target="_blank" rel="noopener">Rower Buyer's Guide <span aria-hidden="true" data-ct-icon="arrowRight"></span></a>
+        <a class="ct-deep-link" href="https://merachfit.com/blogs/rowing-machines/air-vs-water-vs-magnetic-rowing-machine" target="_blank" rel="noopener">Air vs Water vs Magnetic Rowing Machine: Which Is Best for You? <span aria-hidden="true" data-ct-icon="arrowRight"></span></a>
+        <a class="ct-deep-link" href="https://merachfit.com/blogs/rowing-machines/rowing-machines-for-small-spaces-storage-footprint-explained" target="_blank" rel="noopener">Rowing Machines for Small Spaces: Storage &amp; Footprint Explained <span aria-hidden="true" data-ct-icon="arrowRight"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const M = window.MC;
+  if (!M) return;
+  const ct$$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const ct$ = (sel, root) => (root || document).querySelector(sel);
+
+  function ctFillIcons() {
+    ct$$('[data-ct-icon]').forEach(el => {
+      if (el.firstChild || typeof M.icon !== 'function') return;
+      const svg = M.icon(el.getAttribute('data-ct-icon'));
+      if (svg) el.innerHTML = svg;
+    });
+  }
+
+  function ctChipHTML(p) {
+    if (!p) return '';
+    const img = p.img ? `<img class="ct-chip-img" src="${M.esc(p.img)}" alt="" width="28" height="28" loading="lazy">` : '';
+    const name = M.esc(p.short || p.name || p.id || 'View');
+    const price = (typeof p.price === 'number' && typeof M.money === 'function') ? M.esc(M.money(p.price)) : '—';
+    return `<button type="button" class="ct-chip" data-ct-id="${M.esc(p.id || '')}" aria-label="Jump to ${name}">` +
+      `${img}<span class="ct-chip-name">${name}</span><span class="ct-chip-price">${price}</span></button>`;
+  }
+
+  function ctRenderTypeChips(card) {
+    const box = ct$('.ct-chips', card);
+    if (!box) return;
+    const types = (card.getAttribute('data-types') || '').split(',').map(s => s.trim()).filter(Boolean);
+    const list = ((M.state && Array.isArray(M.state.products)) ? M.state.products : [])
+      .filter(p => p && types.indexOf(p.type) !== -1);
+    if (!list.length) {
+      const t = ct$('.ct-type-title', card);
+      box.innerHTML = `<p class="ct-type-none">No ${M.esc((t && t.textContent.trim()) || 'matching')} model in this lineup right now.</p>`;
+      return;
+    }
+    box.innerHTML = list.map(ctChipHTML).join('');
+  }
+
+  function ctRenderFaqChips(box) {
+    const ids = (box.getAttribute('data-ct-chips') || '').split(',').map(s => s.trim()).filter(Boolean);
+    const list = ids.map(id => (typeof M.byId === 'function' ? M.byId(id) : undefined)).filter(Boolean);
+    if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = list.map(ctChipHTML).join('');
+  }
+
+  function ctRenderAll() {
+    ct$$('.ct-type').forEach(ctRenderTypeChips);
+    ct$$('[data-ct-chips]').forEach(ctRenderFaqChips);
+  }
+
+  function ctInitFaq() {
+    ct$$('.ct-faq-q').forEach(btn => {
+      const ic = ct$('.ct-faq-ic', btn);
+      const setIcon = () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        if (ic && typeof M.icon === 'function') ic.innerHTML = M.icon(open ? 'minus' : 'plus') || '';
+      };
+      setIcon();
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        const panel = document.getElementById(btn.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = open;
+        setIcon();
+      });
+    });
+  }
+
+  function ctInitQuiz() {
+    const btn = document.getElementById('ct-quiz-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (M.quiz && typeof M.quiz.open === 'function') M.quiz.open();
+    });
+  }
+
+  function ctInitChipClicks() {
+    document.addEventListener('click', e => {
+      const t = e.target;
+      const chip = (t && typeof t.closest === 'function') ? t.closest('.ct-chip') : null;
+      if (chip && typeof M.flashProduct === 'function') M.flashProduct(chip.getAttribute('data-ct-id'));
+    });
+  }
+
+  ctFillIcons();
+  ctRenderAll();
+  ctInitFaq();
+  ctInitQuiz();
+  ctInitChipClicks();
+  if (typeof M.on === 'function') M.on('products', ctRenderAll);
+})();
+</script>

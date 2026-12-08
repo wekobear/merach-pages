@@ -1,0 +1,80 @@
+<style>
+.ft{background:#0B0B0C;color:#fff;padding:64px 0 32px}
+.ft-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;padding-bottom:48px;border-bottom:1px solid #27272A}
+.ft-logo{display:inline-flex;margin-bottom:16px}
+.ft-logo svg{height:18px;width:auto;display:block}
+.ft-logo path{fill:#fff}
+.ft-tag{max-width:34ch;font-size:14px;line-height:1.6;color:#A1A1AA}
+.ft-contact{display:grid;gap:6px;margin-top:20px;font-size:14px}
+.ft-contact span{color:#A1A1AA}
+.ft-contact a{color:#fff;text-decoration:none}
+.ft-contact a:hover{text-decoration:underline;text-underline-offset:3px}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ft-col h2{margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#A1A1AA}
+.ft-col li{margin-bottom:8px}
+.ft-col a{font-size:14px;color:#E4E4E7;text-decoration:none}
+.ft-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;font-size:12px;color:#71717A}
+.ft-social{display:flex;flex-wrap:wrap;gap:14px}
+.ft-social a{font-size:13px;color:#D4D4D8;text-decoration:none}
+.ft-social a:hover{color:#fff}
+@media (max-width:1023px){.ft-top{grid-template-columns:1fr;gap:36px}}
+@media (max-width:639px){.ft{padding:48px 0 24px}.ft-cols{grid-template-columns:1fr 1fr}}
+</style>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a class="ft-logo" href="https://merachfit.com/" aria-label="Merach home">
+          <svg viewBox="0 0 870.7 112.5" fill="none" aria-hidden="true"><path d="M192.68 112.5H167.68V34.04L128.32 58.09C108.59 70.15 84.07 70.15 64.34 58.09L24.98 34.04V112.5H0V0H17.23L77.38 36.76C89.07 43.91 103.59 43.9 115.29 36.76L175.45 0H192.69V112.5H192.68Z"/><path d="M332.89 25.02V0.02H214.55V112.5H332.89V87.5H239.55V68.76H324.2V43.76H239.55V25.02H332.89Z"/><path d="M845.7 0.02V43.76H772.36V0.02H747.36V112.5H772.36V68.76H845.7V112.5H870.7V0.02H845.7Z"/><path d="M729.87 87.5H672.77C655.54 87.5 641.53 73.48 641.53 56.26C641.53 39.04 655.55 25.02 672.77 25.02H729.87V0.02H672.77C641.76 0.02 616.53 25.25 616.53 56.26C616.53 87.27 641.76 112.5 672.77 112.5H729.87V87.5Z"/><path d="M447.25 77.96C463.78 73.14 475.9 57.86 475.9 39.79C475.9 17.86 458.06 0.02 436.13 0.02H350.26V112.5H375.26V79.55H415.96L443.61 112.5H476.24L447.26 77.96H447.25ZM436.13 54.56H375.26V25.02H436.13C444.27 25.02 450.9 31.65 450.9 39.79C450.9 47.93 444.27 54.56 436.13 54.56Z"/><path d="M507.03 112.5L551.54 35.4L596.06 112.5H624.92L559.98 0.02H543.11L478.17 112.5H507.03Z"/></svg>
+        </a>
+        <p class="ft-tag">Merach your home gym. Advanced home fitness solutions, built from the latest sports science.</p>
+        <p class="ft-contact">
+          <span>Email <a href="mailto:info.us@merachfit.com">info.us@merachfit.com</a></span>
+          <span>Phone <a href="tel:+18335296620">+1 (833) 529-6620</a></span>
+        </p>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="https://merachfit.com/policies/shipping-policy">Shipping</a></li>
+            <li><a href="https://merachfit.com/policies/refund-policy">Return &amp; Refund</a></li>
+            <li><a href="https://merachfit.com/pages/warranty">Warranty</a></li>
+            <li><a href="https://merachfit.com/pages/assembly-guides">Assembly Guides</a></li>
+            <li><a href="https://merachfit.com/apps/track123">Track your order</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h2>Service</h2>
+          <ul>
+            <li><a href="https://merachfit.com/pages/contact-us">Contact us</a></li>
+            <li><a href="https://merachfit.com/pages/faqs">FAQ</a></li>
+            <li><a href="https://merachfit.com/pages/about-us-2">About us</a></li>
+            <li><a href="https://merachfit.com/pages/affiliate-program">Affiliate Program</a></li>
+            <li><a href="https://merachfit.com/pages/merach-reviews">Review</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h2>Policy</h2>
+          <ul>
+            <li><a href="https://merachfit.com/pages/privacy-policy">Privacy Policy</a></li>
+            <li><a href="https://merachfit.com/policies/terms-of-service">Terms of Service</a></li>
+            <li><a href="https://merachfit.com/pages/accessibility">Accessibility</a></li>
+            <li><a href="https://merachfit.com/pages/cookies">Cookie Settings</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2026 MERACH. MERACH, LLC. All rights reserved.</p>
+      <div class="ft-social">
+        <a href="https://www.facebook.com/merachfit.us/">Facebook</a>
+        <a href="https://www.instagram.com/merachfit/">Instagram</a>
+        <a href="https://www.tiktok.com/@merach.us">TikTok</a>
+        <a href="https://www.youtube.com/@Merachfit">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>

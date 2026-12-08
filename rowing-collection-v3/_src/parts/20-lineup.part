@@ -1,0 +1,299 @@
+<style>
+.ln-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.ln-top .sec-head{margin-bottom:0}
+.ln-count{font-size:14px;color:var(--c-text-2);white-space:nowrap;padding-bottom:4px}
+
+.ln-chips{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:36px;padding:14px 16px;background:var(--c-paper);border-radius:var(--r-card)}
+.ln-chips-label{font-size:14px;font-weight:500;color:var(--c-text-2);margin-right:4px}
+.ln-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--c-line-2);background:#fff;font:500 14px/1 var(--font);color:#000;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.ln-chip .icon{font-size:16px}
+.ln-chip:hover{border-color:#B1B3B3;background:#FCFCFB}
+.ln-chip:active{transform:scale(.97)}
+.ln-chip[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+
+.ln-result{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font-size:14px;line-height:1.5;color:var(--c-text-2)}
+.ln-result[hidden]{display:none}
+.ln-result strong{color:#000;font-weight:600}
+.ln-result-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--r-pill);background:var(--c-match-bg);color:var(--c-match);border:1px solid var(--c-match-line);font-size:12px;font-weight:600;white-space:nowrap}
+.ln-jump{border:0;background:none;padding:0;font:600 14px/1.5 var(--font);color:#000;cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-line-2);text-underline-offset:3px}
+.ln-jump:hover{text-decoration-color:#000}
+.ln-clear{margin-left:auto;height:36px;padding:0 10px;border:0;background:none;font:500 14px/1 var(--font);color:var(--c-text-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ln-clear:hover{color:#000}
+
+.ln-grid{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ln-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ln-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ln-grid.is-collapsed .ln-card:nth-child(n+9){display:none}
+.ln-more{display:flex;justify-content:center;margin-top:28px}
+.ln-more[hidden]{display:none}
+
+.ln-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--c-line);border-radius:var(--r-card);transition:border-color .25s ease,box-shadow .25s ease,opacity .25s ease,filter .25s ease}
+.ln-card:hover{border-color:#D4D4D8;box-shadow:var(--sh-hover)}
+.ln-card.is-match{border-color:var(--c-match-line)}
+.ln-card.is-best,.ln-card.is-pick{border-color:var(--c-match-line);box-shadow:0 0 0 2px var(--c-match-line)}
+.ln-card.is-best:hover,.ln-card.is-pick:hover{box-shadow:0 0 0 2px var(--c-match-line),var(--sh-hover)}
+.ln-card.is-dim{opacity:.4;filter:grayscale(.55)}
+.ln-card.is-dim:hover{opacity:.72;filter:none}
+@keyframes ln-flash{0%{box-shadow:0 0 0 0 rgba(0,119,168,0)}18%{box-shadow:0 0 0 4px var(--c-match-line),0 0 0 10px rgba(0,119,168,.14)}100%{box-shadow:0 0 0 0 rgba(0,119,168,0)}}
+.ln-card.ln-flash{animation:ln-flash 1.8s var(--ease) both;border-color:var(--c-match)}
+
+.ln-card-media{position:relative;display:block;background:var(--c-paper);border-radius:var(--r-card) var(--r-card) 0 0;aspect-ratio:1/.86}
+.ln-card-media img{position:absolute;left:7%;top:6%;width:86%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s var(--ease)}
+.ln-card:hover .ln-card-media img{transform:scale(1.03)}
+.ln-badges{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:62%}
+.ln-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;line-height:16.5px;background:#F1F1F1;color:#000;white-space:nowrap}
+.ln-badge--save{background:var(--c-badge);color:#fff}
+.ln-match{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);z-index:2;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:12px;font-weight:600;white-space:nowrap;background:var(--c-match-bg);color:var(--c-match);border:1px solid var(--c-match-line)}
+.ln-card.is-pick .ln-match{background:#000;color:#fff;border-color:#000}
+
+.ln-card-body{display:flex;flex-direction:column;flex:1;padding:26px 18px 18px}
+.ln-tier{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--c-text-2)}
+.ln-best{margin:8px 0 4px;font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.ln-best a{color:inherit;text-decoration:none}
+.ln-best a:hover{text-decoration:underline;text-underline-offset:3px}
+.ln-name{font-size:14px;line-height:1.4;color:var(--c-text-2)}
+.ln-rating{display:flex;align-items:center;gap:6px;min-height:18px;margin-top:8px;font-size:12px;color:var(--c-text-2)}
+.ln-stars{position:relative;display:inline-flex;gap:1px;font-size:14px;line-height:1;color:#D4D4D8}
+.ln-stars-fill{position:absolute;left:0;top:0;display:inline-flex;gap:1px;overflow:hidden;color:var(--c-star);white-space:nowrap}
+.ln-stars-fill .icon{vertical-align:0}
+.ln-stars .icon{vertical-align:0}
+.ln-why{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--c-line)}
+.ln-why li{display:flex;gap:8px;font-size:14px;line-height:1.4;color:#000}
+.ln-why .icon{flex:none;font-size:15px;margin-top:2px;color:var(--c-text-2)}
+.ln-why li.is-hit{font-weight:600}
+.ln-why li.is-hit .icon{color:var(--c-match)}
+.ln-uniq{color:var(--c-text-2)}
+.ln-uniq .icon{color:#000}
+.ln-uniq.is-hit{color:#000}
+.ln-price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:16px}
+.ln-price-now{font-size:25px;font-weight:600;letter-spacing:-.02em;color:var(--c-sale)}
+.ln-price s{font-size:14px;color:var(--c-text-2)}
+.ln-cta{display:flex;gap:8px;margin-top:12px}
+.ln-cta .btn{flex:1;min-width:0;padding:0 12px}
+.ln-cmp{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid var(--c-line);border-radius:var(--r-btn);background:#fff;color:#000;cursor:pointer;font-size:20px;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.ln-cmp:hover{border-color:#000}
+.ln-cmp[aria-pressed="true"]{background:var(--c-surface);border-color:var(--c-line)}
+.ln-alt{margin-top:12px;font-size:13px;line-height:1.45;color:var(--c-text-3)}
+.ln-alt button{border:0;background:none;padding:0;font:inherit;color:#000;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-line-2);text-underline-offset:3px}
+.ln-alt button:hover{text-decoration-color:#000}
+.ln-alt b{font-weight:600}
+.ln-alt em{font-style:normal;color:var(--c-text-2)}
+.ln-alt .icon{font-size:13px;color:#000}
+
+.ln-hub{position:relative;background:#0B0B0C;color:#fff;overflow:hidden}
+.ln-hub-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch;gap:40px}
+.ln-hub-copy{padding:60px 0}
+.ln-hub-kicker{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-brand)}
+.ln-hub-title{max-width:22ch;margin:12px 0 26px;font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.ln-hub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.ln-hub-link{font-size:14px;color:#D4D4D8;text-decoration:none;border-bottom:1px solid #52525B;padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+.ln-hub-link:hover{color:#fff;border-color:#fff}
+.ln-hub-media{margin:0;min-height:100%}
+.ln-hub-media img{width:100%;height:100%;object-fit:cover;opacity:.92}
+
+@media (max-width:1199px){
+  .ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1023px){
+  .ln-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .ln-hub-in{grid-template-columns:1fr}
+  .ln-hub-media{display:none}
+  .ln-hub-copy{padding:44px 0}
+}
+@media (max-width:639px){
+  .ln-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .ln-chips::-webkit-scrollbar{display:none}
+  .ln-chips-label{display:none}
+  .ln-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter) 8px;gap:12px;scrollbar-width:none}
+  .ln-grid::-webkit-scrollbar{display:none}
+  .ln-card{flex:0 0 84%;scroll-snap-align:start}
+  .ln-card-media{aspect-ratio:1/.78}
+  .ln-card-body{padding:26px 16px 16px}
+}
+@media (prefers-reduced-motion:reduce){.ln-card,.ln-card-media img,.ln-chip,.ln-cmp{transition:none}.ln-card.ln-flash{animation:none}}
+</style>
+
+<section id="lineup" class="sec" data-anno="3" aria-labelledby="ln-title">
+  <div class="wrap">
+    <div class="ln-top">
+      <div class="sec-head">
+        <p class="eyebrow">The lineup</p>
+        <h2 id="ln-title">Every rower has one job. Find yours.</h2>
+        <p>Pick what matters to you — we'll flag the models that fit.</p>
+      </div>
+      <p class="ln-count"><span data-count>4</span> models</p>
+    </div>
+
+    <div class="ln-chips" role="group" aria-label="What matters to you" data-chips></div>
+    <p class="ln-result" aria-live="polite" data-result hidden></p>
+
+    <div class="ln-grid" data-grid></div>
+    <div class="ln-more" data-more hidden>
+      <button class="btn btn--ghost" type="button" data-more-btn></button>
+    </div>
+  </div>
+</section>
+
+<section class="ln-hub" data-anno="4" aria-labelledby="ln-hub-title">
+  <div class="wrap ln-hub-in">
+    <div class="ln-hub-copy">
+      <p class="ln-hub-kicker">Still deciding?</p>
+      <h2 class="ln-hub-title" id="ln-hub-title">Answer three questions and we'll point you to your rower.</h2>
+      <div class="ln-hub-actions">
+        <button class="btn btn--light" type="button" data-quiz>Take the 20-second quiz</button>
+        <a class="ln-hub-link" href="https://merachfit.com/pages/rowing-machine-buyers-guide" target="_blank" rel="noopener">Or read the Rower Buyer's Guide</a>
+      </div>
+    </div>
+    <figure class="ln-hub-media">
+      <img src="https://wekobear.github.io/merach-pages/collections/rowing-machines/assets/rowing/story-4.webp" alt="" width="900" height="506" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const MC = window.MC, D = window.MC_DATA, esc = MC.esc;
+  const grid = document.querySelector('[data-grid]');
+  const chipsBox = document.querySelector('[data-chips]');
+  const result = document.querySelector('[data-result]');
+  const countEl = document.querySelector('[data-count]');
+  const moreBox = document.querySelector('[data-more]');
+  const moreBtn = document.querySelector('[data-more-btn]');
+  let showAll = false;
+  const COLLAPSE_AT = 8;
+
+  function stars(rating) {
+    const row = MC.icon('star').repeat(5);
+    return '<span class="ln-stars" role="img" aria-label="' + rating + ' out of 5 stars">' + row +
+      '<span class="ln-stars-fill" style="width:' + Math.max(0, Math.min(100, (rating / 5) * 100)) + '%">' + row + '</span></span>';
+  }
+
+  function matchTag(p) {
+    const s = MC.state;
+    if (s.pick === p.id) return '<span class="ln-match">Your match</span>';
+    if (!s.needs.size) return '';
+    if (s.best === p.id) return '<span class="ln-match">' + (s.good.indexOf(p.id) >= 0 ? 'Best match' : 'Closest match') + '</span>';
+    if (s.good.indexOf(p.id) >= 0) return '<span class="ln-match">Good match</span>';
+    return '';
+  }
+
+  function cardState(p) {
+    const s = MC.state;
+    const cls = [];
+    if (s.pick === p.id) cls.push('is-pick');
+    if (s.needs.size) {
+      if (s.best === p.id) cls.push('is-best');
+      if (s.good.indexOf(p.id) >= 0) cls.push('is-match');
+      else if (s.best !== p.id) cls.push('is-dim');
+    }
+    return cls.join(' ');
+  }
+
+  function card(p, cheapest) {
+    const s = MC.state;
+    const needs = s.needs;
+    const hit = (list) => (list || []).some((n) => needs.has(n));
+    const save = p.was > p.price ? Math.round(p.was - p.price) : 0;
+    const badges = (save ? '<span class="ln-badge ln-badge--save">Save $' + save + '</span>' : '') +
+      (p.badges || []).slice(0, save ? 1 : 2).map((b) => '<span class="ln-badge">' + esc(b) + '</span>').join('');
+    const why = p.bullets.map((b) => (
+      '<li' + (hit(b.needs) ? ' class="is-hit"' : '') + '>' + MC.icon('check') + '<span>' + esc(b.text) + '</span></li>'
+    )).join('');
+    const aloneOk = !p.uniqAloneTypes || !MC.state.products.some((o) => o.id !== p.id && p.uniqAloneTypes.indexOf(o.type) >= 0);
+    const uniqText = p.uniq ? (aloneOk ? p.uniq : (p.uniqElse || '')) : '';
+    const uniq = uniqText ? '<li class="ln-uniq' + (cheapest && needs.has('value') ? ' is-hit' : '') + '">' + MC.icon('bolt') + '<span>' + esc(uniqText) + '</span></li>' : '';
+    const alt = p.alt && MC.byId(p.alt.id) && p.alt.id !== p.id
+      ? '<p class="ln-alt">Not quite? <button type="button" data-goto="' + p.alt.id + '"><b>' + esc(MC.byId(p.alt.id).short) + '</b> <em>' + esc(p.alt.reason) + '</em></button></p>'
+      : '';
+    const on = s.compare.indexOf(p.id) >= 0;
+    return (
+      '<article class="ln-card ' + cardState(p) + '" id="card-' + p.id + '" data-id="' + p.id + '">' +
+        '<a class="ln-card-media" href="' + p.url + '" tabindex="-1" aria-hidden="true">' +
+          '<img src="' + p.img + '" alt="" width="760" height="760" loading="lazy">' +
+          (badges ? '<span class="ln-badges">' + badges + '</span>' : '') + matchTag(p) +
+        '</a>' +
+        '<div class="ln-card-body">' +
+          '<p class="ln-tier">' + esc(p.tier) + ' · ' + esc(p.typeLabel) + '</p>' +
+          '<h3 class="ln-best"><a href="' + p.url + '">' + esc(p.bestFor) + '</a></h3>' +
+          '<p class="ln-name">' + esc(p.name) + '</p>' +
+          (p.reviews ? '<p class="ln-rating">' + stars(p.rating) + '<span>' + p.rating.toFixed(1) + ' (' + p.reviews + ')</span></p>' : '<p class="ln-rating"></p>') +
+          '<ul class="ln-why">' + why + uniq + '</ul>' +
+          '<p class="ln-price"><span class="ln-price-now">' + MC.money(p.price) + '</span>' + (save ? '<s>' + MC.money(p.was) + '</s>' : '') + '</p>' +
+          '<div class="ln-cta">' +
+            '<a class="btn btn--primary" href="' + p.url + '">Add to cart</a>' +
+            '<button class="ln-cmp" type="button" data-compare="' + p.id + '" aria-pressed="' + on + '" aria-label="Compare ' + esc(p.short) + '" title="Compare">' + MC.icon('compare') + '</button>' +
+          '</div>' + alt +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function renderCards() {
+    const all = MC.state.products;
+    const list = showAll ? all : all.slice(0, COLLAPSE_AT);
+    const cheapest = all.length ? all.reduce((a, b) => (b.price < a.price ? b : a)) : null;
+    grid.dataset.cols = String(Math.min(4, Math.max(2, all.length)));
+    grid.classList.toggle('is-collapsed', list.length < all.length);
+    grid.innerHTML = list.map((p) => card(p, cheapest && p.id === cheapest.id)).join('');
+    if (countEl) countEl.textContent = all.length;
+    if (moreBox) {
+      const rest = all.length - list.length;
+      moreBox.hidden = rest <= 0;
+      if (rest > 0 && moreBtn) moreBtn.textContent = 'Show ' + rest + ' more model' + (rest > 1 ? 's' : '');
+    }
+  }
+
+  function renderChips() {
+    chipsBox.innerHTML = '<span class="ln-chips-label">I care about</span>' + D.needs.map((n) => (
+      '<button class="ln-chip" type="button" data-need="' + n.id + '" aria-pressed="' + MC.state.needs.has(n.id) + '">' + MC.icon(n.icon) + esc(n.label) + '</button>'
+    )).join('');
+  }
+
+  function renderResult() {
+    const s = MC.state;
+    if (!s.needs.size) { result.hidden = true; result.innerHTML = ''; return; }
+    const best = MC.byId(s.best);
+    if (!best) { result.hidden = true; result.innerHTML = ''; return; }
+    const others = s.good.filter((id) => id !== s.best);
+    const jump = (id) => '<button class="ln-jump" type="button" data-goto="' + id + '">' + esc(MC.byId(id).short) + '</button>';
+    let html;
+    if (s.good.length) {
+      html = '<span class="ln-result-tag">Best match</span><strong>' + esc(best.short) + '</strong>';
+      if (others.length) html += '<span>Also fits</span>' + others.map(jump).join('<span aria-hidden="true">·</span>');
+    } else {
+      html = '<span class="ln-result-tag">Closest</span><span>No model covers everything you picked. This one comes closest:</span><strong>' + esc(best.short) + '</strong>';
+    }
+    result.innerHTML = html + '<button class="ln-clear" type="button" data-clear>Clear</button>';
+    result.hidden = false;
+  }
+
+  function render() { renderChips(); renderResult(); renderCards(); }
+
+  document.getElementById('lineup').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-need]');
+    if (chip) { MC.toggleNeed(chip.getAttribute('data-need')); return; }
+    if (e.target.closest('[data-clear]')) { MC.clearNeeds(); return; }
+    const goto = e.target.closest('[data-goto]');
+    if (goto) { MC.flashProduct(goto.getAttribute('data-goto')); return; }
+    const cmp = e.target.closest('[data-compare]');
+    if (cmp) {
+      const id = cmp.getAttribute('data-compare');
+      const cur = MC.state.compare;
+      if (cur.indexOf(id) >= 0) { if (cur.length > 2) MC.setCompare(cur.filter((x) => x !== id)); }
+      else { MC.setCompare([id].concat(cur).slice(0, 4)); MC.scrollTo('compare'); }
+    }
+  });
+  if (moreBtn) moreBtn.addEventListener('click', () => { showAll = true; renderCards(); });
+
+  MC.on('products', () => { showAll = false; render(); });
+  MC.on('needs', render);
+  MC.on('pick', renderCards);
+  MC.on('compare', renderCards);
+  MC.on('flash', (e) => {
+    const el = e.detail && document.getElementById('card-' + e.detail.id);
+    if (el && getComputedStyle(grid).display === 'flex') grid.scrollTo({ left: el.offsetLeft - parseFloat(getComputedStyle(grid).paddingLeft), behavior: 'smooth' });
+  });
+  render();
+})();
+</script>

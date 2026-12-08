@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowing Machines | Find Your Merach Rower</title>
+<meta name="description" content="Compare Merach indoor rowing machines side by side, or answer three questions to find the rower that fits your space, budget and goals.">
+<link rel="icon" href="https://wekobear.github.io/merach-pages/collections/rowing-machines/assets/logo/logo-emblem.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://wekobear.github.io" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:300 800;font-display:swap;src:url(https://wekobear.github.io/merach-pages/collections/rowing-machines/assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+00-FF,U+131,U+152-153,U+2BB-2DC,U+300-323,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:300 800;font-display:swap;src:url(https://wekobear.github.io/merach-pages/collections/rowing-machines/assets/fonts/inter-storefront.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+A9,U+B0,U+B7,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026}
+:root{
+  --c-black:#000;--c-ink:#111;--c-white:#fff;
+  --c-paper:#F9F8F5;--c-surface:#F6F6F6;--c-surface-2:#EFEFEA;
+  --c-line:#E4E4E7;--c-line-2:#D9D9D6;
+  --c-text:#000;--c-text-2:#5F646A;--c-text-3:#8C8C96;
+  --c-sale:#B93812;--c-badge:#D32F2F;--c-star:#2563EB;
+  --c-match:#0077A8;--c-match-bg:#E6F7FE;--c-match-line:#9FDCF5;--c-brand:#14C3FF;
+  --r-btn:4px;--r-card:6px;--r-lg:12px;--r-modal:16px;--r-pill:200px;
+  --sh-hover:0 4px 16px 0 rgba(156,164,172,.3);
+  --sh-modal:0 24px 60px rgba(0,0,0,.24);
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --max:1200px;--gutter:clamp(20px,8.3333vw,160px);
+  --subnav-h:56px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.no-scroll,html.no-scroll body{overflow:hidden}
+body{margin:0;background:#fff;color:var(--c-text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--c-match);outline-offset:2px}
+::selection{background:var(--c-match-bg);color:var(--c-match)}
+
+.wrap{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
+.sec{padding:88px 0;position:relative}
+.sec--paper{background:var(--c-paper)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-text-2)}
+.sec-head{max-width:760px;margin:0 0 40px}
+.sec-head h2{margin:10px 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.sec-head p{font-size:17px;line-height:1.55;color:var(--c-text-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--r-btn);font:500 15px/1 var(--font);letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.btn:active{transform:scale(.985)}
+.btn--primary{background:#000;color:#fff}
+.btn--primary:hover{background:#222}
+.btn--ghost{background:#fff;color:#000;border-color:#000}
+.btn--ghost:hover{background:#F2F2F2}
+.btn--light{background:#fff;color:#000}
+.btn--light:hover{background:#E9E9E9}
+.btn--sm{height:40px;padding:0 18px;font-size:14px}
+.btn--block{width:100%}
+
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.icon--sm{font-size:14px}
+.todo{text-decoration:underline dotted var(--c-text-3);text-underline-offset:3px;cursor:help}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (max-width:1023px){.sec{padding:56px 0}}
+@media (max-width:639px){.sec{padding:48px 0}.sec-head{margin-bottom:28px}.sec-head p{font-size:16px}}
+</style>
+<!--@@STYLES@@-->
+<script>
+(() => {
+'use strict';
+const ASSET = 'https://wekobear.github.io/merach-pages/collections/rowing-machines/assets/rowing/';
+const PDP = 'https://merachfit.com/products/';
+const A = (f) => ASSET + f;
+
+const ICONS = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowDown: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  compare: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>',
+  bolt: '<path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10.5H13z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.8 3.7-6 7.5-6s6.9 2.2 7.5 6"/>',
+  cart: '<circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/><path d="M2.5 3.5h2.3l2.2 11.7a1 1 0 0 0 1 .8h9.3a1 1 0 0 0 1-.8L20 7.5H6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.5 4 5.7 4 9s-1.3 6.5-4 9c-2.7-2.5-4-5.7-4-9s1.3-6.5 4-9z"/>',
+  volumeOff: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m22 9-6 6M16 9l6 6"/>',
+  fold: '<path d="M12 22v-6M12 8V2M4 12H2M10 12H8M16 12h-2M22 12h-2M15 19l-3 3-3-3M15 5l-3-3-3 3"/>',
+  droplet: '<path d="M12 2.8S5.6 9.4 5.6 14a6.4 6.4 0 0 0 12.8 0C18.4 9.4 12 2.8 12 2.8z"/>',
+  screen: '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 16.5V21"/>',
+  tag: '<path d="M20.6 13.3 13.3 20.6a1.9 1.9 0 0 1-2.7 0L3 13V3h10l7.6 7.6a1.9 1.9 0 0 1 0 2.7z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+  magnet: '<path d="m6 15-4-4 6.8-6.8a7.8 7.8 0 0 1 11 11L13 22l-4-4 6.4-6.4a2.1 2.1 0 0 0-3-3L6 15"/><path d="m5 8 4 4M12 15l4 4"/>',
+  fan: '<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+  truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.7 9a.6.6 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .7-1c2-.6 4.4-1.5 6.6-2.6a1.4 1.4 0 0 1 1.4 0c2.2 1.1 4.6 2 6.6 2.6a1 1 0 0 1 .7 1z"/><path d="m9 12 2 2 4-4"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  smartphone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  ruler: '<path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2M4.5 13.5l2 2"/>',
+  dumbbell: '<path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/>',
+  bike: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+  footprints: '<path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0z"/><path d="M16 17h4M4 13h4"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+  home: '<path d="m3 10.5 9-7.5 9 7.5M5.5 9.5V21h13V9.5"/>',
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.3 3.2-5.5 6.5-5.5s6 2.2 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.9c2 .6 3.3 2.4 3.5 5.1"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  sparkles: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/>'
+};
+function icon(name, cls) {
+  if (name === 'star') return '<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>';
+  const p = ICONS[name] || ICONS.info;
+  return '<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const money = (n) => '$' + Number(n).toFixed(2);
+
+/* ------------------------------------------------------------------
+   Content data. Sources: merachfit.com product pages (JSON-LD copy) and
+   the existing collection-page draft. Any spec with todo:true is a
+   placeholder that the product team still has to confirm.
+------------------------------------------------------------------ */
+const P = (handle, file) => ({ handle, url: PDP + handle, img: A(file) });
+
+const PRODUCTS = [
+  Object.assign(P('q1s-self-powered-auto-magnetic-rower', 'q1s-self-powered-auto-magnetic-rower.webp'), {
+    id: 'q1s', name: 'Q1S Self-Powered Auto Magnetic Rower', short: 'Q1S',
+    bestFor: 'Best for first-timers and small spaces', tier: 'Entry', typeLabel: 'Magnetic', type: 'magnetic',
+    price: 249.99, was: 359.99, rating: 5.0, reviews: 3, badges: ['Hot', 'Clearance'],
+    bullets: [
+      { text: 'Stores upright in a 1.6 × 2.1 ft spot', needs: ['storage'] },
+      { text: 'Powers itself as you row — no outlet needed', needs: [] },
+      { text: '16 magnetic levels, auto-adjusted in the app', needs: ['quiet'] }
+    ],
+    uniq: 'The most affordable way to start rowing at home.',
+    tradeoff: 'No built-in screen — classes run on your phone or tablet.',
+    alt: { id: 'r7aura', reason: 'if you want a built-in screen' },
+    fit: { quiet: 2, storage: 3, water: 0, hiit: 1, screen: 1, value: 3, design: 1 },
+    fitNote: { quiet: 'Magnetic resistance keeps the ride quiet', storage: 'Stores upright in a 1.6 × 2.1 ft spot', value: 'Lowest price in the lineup', screen: 'Follow classes on your phone or tablet', hiit: '16 levels, auto-adjusted in the app' },
+    specs: {
+      resistance: { v: 'Magnetic', sub: 'Electromagnetic · 16 levels' },
+      noise: { v: 'Low', level: 2, sub: 'Magnetic drive' },
+      feel: { v: 'Even and consistent', sub: 'Same pull at every level' },
+      maxRes: { v: 'Up to 77 lb', sub: '16 levels' },
+      autoRes: { v: 'Yes', sub: 'Auto-adjusted in the app' },
+      display: { v: 'Knob dial', sub: 'Workout metrics shown in the app' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '1.6 × 5.4 ft', sub: 'Recommended space 1.6 × 5.7 ft' },
+      storage: { v: 'Upright', sub: '1.6 × 2.1 ft · transport wheels' },
+      capacity: { v: '350 lb', sub: 'Users up to 6′7″' },
+      power: { v: 'Self-powered', sub: 'No plug needed' }
+    }
+  }),
+  Object.assign(P('r15-pro-electromagnetic-rowing-machine', 'r15-pro-electromagnetic-rowing-machine.webp'), {
+    id: 'r15', name: 'R15 Pro Electromagnetic Rowing Machine', short: 'R15 Pro',
+    bestFor: 'Best for taller rowers on a budget', tier: 'Extended rail', typeLabel: 'Magnetic', type: 'magnetic',
+    price: 269.99, was: 459.99, rating: 0, reviews: 0, badges: [],
+    bullets: [
+      { text: '51.2″ rail gives taller users a full stroke', needs: [] },
+      { text: 'Up to 88 lb of silent resistance', needs: ['quiet', 'hiit'] },
+      { text: 'Shift resistance from buttons on the handle', needs: [] }
+    ],
+    uniq: 'A 51.2″ rail and handle controls for under $300.',
+    tradeoff: 'Basic display — classes run on your phone.',
+    alt: { id: 'q1s', reason: 'if you need it to store upright' },
+    fit: { quiet: 3, storage: 2, water: 0, hiit: 2, screen: 0, value: 3, design: 1 },
+    fitNote: { quiet: 'Silent electromagnetic resistance', hiit: 'Up to 88 lb of peak resistance', value: 'Under $300', storage: 'Folding rail or vertical storage' },
+    specs: {
+      resistance: { v: 'Magnetic', sub: 'Electromagnetic · 16 levels' },
+      noise: { v: 'Near-silent', level: 1, sub: 'Electromagnetic flywheel' },
+      feel: { v: 'Even and consistent', sub: 'Handle-button control' },
+      maxRes: { v: 'Up to 88 lb', sub: '16 levels' },
+      autoRes: { v: 'No', sub: 'Adjust from the handle' },
+      display: { v: 'Backlit LCD', sub: 'Large screen · device holder' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '6.1 × 1.5 ft', sub: '73.7 × 18.4 in' },
+      storage: { v: 'Folding rail', sub: 'Or stores vertically' },
+      capacity: { v: '350 lb' },
+      power: { v: 'Plug-in', sub: 'Adapter + button battery' }
+    }
+  }),
+  Object.assign(P('corerow-r28-wooden-water-rower-machine', 'corerow-r28-wooden-water-rower-machine.webp'), {
+    id: 'r28', name: 'CoreRow R28 Wooden Water Rowing Machine', short: 'CoreRow R28',
+    bestFor: 'Best for a budget-friendly water feel', tier: 'Water', typeLabel: 'Water', type: 'water',
+    price: 299.99, was: 489.99, rating: 4.5, reviews: 4, badges: ['Clearance'],
+    bullets: [
+      { text: 'Natural water resistance that follows your pace', needs: ['water'] },
+      { text: 'Solid wood frame that holds up to 400 lb', needs: [] },
+      { text: 'Folds 180° and rolls away on built-in wheels', needs: ['storage'] }
+    ],
+    uniq: 'The most affordable way to row on water.',
+    tradeoff: 'No magnetic fine-tuning — resistance follows your effort.',
+    alt: { id: 'n950', reason: 'if you want 16 magnetic levels too' },
+    fit: { quiet: 2, storage: 2, water: 3, hiit: 1, screen: 0, value: 3, design: 3 },
+    fitNote: { design: 'Solid wood frame with a natural finish', water: 'Natural water resistance for a real on-water feel', storage: 'Folds 180° and rolls away on built-in wheels', value: 'The most affordable water rower', quiet: 'Gentle water sound' },
+    specs: {
+      resistance: { v: 'Water', sub: 'Effort-driven · 6 levels' },
+      noise: { v: 'Low', level: 2, sub: 'Natural water sound' },
+      feel: { v: 'Natural', sub: 'Faster strokes, more drag' },
+      maxRes: { v: 'Auto', sub: 'Rises with your pace' },
+      autoRes: { v: 'No', sub: 'Adjust by adding water' },
+      display: { v: 'LED monitor', sub: 'Bluetooth sync' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '6.1 × 1.4 ft', sub: '72.6 × 17.3 in' },
+      storage: { v: 'Folds 180°', sub: '20.9 × 37.6 in upright · wheels' },
+      capacity: { v: '400 lb', sub: 'Users 3′11″–6′7″' },
+      power: { v: 'Battery', sub: 'AAA, monitor only' }
+    }
+  }),
+  Object.assign(P('q1s-interactive-rowing-machine-with-hd-display', 'q1s-interactive-rowing-machine-with-hd-display.webp'), {
+    id: 'q1si', name: 'Q1S Interactive Rowing Machine with 15.6″ HD Display', short: 'Q1S Interactive',
+    bestFor: 'Best for a big screen on a smaller budget', tier: 'Smart screen', typeLabel: 'Magnetic', type: 'magnetic',
+    price: 309.99, was: 729.99, rating: 0, reviews: 0, badges: [],
+    bullets: [
+      { text: '15.6″ rotating display with wireless casting', needs: ['screen'] },
+      { text: 'Dual rails inspired by wooden rowers', needs: [] },
+      { text: 'Folds compact and rolls on built-in wheels', needs: ['storage'] }
+    ],
+    uniq: 'The most affordable built-in HD screen.',
+    tradeoff: 'Smaller screen than the R7 Aura, with fewer auto modes.',
+    alt: { id: 'r7aura', reason: 'for the bigger 21.5″ screen' },
+    fit: { quiet: 2, storage: 2, water: 0, hiit: 1, screen: 3, value: 2, design: 2 },
+    fitNote: { screen: '15.6″ rotating display with casting', storage: 'Compact storage with transport wheels', value: 'A built-in screen for just over $300' },
+    specs: {
+      resistance: { v: 'Magnetic', sub: '16 manual levels' },
+      noise: { v: 'Low', level: 2, sub: 'Reduced-noise design' },
+      feel: { v: 'Smooth', sub: 'Dual slide rails' },
+      maxRes: { v: 'Up to 77 lb', sub: '16 levels' },
+      autoRes: { v: 'No', sub: 'Adjust by hand', todo: true },
+      display: { v: '15.6″ HD rotating', sub: 'Wireless + wired casting' },
+      classes: { v: 'MERACH app + Kinomap', sub: '1,000+ workouts and games' },
+      footprint: { v: '1.6 × 5.4 ft', sub: 'Recommended space 1.6 × 5.7 ft' },
+      storage: { v: 'Upright', sub: '1.6 × 2.1 ft · transport wheels' },
+      capacity: { v: '350 lb', sub: 'Users 4′11″–6′7″' },
+      power: { v: 'Plug-in', todo: true }
+    }
+  }),
+  Object.assign(P('corerow-r300-rubberwood-water-rower', 'corerow-r300-rubberwood-water-rower.webp'), {
+    id: 'r300', name: 'CoreRow R300 Rubberwood Water Rower', short: 'CoreRow R300',
+    bestFor: 'Best for taller rowers who want water', tier: 'Water', typeLabel: 'Water', type: 'water',
+    price: 329.99, was: 499.99, rating: 0, reviews: 0, badges: [],
+    bullets: [
+      { text: 'Raised rail fits users up to 6′8″', needs: [] },
+      { text: '12-blade tank for a smoother, steadier pull', needs: ['water'] },
+      { text: 'Folds or stores upright in seconds', needs: ['storage'] }
+    ],
+    uniq: 'Fits the tallest users — up to 6′8″.',
+    tradeoff: 'No magnetic fine-tuning — resistance follows your effort.',
+    alt: { id: 'n950', reason: 'if you want 16 magnetic levels too' },
+    fit: { quiet: 2, storage: 2, water: 3, hiit: 1, screen: 0, value: 2, design: 3 },
+    fitNote: { design: 'Solid rubberwood frame that suits a living room', water: '12-blade tank for a realistic on-water feel', storage: 'Folds or stores upright in seconds' },
+    specs: {
+      resistance: { v: 'Water', sub: '15 L tank · 12 blades' },
+      noise: { v: 'Low', level: 2, sub: '12-blade tank runs quieter' },
+      feel: { v: 'Natural', sub: 'Smoother, steadier pull' },
+      maxRes: { v: 'Auto', sub: 'Rises with your pace' },
+      autoRes: { v: 'No', sub: 'Adjust by water volume' },
+      display: { v: 'Backlit LCD', sub: 'Bluetooth sync' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '5.9 × 1.4 ft', sub: '71.1 × 16.5 in' },
+      storage: { v: 'Folds upright', sub: '35 × 41 in' },
+      capacity: { v: '350 lb', sub: 'Users 3′11″–6′7″', todo: true },
+      power: { v: 'Battery', sub: 'AAA, display only' }
+    }
+  }),
+  Object.assign(P('novarow-rs3-magnetic-rowing-machine', 'novarow-rs3-magnetic-rowing-machine.webp'), {
+    id: 'rs3', name: 'NovaRow RS3 Indoor Double-Scull Magnetic Rowing Machine', short: 'NovaRow RS3',
+    bestFor: 'Best for training both sides evenly', tier: 'Double-scull', typeLabel: 'Magnetic', type: 'magnetic',
+    price: 359.99, was: 529.99, rating: 4.9, reviews: 15, badges: ['Hot'],
+    bullets: [
+      { text: '120° double-scull motion opens the chest', needs: [] },
+      { text: 'One-arm and alternating strokes for balance', needs: ['hiit'] },
+      { text: '16 silent levels, up to 80 lb of resistance', needs: ['quiet'] }
+    ],
+    uniq: 'The only double-scull rower — 26+ workout moves.',
+    tradeoff: 'A different rowing style — not a classic single-handle stroke.',
+    alt: { id: 'r7aura', reason: 'for a classic stroke with a screen' },
+    fit: { quiet: 3, storage: 2, water: 0, hiit: 2, screen: 1, value: 1, design: 1 },
+    fitNote: { quiet: '16 silent magnetic levels', hiit: 'Up to 80 lb of magnetic resistance', storage: 'Compact storage' },
+    specs: {
+      resistance: { v: 'Magnetic', sub: 'Electromagnetic · 16 levels' },
+      noise: { v: 'Near-silent', level: 1, sub: 'Silent magnetic levels' },
+      feel: { v: 'Sculling', sub: '120° outward arm motion' },
+      maxRes: { v: 'Up to 80 lb', sub: '16 levels' },
+      autoRes: { v: 'No', todo: true },
+      display: { v: 'LCD monitor', sub: 'Device and cup holder' },
+      classes: { v: 'MERACH app + Kinomap', sub: '1,000+ workouts and games' },
+      footprint: { v: '5.1 × 2.5 ft', sub: '60.6 × 29.5 in' },
+      storage: { v: 'Folds flat', sub: '60.6 × 29.5 × 12.4 in' },
+      capacity: { v: '350 lb', sub: 'Users 4′11″–6′7″' },
+      power: { v: 'Plug-in', todo: true }
+    }
+  }),
+  Object.assign(P('r7-self-powered-magnetic-rowing-machine-for-beginners-with-display', 'r7-self-powered-magnetic-rowing-machine-for-beginners-with-display.webp'), {
+    id: 'r7', name: 'NovaRow R7 Self-Powered Magnetic Rowing Machine', short: 'NovaRow R7',
+    bestFor: 'Best for beginners who want room to grow', tier: 'Self-powered', typeLabel: 'Magnetic', type: 'magnetic',
+    price: 359.99, was: 599.99, rating: 5.0, reviews: 3, badges: [],
+    bullets: [
+      { text: 'Self-powered — just start rowing', needs: [] },
+      { text: 'Up to 130 lb of resistance', needs: ['hiit'] },
+      { text: 'Adjust from the handle or let the app do it', needs: ['hiit'] }
+    ],
+    uniq: '130 lb of resistance without plugging in.',
+    tradeoff: 'LED display only — classes run on your phone.',
+    alt: { id: 'r7aura', reason: 'if you want a built-in screen' },
+    fit: { quiet: 3, storage: 2, water: 0, hiit: 2, screen: 1, value: 2, design: 1 },
+    fitNote: { hiit: 'Up to 130 lb of resistance', quiet: 'Quiet magnetic drive', value: 'Premium resistance for under $400' },
+    specs: {
+      resistance: { v: 'Magnetic', sub: 'Electromagnetic · 16 levels' },
+      noise: { v: 'Near-silent', level: 1, sub: 'Magnetic drive' },
+      feel: { v: 'Even and consistent', sub: 'Handle-button control' },
+      maxRes: { v: 'Up to 130 lb', sub: '16 levels' },
+      autoRes: { v: 'Yes', sub: 'From the handle or the app' },
+      display: { v: 'LED display', sub: 'Flywheel knob' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '6.1 × 1.5 ft', sub: '73.7 × 18.4 in' },
+      storage: { v: 'Upright', sub: 'No folding mechanism' },
+      capacity: { v: '399 lb' },
+      power: { v: 'Self-powered', sub: 'No plug needed' }
+    }
+  }),
+  Object.assign(P('novarow-950-dual-resistance-rowing-machine', 'novarow-950-dual-resistance-rowing-machine.webp'), {
+    id: 'n950', name: 'NovaRow 950 Dual Resistance Rowing Machine', short: 'NovaRow 950',
+    bestFor: 'Best for the feel of real on-water rowing', tier: 'Water + magnetic', typeLabel: 'Water', type: 'hybrid',
+    price: 458.99, was: 819.99, rating: 4.9, reviews: 69, badges: [],
+    bullets: [
+      { text: 'Water tank plus 16 magnetic levels', needs: ['water'] },
+      { text: 'Solid oak frame that folds against a wall', needs: ['storage'] },
+      { text: 'MERACHGO console auto-adjusts in classes', needs: ['hiit'] }
+    ],
+    uniq: 'The only water rower in this lineup.', uniqElse: 'Water plus 16 magnetic levels, in a solid oak frame.', uniqAloneTypes: ['water', 'hybrid'],
+    tradeoff: 'No big screen — classes run from your phone.',
+    alt: { id: 'r7aura', reason: 'if you want classes on a built-in screen' },
+    fit: { quiet: 2, storage: 2, water: 3, hiit: 2, screen: 1, value: 1, design: 3 },
+    fitNote: { design: 'Handcrafted solid oak frame that looks at home in a living room', water: 'A real water tank for that on-water feel', quiet: 'Quiet water–magnetic resistance', storage: 'Drawer-style fold, stands against a wall', hiit: '16 magnetic levels on top of water resistance' },
+    specs: {
+      resistance: { v: 'Water + magnetic', sub: 'Water: 6 levels · Magnetic: 16' },
+      noise: { v: 'Low', level: 2, sub: 'Gentle water swirl' },
+      feel: { v: 'Fluid, natural catch', sub: 'Feel follows your pace' },
+      maxRes: { v: '16 levels', sub: 'Plus water drag' },
+      autoRes: { v: 'Yes', sub: 'MERACHGO auto-adjust in classes' },
+      display: { v: 'Rotary dial + LCD', sub: 'Holds tablets up to 11″' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'Free membership included' },
+      footprint: { v: '6.5 × 1.7 ft', sub: '78.3 × 20.5 in' },
+      storage: { v: 'Folds flat', sub: '49.4 × 20.5 × 18.9 in · stands against a wall' },
+      capacity: { v: '330 lb', sub: 'Users 3′11″–6′7″' },
+      power: { v: 'Plug-in', sub: 'Outlet required' }
+    }
+  }),
+  Object.assign(P('quiet-home-rowing-machine-with-rotating-screen', 'quiet-home-rowing-machine-with-rotating-screen.webp'), {
+    id: 'r7aura', name: 'NovaRow R7 Aura Magnetic Quiet Rowing Machine with Rotating Screen', short: 'NovaRow R7 Aura',
+    bestFor: 'Best for coach-led classes on a big screen', tier: 'Smart screen', typeLabel: 'Magnetic', type: 'magnetic',
+    price: 499.99, was: 699.99, rating: 5.0, reviews: 1, badges: ['New'],
+    bullets: [
+      { text: '21.5″ rotating screen with 1000+ classes', needs: ['screen'] },
+      { text: 'Whisper-quiet belt drive and silent rail', needs: ['quiet'] },
+      { text: 'Up to 130 lb resistance, 3 auto modes', needs: ['hiit'] }
+    ],
+    uniq: 'The only model with a built-in 21.5″ rotating screen.',
+    tradeoff: 'Premium price — skip it if you will only use your phone.',
+    alt: { id: 'q1s', reason: 'to save $250 and use your phone' },
+    fit: { quiet: 3, storage: 1, water: 0, hiit: 2, screen: 3, value: 1, design: 2 },
+    fitNote: { design: 'Wood rails and a clean silhouette for the living room', screen: '21.5″ rotating screen with 1000+ classes built in', quiet: 'Whisper-quiet belt drive and silent rail', hiit: 'Up to 130 lb resistance with 3 auto modes' },
+    specs: {
+      resistance: { v: 'Magnetic', sub: 'Electromagnetic · 16 levels' },
+      noise: { v: 'Near-silent', level: 1, sub: 'Belt drive, silent rail' },
+      feel: { v: 'Smooth and steady', sub: '3 modes adjust mid-workout' },
+      maxRes: { v: 'Up to 130 lb', sub: '16 levels' },
+      autoRes: { v: 'Yes', sub: '3 auto smart modes' },
+      display: { v: '21.5″ HD rotating', sub: '1080p · wireless + wired casting' },
+      classes: { v: 'MERACH app + Kinomap', sub: '1000+ interactive classes' },
+      footprint: { v: '6.1 × 1.5 ft', sub: '73.4 × 17.8 in' },
+      storage: { v: 'Stays set up', sub: 'Frame does not fold', todo: true },
+      capacity: { v: '350 lb', todo: true },
+      power: { v: 'Plug-in', sub: '12 V adapter' }
+    }
+  }),
+  Object.assign(P('novarow-r50-air-resistance-rower', 'novarow-r50-air-resistance-rower.webp'), {
+    id: 'r50', name: 'NovaRow R50 Pro Air Rower with Upgraded Backlit Monitor', short: 'NovaRow R50 Pro',
+    bestFor: 'Best for HIIT and serious training', tier: 'Performance', typeLabel: 'Air', type: 'air',
+    price: 559.99, was: 759.99, rating: 4.8, reviews: 31, badges: ['Hot'],
+    bullets: [
+      { text: 'Air resistance that rises with every stroke', needs: ['hiit'] },
+      { text: 'Backlit monitor with offline workout log', needs: [] },
+      { text: 'Folds upright to free up floor space', needs: ['storage'] }
+    ],
+    uniq: 'The only air rower in this lineup.', uniqElse: 'Fan-driven air resistance with a backlit performance monitor.', uniqAloneTypes: ['air'],
+    tradeoff: 'The fan is the loudest option here.',
+    alt: { id: 'r7aura', reason: 'if you need a quieter ride' },
+    fit: { quiet: 1, storage: 2, water: 0, hiit: 3, screen: 1, value: 1, design: 1 },
+    fitNote: { hiit: 'Air resistance that scales with your effort', storage: 'Folds upright between sessions' },
+    specs: {
+      resistance: { v: 'Air', sub: 'Fan drag · 10 levels · manual lever' },
+      noise: { v: 'Moderate', level: 3, sub: 'You will hear the fan' },
+      feel: { v: 'Responsive', sub: 'Pull harder, it pushes back' },
+      maxRes: { v: 'Auto', sub: 'Rises with your pace' },
+      autoRes: { v: 'No', sub: 'Manual lever' },
+      display: { v: '5.3″ backlit LCD', sub: 'Offline workout log' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '7.8 × 2 ft', sub: '93.7 × 24 in' },
+      storage: { v: 'Folds upright', sub: '25 × 33 × 54 in' },
+      capacity: { v: '350 lb', todo: true },
+      power: { v: 'Battery', sub: 'Monitor only' }
+    }
+  }),
+  Object.assign(P('novarow-r50-air-immersive-rowing-machine-for-cardio', 'novarow-r50-air-immersive-rowing-machine-for-cardio.webp'), {
+    id: 'r50a', name: 'NovaRow R50 Aura Air Immersive Rowing Machine with HD Display', short: 'NovaRow R50 Aura',
+    bestFor: 'Best for immersive air training', tier: 'Air + screen', typeLabel: 'Air', type: 'air',
+    price: 569.99, was: 859.99, rating: 0, reviews: 0, badges: [],
+    bullets: [
+      { text: 'Rotating HD screen with wireless casting', needs: ['screen'] },
+      { text: 'Air resistance up to 110 lb, 10 levels', needs: ['hiit'] },
+      { text: 'Tool-free breakdown for storage', needs: ['storage'] }
+    ],
+    uniq: 'Air resistance plus a built-in rotating screen.',
+    tradeoff: 'Fan noise and a screen — the most to pay for both.',
+    alt: { id: 'r50', reason: 'if you don’t need the screen' },
+    fit: { quiet: 1, storage: 2, water: 0, hiit: 3, screen: 3, value: 1, design: 2 },
+    fitNote: { hiit: 'Air resistance up to 110 lb across 10 levels', screen: 'Rotating HD screen with casting', storage: 'Tool-free two-step breakdown' },
+    specs: {
+      resistance: { v: 'Air', sub: '10 levels · manual lever' },
+      noise: { v: 'Moderate', level: 3, sub: 'You will hear the fan' },
+      feel: { v: 'Responsive', sub: 'Effort-driven fan drag' },
+      maxRes: { v: 'Up to 110 lb', sub: '10 levels' },
+      autoRes: { v: 'No', sub: 'Manual lever' },
+      display: { v: '15.6″ HD rotating', sub: '1080p · wired + wireless casting' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'Stream while you row' },
+      footprint: { v: '7.8 × 2 ft', sub: '93.7 × 24 in' },
+      storage: { v: 'Folds upright', sub: '25 × 33 × 54 in · built-in wheels' },
+      capacity: { v: '350 lb', sub: 'Users 3′11″–6′10″' },
+      power: { v: 'Plug-in', sub: '12 V adapter' }
+    }
+  }),
+  Object.assign(P('ultrarow-r60n-air-magnetic-rower', 'ultrarow-r60n-air-magnetic-rower.webp'), {
+    id: 'r60n', name: 'UltraRow R60N Air & Magnetic Rowing Machine', short: 'UltraRow R60N',
+    bestFor: 'Best for HIIT and heavier athletes', tier: 'Dual resistance', typeLabel: 'Air + magnetic', type: 'air',
+    price: 799.99, was: 1099.99, rating: 0, reviews: 0, badges: ['New'],
+    bullets: [
+      { text: 'Air + magnetic: 45% more peak resistance', needs: ['hiit'] },
+      { text: 'One-piece aluminum rail holds up to 500 lb', needs: [] },
+      { text: 'Self-powered console charges as you row', needs: [] }
+    ],
+    uniq: 'The strongest, highest-capacity rower we make.',
+    tradeoff: 'The biggest spend — more machine than most homes need.',
+    alt: { id: 'r50', reason: 'if 350 lb capacity is enough' },
+    fit: { quiet: 1, storage: 2, water: 0, hiit: 3, screen: 1, value: 0, design: 2 },
+    fitNote: { hiit: 'Air + magnetic for 45% more peak resistance', storage: 'Tool-free two-step rail split' },
+    specs: {
+      resistance: { v: 'Air + magnetic', sub: '10 levels · 8–10 add magnetic' },
+      noise: { v: 'Moderate', level: 3, sub: 'Air plus magnetic' },
+      feel: { v: 'Responsive', sub: 'Up to 45% more peak resistance' },
+      maxRes: { v: 'Up to 45% more', sub: 'Vs. a single system' },
+      autoRes: { v: 'No', sub: 'Manual lever' },
+      display: { v: '5.3″ anti-glare LCD', sub: 'Self-powered console' },
+      classes: { v: 'MERACH app + Kinomap', sub: 'On your phone or tablet' },
+      footprint: { v: '7.8 × 1.6 ft', sub: '93.9 × 19.7 in' },
+      storage: { v: 'Folds upright', sub: '35.8 × 27.6 × 52.6 in' },
+      capacity: { v: '500 lb' },
+      power: { v: 'Self-powered', sub: 'Rowing charges the console' }
+    }
+  })
+];
+
+const FEATURED = ['q1s', 'n950', 'r7aura', 'r50'];
+
+window.MC_DATA = {
+  needs: [
+    { id: 'quiet', label: 'Quiet', icon: 'volumeOff' },
+    { id: 'storage', label: 'Folds to store', icon: 'fold' },
+    { id: 'water', label: 'Real water feel', icon: 'droplet' },
+    { id: 'hiit', label: 'HIIT & power', icon: 'bolt' },
+    { id: 'screen', label: 'Built-in screen', icon: 'screen' },
+    { id: 'value', label: 'Best price', icon: 'tag' }
+  ],
+  products: PRODUCTS,
+  featured: FEATURED,
+  attrs: [
+    { id: 'resistance', label: 'Resistance', group: 'Feel & sound', hint: 'How the rower creates drag — the biggest difference between models.' },
+    { id: 'noise', label: 'Noise level', group: 'Feel & sound', meter: true, hint: 'Relative guide based on resistance type. More dots = louder.' },
+    { id: 'feel', label: 'What a stroke feels like', group: 'Feel & sound' },
+    { id: 'maxRes', label: 'Resistance range', group: 'Feel & sound' },
+    { id: 'autoRes', label: 'Auto resistance', group: 'Feel & sound', hint: 'Resistance changes by itself during app classes.' },
+    { id: 'display', label: 'Display', group: 'Train your way' },
+    { id: 'classes', label: 'Classes & apps', group: 'Train your way' },
+    { id: 'footprint', label: 'Footprint in use', group: 'Fits your space' },
+    { id: 'storage', label: 'Storage', group: 'Fits your space' },
+    { id: 'capacity', label: 'Weight capacity', group: 'Fits your space' },
+    { id: 'power', label: 'Power', group: 'Fits your space' }
+  ],
+  shared: ['Full-body, low-impact workout', 'Bluetooth (FTMS) connectivity', 'MERACH app compatible', '1-year warranty'],
+  verdicts: {
+    'n950|q1s': { a: 'you’d rather have the feel — and the look — of a wooden water rower, with 16 magnetic levels on top.', b: 'you want the lowest price and a rower that tucks away upright between sessions.' },
+    'n950|r50': { a: 'you row for the experience — a fluid water pull, a solid oak frame and a gentle sound.', b: 'you row for output — intervals, fan drag and a backlit performance monitor.' },
+    'n950|r7aura': { a: 'the on-water feel and a wooden frame matter more to you than a screen.', b: 'you want coach-led classes on a built-in screen and the quietest ride in the lineup.' },
+    'q1s|r50': { a: 'you’re new to rowing, short on space, or want the most affordable option.', b: 'you’re training for intensity and want air resistance that rises with every stroke.' },
+    'q1s|r7aura': { a: 'you’re happy following classes on your phone and want to stay under $300.', b: 'you want a built-in 21.5″ rotating screen, a whisper-quiet belt drive and up to 130 lb of resistance.' },
+    'r50|r7aura': { a: 'you want air resistance that scales with your effort and don’t mind the fan noise.', b: 'you want to follow classes on a big rotating screen in a quiet, belt-driven ride.' }
+  },
+  notes: [
+    { n: 1, title: '首屏分流', body: '主按钮进问卷（不知道怎么选的人），次按钮直达对比表（想看参数的人）。SKU 少时首屏不需要筛选器，目标是让流量在 10 秒内选对自己的路径。' },
+    { n: 2, title: '吸顶导航', body: '页面变长了，问卷和对比入口要在任何滚动位置都一键可达。' },
+    { n: 3, title: '产品区：替代筛选器', body: '每款只讲三件事：适合谁（Best for）、为什么（3 条利益点）、不合适时换谁（Not quite 互链），产品线因此变成一张决策树。上方标签按「用户需求」而不是参数分流，点一下就标出匹配机型——承接长尾词流量（quiet rower / rower with screen）。' },
+    { n: 4, title: '决策中转带', body: '看完卡片还没决定的人，在这里再给一次问卷入口；同时链到品牌已有的 Rower Buyer’s Guide。' },
+    { n: 5, title: '对比表', body: '只显示差异，相同项收进底部标签；表头吸顶、列可勾选；只选 2 台时自动出现「二选一结论」。给分析型用户。' },
+    { n: 6, title: '阻力科普', body: '解释该品类最大的差异维度，用体感而不是术语。换成跑步机 / 单车时，这个位置放对应品类的核心决策维度。' },
+    { n: 7, title: '全系标配', body: '全系共有的配置与服务只说一次，卡片和表格里不再重复。' },
+    { n: 8, title: 'FAQ', body: '按「怎么选」写问答，答案直接跳转到对应机型。' },
+    { n: 9, title: '延伸浏览', body: '划船机不适合的流量导向其他品类；研究型流量导向指南文章。' },
+    { n: 10, title: '推荐结果条', body: '问卷、快捷标签、对比表共用同一套需求评分（代码里的 fit 矩阵），三条路径给出的结论一致，并在全页持续高亮。' }
+  ]
+};
+
+/* ------------------------------------------------------------------
+   State + API shared by every module
+------------------------------------------------------------------ */
+const byPrice = (a, b) => a.price - b.price || a.name.localeCompare(b.name);
+const state = { products: [], needs: new Set(), scores: {}, best: null, good: [], pick: null, runnerUp: null, compare: [] };
+
+function emit(evt, detail) { document.dispatchEvent(new CustomEvent('mc:' + evt, { detail: detail || null })); }
+function byId(id) { return PRODUCTS.find((p) => p.id === id); }
+
+function lineupFor(count) {
+  if (!count || count >= PRODUCTS.length) return PRODUCTS.slice().sort(byPrice);
+  const ids = count <= FEATURED.length ? FEATURED.slice(0, count) : FEATURED.concat(PRODUCTS.slice().sort(byPrice).map((p) => p.id).filter((id) => FEATURED.indexOf(id) < 0)).slice(0, count);
+  return ids.map(byId).filter(Boolean).sort(byPrice);
+}
+
+function setProducts(count) {
+  state.products = lineupFor(count);
+  const ids = state.products.map((p) => p.id);
+  if (state.pick && ids.indexOf(state.pick) < 0) { state.pick = null; state.runnerUp = null; }
+  state.compare = state.compare.filter((id) => ids.indexOf(id) >= 0);
+  if (state.compare.length < 2) state.compare = ids.slice(0, Math.min(4, ids.length));
+  recomputeNeeds();
+  document.dispatchEvent(new CustomEvent('mc:products'));
+}
+
+/* One scoring matrix for every entry point (need chips, quiz).
+   score = fit for the weighted needs, minus (price - budget) / 50 when over budget.
+   Budget is a soft ceiling: an over-budget model only leads when it beats the best in-budget model
+   by BUDGET_MARGIN points. Otherwise the in-budget model is the pick and the over-budget one
+   becomes the alternative — so we never push a $500 machine to someone who said "under $300"
+   unless nothing in budget comes close. Ties: stronger on the heaviest-weighted need, then cheaper, then more reviews. */
+const BUDGET_MARGIN = 2;
+function score(weights, budget) {
+  const hasBudget = typeof budget === 'number' && isFinite(budget);
+  const primary = Object.keys(weights).sort((a, b) => weights[b] - weights[a])[0] || null;
+  const rows = state.products.map((p) => {
+    let s = 0;
+    for (const k in weights) s += (Number(weights[k]) || 0) * ((p.fit && p.fit[k]) || 0);
+    const over = hasBudget && p.price > budget ? p.price - budget : 0;
+    if (over) s -= over / 50;
+    return { id: p.id, score: s, over };
+  });
+  rows.sort((a, b) => b.score - a.score ||
+    (byId(b.id).fit[primary] || 0) - (byId(a.id).fit[primary] || 0) ||
+    byId(a.id).price - byId(b.id).price ||
+    (byId(b.id).reviews || 0) - (byId(a.id).reviews || 0));
+  const inBudget = rows.find((r) => !r.over);
+  if (hasBudget && inBudget && rows[0].over && rows[0].score - inBudget.score < BUDGET_MARGIN) {
+    rows.splice(rows.indexOf(inBudget), 1);
+    rows.unshift(inBudget);
+  }
+  return rows;
+}
+
+function recomputeNeeds() {
+  if (!state.needs.size) { state.scores = {}; state.best = null; state.good = []; return; }
+  const ranked = score(Object.fromEntries([...state.needs].map((id) => [id, 1])), Infinity);
+  state.scores = Object.fromEntries(ranked.map((r) => [r.id, r.score]));
+  const good = state.products.filter((p) => [...state.needs].every((n) => (p.fit[n] || 0) >= 2)).map((p) => p.id);
+  state.good = good.sort((a, b) => state.scores[b] - state.scores[a]);
+  state.best = ranked[0].id;
+}
+
+function toggleNeed(id) {
+  if (state.needs.has(id)) state.needs.delete(id); else state.needs.add(id);
+  recomputeNeeds();
+  emit('needs');
+}
+function setPick(id, runnerUpId) {
+  if (id && !byId(id)) return;
+  state.pick = id || null;
+  state.runnerUp = runnerUpId && byId(runnerUpId) ? runnerUpId : null;
+  emit('pick');
+}
+function setCompare(ids) {
+  const next = [];
+  (ids || []).forEach((id) => { if (byId(id) && next.indexOf(id) < 0) next.push(id); });
+  if (next.length < 2 || next.length > 4) return;
+  state.compare = next.slice(0, 4);
+  emit('compare');
+}
+
+function offsetTop(el) { return el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); }
+function scrollTo(target) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el || !el.getBoundingClientRect) return;
+  const y = offsetTop(el) - 56 - 12;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+function flashProduct(id) {
+  const el = document.getElementById('card-' + id);
+  if (!el) return;
+  scrollTo(el);
+  el.classList.remove('ln-flash');
+  void el.offsetWidth;
+  el.classList.add('ln-flash');
+  setTimeout(() => el.classList.remove('ln-flash'), 1900);
+  document.dispatchEvent(new CustomEvent('mc:flash', { detail: { id } }));
+}
+
+window.MC = {
+  state, byId, money, esc, icon, score,
+  on(evt, fn) { document.addEventListener('mc:' + evt, fn); },
+  off(evt, fn) { document.removeEventListener('mc:' + evt, fn); },
+  emit,
+  setProducts, toggleNeed,
+  clearNeeds() { state.needs.clear(); recomputeNeeds(); emit('needs'); },
+  setPick, clearPick() { setPick(null, null); }, setCompare,
+  scrollTo, flashProduct,
+  lockScroll(on) { document.documentElement.classList.toggle('no-scroll', !!on); },
+  isMobile() { return window.innerWidth < 768; },
+  quiz: null
+};
+
+/* First paint: honour ?models=3|4|5|12 so every module renders with data on load. */
+const params = new URLSearchParams(location.search);
+const countParam = parseInt(params.get('models'), 10);
+const START_COUNT = [3, 4, 5, PRODUCTS.length].indexOf(countParam) >= 0 ? countParam : 4;
+state.products = lineupFor(START_COUNT);
+state.compare = state.products.slice(0, Math.min(4, state.products.length)).map((p) => p.id);
+MC.modelCount = START_COUNT;
+})();
+</script>
+</head>
+<body>

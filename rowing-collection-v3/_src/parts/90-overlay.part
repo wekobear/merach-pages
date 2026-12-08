@@ -1,0 +1,211 @@
+<style>
+.rb-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid var(--c-line-2);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.rb-bar[hidden]{display:none}
+.rb-in{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 0}
+.rb-thumb{flex:none;width:56px;height:56px;border-radius:4px;background:var(--c-paper)}
+.rb-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.rb-text{display:flex;flex:1;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+.rb-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:3px;background:#000;color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.rb-name{overflow:hidden;font-size:15px;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.rb-price{font-size:15px;font-weight:600;color:var(--c-sale)}
+.rb-actions{display:flex;flex:none;align-items:center;gap:8px}
+.rb-retest{height:40px;padding:0 12px;border:0;background:none;font:500 14px/1 var(--font);cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-line-2);text-underline-offset:3px}
+.rb-retest:hover{text-decoration-color:#000}
+.rb-close{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:var(--r-btn);background:none;cursor:pointer;font-size:18px}
+.rb-close:hover{background:var(--c-surface)}
+
+.pp{position:fixed;left:16px;bottom:16px;z-index:85}
+body.has-reco .pp{bottom:88px}
+.pp-toggle{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--c-line-2);border-radius:var(--r-pill);background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);font:500 13px/1 var(--font);cursor:pointer}
+.pp-toggle:hover{border-color:#000}
+.pp-dot{width:8px;height:8px;border-radius:50%;background:var(--c-badge)}
+.pp-panel{position:absolute;left:0;bottom:50px;width:min(368px,calc(100vw - 32px));padding:16px;border:1px solid var(--c-line);border-radius:12px;background:#fff;box-shadow:var(--sh-modal)}
+.pp-panel[hidden]{display:none}
+.pp-title{margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-text-2)}
+.pp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;font-size:14px}
+.pp-seg{display:inline-flex;overflow:hidden;border:1px solid var(--c-line-2);border-radius:var(--r-btn)}
+.pp-seg button{width:46px;height:36px;border:0;border-left:1px solid var(--c-line-2);background:#fff;font:500 14px/1 var(--font);cursor:pointer}
+.pp-seg button:first-child{border-left:0}
+.pp-seg button[aria-pressed="true"]{background:#000;color:#fff}
+.pp-switch{position:relative;flex:none;width:44px;height:24px;border:0;border-radius:200px;background:var(--c-line-2);cursor:pointer;transition:background .2s ease}
+.pp-switch span{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s ease}
+.pp-switch[aria-checked="true"]{background:#000}
+.pp-switch[aria-checked="true"] span{transform:translateX(20px)}
+.pp-reset{margin-top:8px;height:36px;padding:0 12px;border:1px solid var(--c-line-2);border-radius:var(--r-btn);background:#fff;font:500 13px/1 var(--font);cursor:pointer}
+.pp-reset:hover{border-color:#000}
+.pp-notes{max-height:min(340px,48vh);overflow-y:auto;margin-top:12px;padding-top:8px;border-top:1px solid var(--c-line)}
+.pp-notes[hidden]{display:none}
+.pp-notes li{padding:8px;border-radius:6px;cursor:pointer;counter-increment:pp}
+.pp-notes li::before{content:counter(pp);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:600;vertical-align:-4px}
+.pp-notes li:hover,.pp-notes li.is-current{background:var(--c-paper)}
+.pp-notes b{font-size:13px;font-weight:600}
+.pp-notes span{display:block;margin-top:2px;font-size:12px;line-height:1.55;color:var(--c-text-2)}
+
+.an-badge{position:absolute;left:18px;top:16px;z-index:60;display:none;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:50%;background:#000;box-shadow:0 0 0 3px #fff;color:#fff;font:600 12px/1 var(--font);cursor:pointer}
+body.annos .an-badge{display:inline-flex}
+.an-badge:hover{background:var(--c-match)}
+.sh-subnav .an-badge{top:14px}
+body.annos .sh-subnav-in{padding-left:40px}
+.ln-hub .an-badge{background:#fff;box-shadow:0 0 0 3px #0B0B0C;color:#000}
+.rb-bar .an-badge{left:auto;top:-36px;right:12px}
+.pp-short{display:none}
+@media (max-width:639px){
+  .pp{left:auto;right:12px;bottom:12px}
+  .pp-panel{left:auto;right:0}
+  .pp-toggle{height:34px;padding:0 12px}
+  .pp-full{display:none}
+  .pp-short{display:inline}
+  .rb-in{min-height:64px;gap:10px}
+  .rb-thumb{width:44px;height:44px}
+  .rb-tag{display:none}
+  .rb-name{font-size:14px;white-space:nowrap}
+  .rb-retest{display:none}
+  body.has-reco .pp{bottom:80px}
+  .sh-subnav .an-badge{display:none}
+  body.annos .sh-subnav-in{padding-left:0}
+}
+</style>
+
+<div class="rb-bar" id="reco" data-anno="10" hidden>
+  <div class="wrap rb-in" data-reco-in></div>
+</div>
+
+<aside class="pp" aria-label="Prototype controls">
+  <button class="pp-toggle" type="button" aria-expanded="false" aria-controls="pp-panel"><span class="pp-dot" aria-hidden="true"></span><span class="pp-full">原型演示</span><span class="pp-short">原型</span></button>
+  <div class="pp-panel" id="pp-panel" hidden>
+    <p class="pp-title">原型演示控制 <span aria-hidden="true">·</span> 不属于页面设计</p>
+    <div class="pp-row">
+      <span>展示模型数</span>
+      <div class="pp-seg" role="group" aria-label="Number of models">
+        <button type="button" data-n="3" aria-pressed="false">3</button>
+        <button type="button" data-n="4" aria-pressed="true">4</button>
+        <button type="button" data-n="5" aria-pressed="false">5</button>
+        <button type="button" data-n="12" aria-pressed="false">12</button>
+      </div>
+    </div>
+    <div class="pp-row">
+      <span>设计说明标注</span>
+      <button class="pp-switch" type="button" role="switch" aria-checked="false" aria-label="Show design notes"><span></span></button>
+    </div>
+    <button class="pp-reset" type="button">恢复默认</button>
+    <ol class="pp-notes" hidden></ol>
+  </div>
+</aside>
+
+<script>
+(() => {
+  'use strict';
+  const MC = window.MC, D = window.MC_DATA, esc = MC.esc;
+
+  document.addEventListener('click', (e) => {
+    const quiz = e.target.closest('[data-quiz]');
+    if (quiz) { e.preventDefault(); if (MC.quiz) MC.quiz.open(); return; }
+    const link = e.target.closest('[data-scroll]');
+    if (link) {
+      const id = link.getAttribute('data-scroll') || (link.getAttribute('href') || '').slice(1);
+      if (id && document.getElementById(id)) { e.preventDefault(); MC.scrollTo(id); }
+    }
+  });
+
+  /* Recommendation bar: mirrors the quiz result after the modal is closed. */
+  const bar = document.getElementById('reco');
+  const barIn = document.querySelector('[data-reco-in]');
+  let dismissed = null;
+  function renderReco() {
+    const p = MC.state.pick && MC.byId(MC.state.pick);
+    if (!p || dismissed === p.id) { bar.hidden = true; document.body.classList.remove('has-reco'); return; }
+    barIn.innerHTML =
+      '<span class="rb-thumb"><img src="' + p.img + '" alt="" width="56" height="56"></span>' +
+      '<p class="rb-text"><span class="rb-tag">Your match</span><span class="rb-name">' + esc(p.short) + '</span><span class="rb-price">' + MC.money(p.price) + '</span></p>' +
+      '<div class="rb-actions"><a class="btn btn--primary btn--sm" href="' + p.url + '">View</a>' +
+      '<button class="rb-retest" type="button" data-quiz>Retake quiz</button>' +
+      '<button class="rb-close" type="button" aria-label="Dismiss">' + MC.icon('close') + '</button></div>';
+    bar.hidden = false;
+    document.body.classList.add('has-reco');
+  }
+  bar.addEventListener('click', (e) => {
+    if (e.target.closest('.rb-close')) { dismissed = MC.state.pick; renderReco(); }
+    if (e.target.closest('a')) { e.preventDefault(); MC.flashProduct(MC.state.pick); }
+  });
+  MC.on('pick', () => { dismissed = null; renderReco(); });
+
+  /* Design-note badges. */
+  const notes = D.notes || [];
+  document.querySelectorAll('[data-anno]').forEach((el) => {
+    const n = parseInt(el.getAttribute('data-anno'), 10);
+    if (!n || !notes.some((x) => x.n === n)) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'an-badge';
+    b.textContent = String(n);
+    b.setAttribute('aria-label', 'Design note ' + n);
+    b.dataset.note = String(n);
+    el.insertBefore(b, el.firstChild);
+  });
+
+  /* Prototype control panel. */
+  const panel = document.getElementById('pp-panel');
+  const toggle = document.querySelector('.pp-toggle');
+  const seg = [...document.querySelectorAll('.pp-seg button')];
+  const sw = document.querySelector('.pp-switch');
+  const list = document.querySelector('.pp-notes');
+  const body = document.body;
+
+  function syncCount() { seg.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-n') === String(MC.modelCount)))); }
+  function setAnnos(on) {
+    body.classList.toggle('annos', on);
+    sw.setAttribute('aria-checked', String(on));
+    list.hidden = !on;
+    list.innerHTML = on ? notes.map((x) => '<li data-note="' + x.n + '"><b>' + esc(x.title) + '</b><span>' + esc(x.body) + '</span></li>').join('') : '';
+  }
+  function markCurrent() {
+    if (!body.classList.contains('annos')) return;
+    const y = window.pageYOffset + 140;
+    let current = null;
+    document.querySelectorAll('[data-anno]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top + window.pageYOffset <= y) current = el.getAttribute('data-anno');
+    });
+    list.querySelectorAll('li').forEach((li) => li.classList.toggle('is-current', li.getAttribute('data-note') === current));
+  }
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  seg.forEach((b) => b.addEventListener('click', () => {
+    MC.modelCount = parseInt(b.getAttribute('data-n'), 10);
+    MC.setProducts(MC.modelCount);
+    syncCount();
+  }));
+  sw.addEventListener('click', () => setAnnos(!body.classList.contains('annos')));
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('[data-note]');
+    const el = li && document.querySelector('[data-anno="' + li.getAttribute('data-note') + '"]');
+    if (el) MC.scrollTo(el);
+  });
+  document.querySelectorAll('.an-badge').forEach((b) => b.addEventListener('click', () => {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    if (!body.classList.contains('annos')) setAnnos(true);
+    const li = list.querySelector('[data-note="' + b.dataset.note + '"]');
+    if (li) { li.scrollIntoView({ block: 'nearest' }); list.querySelectorAll('li').forEach((x) => x.classList.toggle('is-current', x === li)); }
+  }));
+  document.querySelector('.pp-reset').addEventListener('click', () => {
+    MC.clearNeeds();
+    MC.setPick(null, null);
+    MC.modelCount = 4;
+    MC.setProducts(4);
+    setAnnos(false);
+    syncCount();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', markCurrent, { passive: true });
+
+  syncCount();
+  const params = new URLSearchParams(location.search);
+  if (params.get('annos') === '1') { panel.hidden = false; toggle.setAttribute('aria-expanded', 'true'); setAnnos(true); }
+  if (params.get('pick') && MC.byId(params.get('pick'))) MC.setPick(params.get('pick'), MC.byId(params.get('alt')) ? params.get('alt') : null);
+  if (params.get('quiz') === '1' && MC.quiz) setTimeout(() => MC.quiz.open(), 250);
+  markCurrent();
+})();
+</script>

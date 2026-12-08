@@ -1,0 +1,341 @@
+<style>
+.qz-backdrop{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);overflow-y:auto;opacity:0;transition:opacity .2s ease}
+.qz-backdrop[hidden]{display:none}
+.qz-backdrop.is-in{opacity:1}
+.qz-modal{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:28px 28px 18px;border-radius:var(--r-modal);background:#fff;box-shadow:var(--sh-modal);opacity:0;transform:translateY(10px) scale(.985);transition:transform .22s var(--ease),opacity .2s ease}
+.qz-backdrop.is-in .qz-modal{opacity:1;transform:none}
+.qz-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r-btn);background:none;cursor:pointer;font-size:20px}
+.qz-close:hover{background:var(--c-surface)}
+.qz-head{padding-right:44px}
+.qz-title{margin:4px 0 14px;font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em}
+.qz-progress{height:2px;overflow:hidden;border-radius:2px;background:var(--c-line)}
+.qz-progress-fill{display:block;width:0;height:100%;background:#000;transition:width .3s var(--ease)}
+.qz-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-top:8px}
+.qz-caption{font-size:13px;color:var(--c-text-2)}
+.qz-back{height:36px;padding:0 8px;border:0;background:none;font:500 14px/1 var(--font);cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-line-2);text-underline-offset:3px}
+.qz-back:hover{text-decoration-color:#000}
+.qz-back[hidden]{display:none}
+
+.qz-step{animation:qz-in .25s var(--ease) both}
+@keyframes qz-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qz-q{margin:6px 0 18px;font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.qz-opts{display:grid;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.qz-opt{position:relative;display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border:1.5px solid var(--c-line);border-radius:var(--r-lg);background:#fff;cursor:pointer;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.qz-opt:hover{border-color:#B1B3B3;background:var(--c-paper)}
+.qz-opt-in{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.qz-opt.is-on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.qz-opt.is-focus{outline:2px solid var(--c-match);outline-offset:2px}
+.qz-opt-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--c-surface);font-size:20px}
+.qz-opt-txt{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+.qz-opt-t{font-size:15px;font-weight:600;line-height:1.3}
+.qz-opt-s{font-size:14px;line-height:1.4;color:var(--c-text-2)}
+.qz-opt-dot{position:relative;flex:none;width:20px;height:20px;border:1.5px solid var(--c-line-2);border-radius:50%;transition:border-color .18s ease}
+.qz-opt-dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#000;transform:scale(0);transition:transform .18s var(--ease)}
+.qz-opt.is-on .qz-opt-dot{border-color:#000}
+.qz-opt.is-on .qz-opt-dot::after{transform:scale(1)}
+
+.qz-result{animation:qz-in .25s var(--ease) both}
+.qz-pick{display:flex;align-items:center;gap:16px;margin-top:10px;padding:14px 16px;border:1px solid var(--c-match-line);border-radius:var(--r-lg);background:var(--c-paper)}
+.qz-pick-img{flex:none;width:116px;height:116px;border-radius:var(--r-card);background:#fff}
+.qz-pick-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.qz-pick-name{font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.02em}
+.qz-pick-best{margin-top:4px;font-size:14px;line-height:1.4;color:var(--c-text-2)}
+.qz-why{display:grid;gap:8px;margin-top:18px}
+.qz-why li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.qz-why .icon{flex:none;margin-top:3px;font-size:16px;color:var(--c-match)}
+.qz-why .qz-note{color:var(--c-text-2)}
+.qz-why .qz-note .icon{color:var(--c-text-3)}
+.qz-price{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.qz-price-now{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--c-sale)}
+.qz-price s{font-size:15px;color:var(--c-text-2)}
+.qz-actions{display:grid;gap:10px;margin-top:16px}
+.qz-alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--c-line);font-size:14px;line-height:1.5}
+.qz-alt-label{display:block;margin-bottom:2px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--c-text-3)}
+.qz-alt button{border:0;background:none;padding:0;font:600 14px/1.5 var(--font);color:#000;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-line-2);text-underline-offset:3px}
+.qz-alt button:hover{text-decoration-color:#000}
+.qz-alt button em{font-style:normal;font-weight:400;color:var(--c-text-2)}
+.qz-retest{display:block;margin:10px auto 0;height:36px;padding:0 12px;border:0;background:none;font:500 14px/1 var(--font);cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-line-2);text-underline-offset:3px}
+.qz-retest:hover{text-decoration-color:#000}
+
+@media (min-width:768px){
+  .qz-opts{grid-template-columns:1fr 1fr}
+  .qz-opt:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:639px){
+  .qz-backdrop{padding:0;place-items:end center}
+  .qz-modal{width:100%;max-height:92vh;padding:20px 20px 16px;border-radius:16px 16px 0 0;transform:translateY(100%)}
+  .qz-backdrop.is-in .qz-modal{transform:none}
+  .qz-title{font-size:20px}
+  .qz-q{font-size:20px}
+  .qz-opt{min-height:68px}
+  .qz-pick{align-items:flex-start}
+  .qz-pick-img{width:92px;height:92px}
+  .qz-pick-name{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.qz-backdrop,.qz-modal,.qz-progress-fill,.qz-opt,.qz-opt-dot,.qz-opt-dot::after{transition:none}.qz-step,.qz-result{animation:none}}
+</style>
+
+<div class="qz-backdrop" hidden>
+  <div class="qz-modal" role="dialog" aria-modal="true" aria-labelledby="qz-title">
+    <button class="qz-close" type="button" aria-label="Close"></button>
+    <div class="qz-head">
+      <p class="eyebrow" data-kicker>Help me choose</p>
+      <h2 class="qz-title" id="qz-title" data-title>Three quick questions</h2>
+      <div class="qz-progress" aria-hidden="true"><span class="qz-progress-fill" data-fill></span></div>
+    </div>
+    <div class="qz-body" data-body></div>
+    <div class="qz-meta">
+      <p class="qz-caption" aria-live="polite" data-caption></p>
+      <button class="qz-back" type="button" data-back hidden>Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const MC = window.MC, D = window.MC_DATA, esc = MC.esc;
+  const root = document.querySelector('.qz-backdrop');
+  const modal = root.querySelector('.qz-modal');
+  const body = root.querySelector('[data-body]');
+  const fill = root.querySelector('[data-fill]');
+  const cap = root.querySelector('[data-caption]');
+  const kicker = root.querySelector('[data-kicker]');
+  const title = root.querySelector('[data-title]');
+  const backBtn = root.querySelector('[data-back]');
+  const closeBtn = root.querySelector('.qz-close');
+
+  const QS = [
+    { q: 'What kind of row are you after?', opts: [
+      { t: 'Smooth and quiet', s: 'I row early, late or next to shared walls.', icon: 'volumeOff', w: { quiet: 3 } },
+      { t: 'The feel of a real boat', s: 'A fluid water pull at home.', icon: 'droplet', w: { water: 3 } },
+      { t: 'A hard, responsive push', s: 'Intervals and sweat — resistance that keeps up.', icon: 'bolt', w: { hiit: 3 } },
+      { t: 'Coach-led classes on a screen', s: 'Guided workouts, no phone needed.', icon: 'screen', w: { screen: 3 } },
+      { t: 'The best value', s: 'A solid rower without paying for extras.', icon: 'tag', w: { value: 3 } }
+    ] },
+    { q: 'Where will it live?', opts: [
+      { t: 'A tight spot — I’ll stow it every time', s: 'It has to disappear between sessions.', icon: 'fold', w: { storage: 3 } },
+      { t: 'An apartment with thin walls', s: 'Neighbours and sleeping kids are a factor.', icon: 'home', w: { quiet: 2 } },
+      { t: 'The living room — looks matter', s: 'It should sit nicely next to the sofa.', icon: 'ruler', w: { design: 2 } },
+      { t: 'A dedicated workout space', s: 'It can stay set up all the time.', icon: 'expand', w: {} }
+    ] },
+    { q: 'What would you like to spend?', opts: [
+      { t: 'Under $300', budget: 300, budgetLabel: 'Under $300' },
+      { t: '$300 – $500', budget: 500, budgetLabel: 'Up to $500' },
+      { t: 'Over $500 for the right one', budget: Infinity, budgetLabel: 'Any budget works' }
+    ] }
+  ];
+  const TOTAL = QS.length;
+  let answers = QS.map(() => undefined);
+  let step = 0;
+  let isOpen = false;
+  let lastFocus = null;
+  let lastSig = '';
+  let advanceTimer = null;
+
+  closeBtn.innerHTML = MC.icon('close');
+
+  const needLabel = (id) => { const n = (D.needs || []).find((x) => x.id === id); return n ? n.label : id; };
+  const lowerFirst = (s) => s.replace(/^Best for\s+/i, '').replace(/^[A-Z]/, (c) => c.toLowerCase());
+
+  function compute() {
+    const weights = {};
+    let budget = Infinity;
+    let budgetLabel = '';
+    QS.forEach((q, qi) => {
+      const o = q.opts[answers[qi]];
+      if (!o) return;
+      for (const k in (o.w || {})) weights[k] = (weights[k] || 0) + o.w[k];
+      if (o.budget != null) { budget = o.budget; budgetLabel = o.budgetLabel; }
+    });
+    const ranked = MC.score(weights, budget).slice();
+    const flat = ranked.length > 1 && ranked.every((r) => Math.abs(r.score - ranked[0].score) < 0.01);
+    if (flat) ranked.sort((a, b) => (MC.byId(b.id).reviews || 0) - (MC.byId(a.id).reviews || 0));
+    const pickRow = ranked[0];
+    let altRow = ranked[1] || null;
+    /* If the match is over budget, the alternative is the best model within budget — the option the user can actually afford. */
+    if (pickRow.over && altRow && altRow.over) altRow = ranked.find((r) => !r.over) || altRow;
+    const primary = Object.keys(weights).sort((a, b) => weights[b] - weights[a])[0] || null;
+    return { weights, budget, budgetLabel, primary, pick: MC.byId(pickRow.id), runnerUp: altRow ? MC.byId(altRow.id) : null, flat, pickOver: pickRow.over || 0 };
+  }
+
+  function altReason(c) {
+    const p = c.pick;
+    const a = c.runnerUp;
+    if (!a) return '';
+    const hasBudget = typeof c.budget === 'number' && isFinite(c.budget);
+    const overA = hasBudget && a.price > c.budget ? Math.round(a.price - c.budget) : 0;
+    const strength = c.primary && (a.fit[c.primary] || 0) >= 2 && a.fitNote && a.fitNote[c.primary] ? a.fitNote[c.primary] : '';
+    if (overA) return '$' + overA + ' over your budget' + (strength ? ' · ' + strength : '');
+    if (c.pickOver) return 'in your budget, best for ' + lowerFirst(a.bestFor);
+    if (p.alt && p.alt.id === a.id && p.alt.reason) return p.alt.reason;
+    const diff = Math.round(p.price - a.price);
+    if (diff >= 50) return 'saves you $' + diff;
+    return lowerFirst(a.bestFor);
+  }
+
+  function reasonsFor(c) {
+    const p = c.pick;
+    if (c.flat) {
+      return [['note', 'No strong preference from your answers — this is the most-reviewed model in the lineup' + (p.reviews ? ' (' + p.reviews + ' reviews)' : '') + '.']];
+    }
+    const out = [];
+    const seen = {};
+    QS.forEach((q, qi) => {
+      const o = q.opts[answers[qi]];
+      if (!o || !o.w) return;
+      for (const k in o.w) {
+        if (o.w[k] <= 0 || seen[k] || (p.fit[k] || 0) < 2) continue;
+        seen[k] = true;
+        out.push(['fit', (p.fitNote && p.fitNote[k]) || needLabel(k)]);
+      }
+    });
+    if (!out.length) out.push(['fit', lowerFirst(p.bestFor)]);
+    Object.keys(p.fit || {}).sort((a, b) => (p.fit[b] || 0) - (p.fit[a] || 0)).forEach((k) => {
+      if (out.length >= 3 || seen[k] || (p.fit[k] || 0) < 2 || !p.fitNote || !p.fitNote[k]) return;
+      seen[k] = true;
+      out.push(['fit', p.fitNote[k]]);
+    });
+    const list = out.slice(0, 3);
+    list.push(c.pickOver
+      ? ['note', '$' + Math.round(c.pickOver) + ' over the budget you picked — nothing ' + c.budgetLabel.toLowerCase() + ' matches your answers as well.']
+      : ['fit', c.budgetLabel + ' — fits your budget']);
+    return list;
+  }
+
+  function renderQuestion() {
+    const q = QS[step];
+    const chosen = answers[step];
+    kicker.textContent = 'Help me choose';
+    title.textContent = 'Three quick questions';
+    fill.style.width = (step / TOTAL) * 100 + '%';
+    cap.textContent = 'Question ' + (step + 1) + ' of ' + TOTAL;
+    backBtn.hidden = step === 0;
+    body.innerHTML =
+      '<h3 class="qz-q" id="qz-q' + step + '">' + esc(q.q) + '</h3>' +
+      '<fieldset class="qz-opts" data-qi="' + step + '" aria-labelledby="qz-q' + step + '">' +
+        q.opts.map((o, i) => (
+          '<label class="qz-opt' + (chosen === i ? ' is-on' : '') + '">' +
+            '<input class="qz-opt-in" type="radio" name="qz-q' + step + '" value="' + i + '"' + (chosen === i ? ' checked' : '') + '>' +
+            (o.icon ? '<span class="qz-opt-ic" aria-hidden="true">' + MC.icon(o.icon) + '</span>' : '') +
+            '<span class="qz-opt-txt"><span class="qz-opt-t">' + esc(o.t) + '</span>' + (o.s ? '<span class="qz-opt-s">' + esc(o.s) + '</span>' : '') + '</span>' +
+            '<span class="qz-opt-dot" aria-hidden="true"></span>' +
+          '</label>'
+        )).join('') +
+      '</fieldset>';
+  }
+
+  function renderResult() {
+    const c = compute();
+    const p = c.pick;
+    kicker.textContent = 'Your match';
+    title.textContent = c.flat ? 'Our most popular pick' : 'This is the one for you';
+    fill.style.width = '100%';
+    cap.textContent = 'Based on your ' + TOTAL + ' answers';
+    backBtn.hidden = false;
+    const why = reasonsFor(c).map(([kind, text]) => (
+      '<li class="' + (kind === 'note' ? 'qz-note' : '') + '">' + MC.icon(kind === 'note' ? 'info' : 'check') + '<span>' + esc(text) + '</span></li>'
+    )).join('');
+    body.innerHTML =
+      '<div class="qz-result">' +
+        '<div class="qz-pick">' +
+          '<span class="qz-pick-img"><img src="' + p.img + '" alt="" width="116" height="116"></span>' +
+          '<div><h3 class="qz-pick-name">' + esc(p.name) + '</h3><p class="qz-pick-best">' + esc(p.bestFor) + '</p></div>' +
+        '</div>' +
+        '<ul class="qz-why">' + why + '</ul>' +
+        '<p class="qz-price"><span class="qz-price-now">' + MC.money(p.price) + '</span>' + (p.was > p.price ? '<s>' + MC.money(p.was) + '</s>' : '') + '</p>' +
+        '<div class="qz-actions">' +
+          '<button class="btn btn--primary btn--block" type="button" data-act="see">See it in the lineup</button>' +
+          (c.runnerUp ? '<button class="btn btn--ghost btn--block" type="button" data-act="cmp">Compare side by side</button>' : '') +
+        '</div>' +
+        (c.runnerUp
+          ? '<p class="qz-alt"><span class="qz-alt-label">Also consider</span><button type="button" data-act="alt"><strong>' + esc(c.runnerUp.short) + '</strong> <em>— ' + esc(altReason(c)) + '</em></button></p>'
+          : '') +
+        '<button class="qz-retest" type="button" data-act="retake">Retake quiz</button>' +
+      '</div>';
+  }
+
+  function focusFirst() {
+    const el = body.querySelector('input:checked') || body.querySelector('input') || body.querySelector('button');
+    if (el) el.focus({ preventScroll: true });
+  }
+
+  function render() {
+    if (step < TOTAL) renderQuestion(); else renderResult();
+    modal.scrollTop = 0;
+    focusFirst();
+  }
+
+  function open() {
+    const sig = MC.state.products.map((p) => p.id).join(',');
+    if (sig !== lastSig) { answers = QS.map(() => undefined); lastSig = sig; }
+    const firstEmpty = answers.findIndex((a) => a == null);
+    step = firstEmpty < 0 ? TOTAL : firstEmpty;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    root.hidden = false;
+    void root.offsetWidth;
+    root.classList.add('is-in');
+    MC.lockScroll(true);
+    render();
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    clearTimeout(advanceTimer);
+    root.classList.remove('is-in');
+    MC.lockScroll(false);
+    setTimeout(() => { if (!isOpen) root.hidden = true; }, 200);
+    if (lastFocus && document.contains(lastFocus) && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function finishWith(id, runnerUpId, then) {
+    close();
+    MC.setPick(id, runnerUpId || null);
+    if (then) setTimeout(then, 220);
+  }
+
+  body.addEventListener('change', (e) => {
+    const input = e.target.closest('input[type="radio"]');
+    if (!input) return;
+    const qi = parseInt(input.closest('[data-qi]').getAttribute('data-qi'), 10);
+    answers[qi] = parseInt(input.value, 10);
+    body.querySelectorAll('.qz-opt').forEach((el) => el.classList.toggle('is-on', !!el.querySelector('input:checked')));
+    const at = step;
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(() => { if (isOpen && step === at) { step = Math.min(TOTAL, step + 1); render(); } }, 280);
+  });
+  /* Focus goes to the first option on every step for keyboard users; the visible ring only follows
+     keyboard navigation, so a tap or click doesn't leave option 1 looking pre-selected. */
+  let keyboard = true;
+  document.addEventListener('keydown', (e) => { if (/^(Tab|ArrowDown|ArrowUp|ArrowLeft|ArrowRight|Enter|Space)$/.test(e.key)) keyboard = true; }, true);
+  document.addEventListener('pointerdown', () => { keyboard = false; }, true);
+  body.addEventListener('focusin', (e) => { const l = e.target.closest('.qz-opt'); if (l && keyboard) l.classList.add('is-focus'); });
+  body.addEventListener('focusout', (e) => { const l = e.target.closest('.qz-opt'); if (l) l.classList.remove('is-focus'); });
+  body.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const c = compute();
+    const act = b.getAttribute('data-act');
+    if (act === 'see') finishWith(c.pick.id, c.runnerUp && c.runnerUp.id, () => MC.flashProduct(c.pick.id));
+    else if (act === 'cmp') finishWith(c.pick.id, c.runnerUp && c.runnerUp.id, () => { MC.setCompare([c.pick.id, c.runnerUp.id]); MC.scrollTo('compare'); });
+    else if (act === 'alt') finishWith(c.runnerUp.id, c.pick.id, () => MC.flashProduct(c.runnerUp.id));
+    else if (act === 'retake') { answers = QS.map(() => undefined); step = 0; render(); }
+  });
+  backBtn.addEventListener('click', () => { clearTimeout(advanceTimer); step = step === TOTAL ? TOTAL - 1 : Math.max(0, step - 1); render(); });
+  closeBtn.addEventListener('click', close);
+  root.addEventListener('mousedown', (e) => { if (e.target === root) close(); });
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const items = [...modal.querySelectorAll('button, input, [href]')].filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  MC.quiz = { open, close };
+})();
+</script>
