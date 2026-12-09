@@ -139,8 +139,8 @@ ul,ol{padding:0;list-style:none}
   .sh-jump{display:flex;flex:1;min-width:0;align-items:center;gap:8px}
   .sh-jump-label{font-size:13px;color:var(--c-text-2)}
   .sh-jump-field{position:relative;flex:1;min-width:0}
-  .sh-jump-field select{appearance:none;width:100%;height:44px;padding:0 24px 0 0;border:0;background:transparent;color:var(--c-text);font:600 14px/1.3 var(--font);cursor:pointer}
-  .sh-jump-field .icon{position:absolute;right:4px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .sh-jump-field select{appearance:none;width:100%;height:44px;padding:0 28px 0 0;text-align:right;text-align-last:right;border:0;background:transparent;color:var(--c-text);font:600 14px/1.3 var(--font);cursor:pointer}
+  .sh-jump-field .icon{width:16px;height:16px;position:absolute;right:4px;top:50%;transform:translateY(-50%);pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.sh-nav-link,.sh-icon-btn,.sh-subnav-link,.sh-subnav-link::after{transition:none}}
 </style>
@@ -188,7 +188,7 @@ ul,ol{padding:0;list-style:none}
 .ln-card-media img{position:absolute;left:7%;top:6%;width:86%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s var(--ease)}
 .ln-card:hover .ln-card-media img{transform:scale(1.03)}
 .ln-badges{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:62%}
-.ln-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;line-height:16.5px;background:#F1F1F1;color:#000;white-space:nowrap}
+.ln-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:11px;font-weight:500;line-height:16.5px;border:1px solid var(--c-badge);background:var(--c-white);color:var(--c-badge);white-space:nowrap}
 .ln-badge--save{background:var(--c-badge);color:#fff}
 .ln-match{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);z-index:2;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:12px;font-weight:600;white-space:nowrap;background:var(--c-match-bg);color:var(--c-match);border:1px solid var(--c-match-line)}
 .ln-card.is-pick .ln-match{background:#000;color:#fff;border-color:#000}
@@ -259,16 +259,23 @@ ul,ol{padding:0;list-style:none}
   .ln-chips-label{display:none}
   .ln-grid{margin-top:8px;display:flex;overflow-x:auto;scroll-padding-inline:var(--gutter);scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter) 8px;gap:12px;scrollbar-width:none}
   .ln-grid::-webkit-scrollbar{display:none}
-  .ln-card{flex:0 0 min(88%,380px);align-self:start;scroll-snap-align:start}
+  .ln-card{min-width:0;flex:0 0 min(88%,380px);scroll-snap-align:start}
   .ln-card-media{height:clamp(132px,39vw,194px);aspect-ratio:auto}
-  .ln-card-body{padding:16px 14px 0}
+  .ln-card-body{min-width:0;padding:16px 14px 14px}
+  .ln-why{
+    grid-auto-flow:column;grid-auto-columns:min(72%,200px);gap:8px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+    margin-top:12px;padding:0 0 4px;border:0;scrollbar-width:thin;
+    scrollbar-color:var(--c-line-2) transparent;
+  }
+  .ln-why li{
+    flex-direction:column;gap:6px;padding:10px 12px;scroll-snap-align:start;
+    border-radius:var(--r-card);background:var(--c-paper);overflow-wrap:anywhere;
+    font-size:14px;line-height:1.4;
+  }
+  .ln-why .icon{font-size:20px;margin:0;color:var(--c-ink)}
+  .ln-why li.is-hit{background:var(--c-match-bg)}
   .ln-price{padding-top:8px}
-  .ln-detail{border-top:1px solid var(--c-line);margin-top:10px}
-  .ln-detail summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600;font-size:14px}
-  .ln-detail summary::-webkit-details-marker{display:none}
-  .ln-detail[open] summary .icon{transform:rotate(180deg)}
-  .ln-detail .ln-why{margin:0 0 12px;border:0;padding:0}
-  .ln-detail .ln-alt{margin-bottom:12px}
   .ln-hub-copy{padding:24px 0}
   .ln-hub-title{margin:0 0 12px}
   .ln-hub-link{display:inline-flex;align-items:center;min-height:44px}
@@ -725,6 +732,9 @@ const ICONS = {
   droplet: '<path d="M12 2.8S5.6 9.4 5.6 14a6.4 6.4 0 0 0 12.8 0C18.4 9.4 12 2.8 12 2.8z"/>',
   screen: '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 16.5V21"/>',
   tag: '<path d="M20.6 13.3 13.3 20.6a1.9 1.9 0 0 1-2.7 0L3 13V3h10l7.6 7.6a1.9 1.9 0 0 1 0 2.7z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+  sliders: '<path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+  rails: '<path d="M7 3v18M17 3v18M7 6h10M7 18h10"/>',
+  cast: '<path d="M3 8V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6M3 12a7 7 0 0 1 7 7M3 16a3 3 0 0 1 3 3"/><circle cx="3" cy="19" r=".65" fill="currentColor"/>',
   magnet: '<path d="m6 15-4-4 6.8-6.8a7.8 7.8 0 0 1 11 11L13 22l-4-4 6.4-6.4a2.1 2.1 0 0 0-3-3L6 15"/><path d="m5 8 4 4M12 15l4 4"/>',
   fan: '<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>',
   truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
@@ -767,11 +777,11 @@ const PRODUCTS = [
     bestFor: 'Best for first-timers and small spaces', tier: 'Entry', typeLabel: 'Magnetic', type: 'magnetic',
     price: 249.99, was: 359.99, rating: 5.0, reviews: 3, badges: ['Hot', 'Clearance'],
     bullets: [
-      { text: 'Stores upright in a 1.6 × 2.1 ft spot', needs: ['storage'] },
-      { text: 'Powers itself as you row — no outlet needed', needs: [] },
-      { text: '16 magnetic levels, auto-adjusted in the app', needs: ['quiet'] }
+      { icon: 'fold', text: 'Stores upright in a 1.6 × 2.1 ft spot', needs: ['storage'] },
+      { icon: 'bolt', text: 'Powers itself as you row — no outlet needed', needs: [] },
+      { icon: 'magnet', text: '16 magnetic levels, auto-adjusted in the app', needs: ['quiet'] }
     ],
-    uniq: 'The most affordable way to start rowing at home.',
+    uniqIcon: 'tag', uniq: 'The most affordable way to start rowing at home.',
     tradeoff: 'No built-in screen — classes run on your phone or tablet.',
     alt: { id: 'r7aura', reason: 'if you want a built-in screen' },
     fit: { quiet: 2, storage: 3, water: 0, hiit: 1, screen: 1, value: 3, design: 1 },
@@ -795,11 +805,11 @@ const PRODUCTS = [
     bestFor: 'Best for taller rowers on a budget', tier: 'Extended rail', typeLabel: 'Magnetic', type: 'magnetic',
     price: 269.99, was: 459.99, rating: 0, reviews: 0, badges: [],
     bullets: [
-      { text: '51.2″ rail gives taller users a full stroke', needs: [] },
-      { text: 'Up to 88 lb of silent resistance', needs: ['quiet', 'hiit'] },
-      { text: 'Shift resistance from buttons on the handle', needs: [] }
+      { icon: 'ruler', text: '51.2″ rail gives taller users a full stroke', needs: [] },
+      { icon: 'volumeOff', text: 'Up to 88 lb of silent resistance', needs: ['quiet', 'hiit'] },
+      { icon: 'sliders', text: 'Shift resistance from buttons on the handle', needs: [] }
     ],
-    uniq: 'A 51.2″ rail and handle controls for under $300.',
+    uniqIcon: 'tag', uniq: 'A 51.2″ rail and handle controls for under $300.',
     tradeoff: 'Basic display — classes run on your phone.',
     alt: { id: 'q1s', reason: 'if you need it to store upright' },
     fit: { quiet: 3, storage: 2, water: 0, hiit: 2, screen: 0, value: 3, design: 1 },
@@ -823,11 +833,11 @@ const PRODUCTS = [
     bestFor: 'Best for a budget-friendly water feel', tier: 'Water', typeLabel: 'Water', type: 'water',
     price: 299.99, was: 489.99, rating: 4.5, reviews: 4, badges: ['Clearance'],
     bullets: [
-      { text: 'Natural water resistance that follows your pace', needs: ['water'] },
-      { text: 'Solid wood frame that holds up to 400 lb', needs: [] },
-      { text: 'Folds 180° and rolls away on built-in wheels', needs: ['storage'] }
+      { icon: 'droplet', text: 'Natural water resistance that follows your pace', needs: ['water'] },
+      { icon: 'dumbbell', text: 'Solid wood frame that holds up to 400 lb', needs: [] },
+      { icon: 'fold', text: 'Folds 180° and rolls away on built-in wheels', needs: ['storage'] }
     ],
-    uniq: 'The most affordable way to row on water.',
+    uniqIcon: 'tag', uniq: 'The most affordable way to row on water.',
     tradeoff: 'No magnetic fine-tuning — resistance follows your effort.',
     alt: { id: 'n950', reason: 'if you want 16 magnetic levels too' },
     fit: { quiet: 2, storage: 2, water: 3, hiit: 1, screen: 0, value: 3, design: 3 },
@@ -851,11 +861,11 @@ const PRODUCTS = [
     bestFor: 'Best for a big screen on a smaller budget', tier: 'Smart screen', typeLabel: 'Magnetic', type: 'magnetic',
     price: 309.99, was: 729.99, rating: 0, reviews: 0, badges: [],
     bullets: [
-      { text: '15.6″ rotating display with wireless casting', needs: ['screen'] },
-      { text: 'Dual rails inspired by wooden rowers', needs: [] },
-      { text: 'Folds compact and rolls on built-in wheels', needs: ['storage'] }
+      { icon: 'cast', text: '15.6″ rotating display with wireless casting', needs: ['screen'] },
+      { icon: 'rails', text: 'Dual rails inspired by wooden rowers', needs: [] },
+      { icon: 'fold', text: 'Folds compact and rolls on built-in wheels', needs: ['storage'] }
     ],
-    uniq: 'The most affordable built-in HD screen.',
+    uniqIcon: 'tag', uniq: 'The most affordable built-in HD screen.',
     tradeoff: 'Smaller screen than the R7 Aura, with fewer auto modes.',
     alt: { id: 'r7aura', reason: 'for the bigger 21.5″ screen' },
     fit: { quiet: 2, storage: 2, water: 0, hiit: 1, screen: 3, value: 2, design: 2 },
@@ -879,11 +889,11 @@ const PRODUCTS = [
     bestFor: 'Best for taller rowers who want water', tier: 'Water', typeLabel: 'Water', type: 'water',
     price: 329.99, was: 499.99, rating: 0, reviews: 0, badges: [],
     bullets: [
-      { text: 'Raised rail fits users up to 6′8″', needs: [] },
-      { text: '12-blade tank for a smoother, steadier pull', needs: ['water'] },
-      { text: 'Folds or stores upright in seconds', needs: ['storage'] }
+      { icon: 'ruler', text: 'Raised rail fits users up to 6′8″', needs: [] },
+      { icon: 'droplet', text: '12-blade tank for a smoother, steadier pull', needs: ['water'] },
+      { icon: 'fold', text: 'Folds or stores upright in seconds', needs: ['storage'] }
     ],
-    uniq: 'Fits the tallest users — up to 6′8″.',
+    uniqIcon: 'user', uniq: 'Fits the tallest users — up to 6′8″.',
     tradeoff: 'No magnetic fine-tuning — resistance follows your effort.',
     alt: { id: 'n950', reason: 'if you want 16 magnetic levels too' },
     fit: { quiet: 2, storage: 2, water: 3, hiit: 1, screen: 0, value: 2, design: 3 },
@@ -907,11 +917,11 @@ const PRODUCTS = [
     bestFor: 'Best for training both sides evenly', tier: 'Double-scull', typeLabel: 'Magnetic', type: 'magnetic',
     price: 359.99, was: 529.99, rating: 4.9, reviews: 15, badges: ['Hot'],
     bullets: [
-      { text: '120° double-scull motion opens the chest', needs: [] },
-      { text: 'One-arm and alternating strokes for balance', needs: ['hiit'] },
-      { text: '16 silent levels, up to 80 lb of resistance', needs: ['quiet'] }
+      { icon: 'expand', text: '120° double-scull motion opens the chest', needs: [] },
+      { icon: 'dumbbell', text: 'One-arm and alternating strokes for balance', needs: ['hiit'] },
+      { icon: 'volumeOff', text: '16 silent levels, up to 80 lb of resistance', needs: ['quiet'] }
     ],
-    uniq: 'The only double-scull rower — 26+ workout moves.',
+    uniqIcon: 'rotateCcw', uniq: 'The only double-scull rower — 26+ workout moves.',
     tradeoff: 'A different rowing style — not a classic single-handle stroke.',
     alt: { id: 'r7aura', reason: 'for a classic stroke with a screen' },
     fit: { quiet: 3, storage: 2, water: 0, hiit: 2, screen: 1, value: 1, design: 1 },
@@ -935,11 +945,11 @@ const PRODUCTS = [
     bestFor: 'Best for beginners who want room to grow', tier: 'Self-powered', typeLabel: 'Magnetic', type: 'magnetic',
     price: 359.99, was: 599.99, rating: 5.0, reviews: 3, badges: [],
     bullets: [
-      { text: 'Self-powered — just start rowing', needs: [] },
-      { text: 'Up to 130 lb of resistance', needs: ['hiit'] },
-      { text: 'Adjust from the handle or let the app do it', needs: ['hiit'] }
+      { icon: 'bolt', text: 'Self-powered — just start rowing', needs: [] },
+      { icon: 'dumbbell', text: 'Up to 130 lb of resistance', needs: ['hiit'] },
+      { icon: 'sliders', text: 'Adjust from the handle or let the app do it', needs: ['hiit'] }
     ],
-    uniq: '130 lb of resistance without plugging in.',
+    uniqIcon: 'bolt', uniq: '130 lb of resistance without plugging in.',
     tradeoff: 'LED display only — classes run on your phone.',
     alt: { id: 'r7aura', reason: 'if you want a built-in screen' },
     fit: { quiet: 3, storage: 2, water: 0, hiit: 2, screen: 1, value: 2, design: 1 },
@@ -963,11 +973,11 @@ const PRODUCTS = [
     bestFor: 'Best for the feel of real on-water rowing', tier: 'Water + magnetic', typeLabel: 'Water', type: 'hybrid',
     price: 458.99, was: 819.99, rating: 4.9, reviews: 69, badges: [],
     bullets: [
-      { text: 'Water tank plus 16 magnetic levels', needs: ['water'] },
-      { text: 'Solid oak frame that folds against a wall', needs: ['storage'] },
-      { text: 'MERACHGO console auto-adjusts in classes', needs: ['hiit'] }
+      { icon: 'magnet', text: 'Water tank plus 16 magnetic levels', needs: ['water'] },
+      { icon: 'fold', text: 'Solid oak frame that folds against a wall', needs: ['storage'] },
+      { icon: 'sliders', text: 'MERACHGO console auto-adjusts in classes', needs: ['hiit'] }
     ],
-    uniq: 'The only water rower in this lineup.', uniqElse: 'Water plus 16 magnetic levels, in a solid oak frame.', uniqAloneTypes: ['water', 'hybrid'],
+    uniqIcon: 'droplet', uniq: 'The only water rower in this lineup.', uniqElse: 'Water plus 16 magnetic levels, in a solid oak frame.', uniqAloneTypes: ['water', 'hybrid'],
     tradeoff: 'No big screen — classes run from your phone.',
     alt: { id: 'r7aura', reason: 'if you want classes on a built-in screen' },
     fit: { quiet: 2, storage: 2, water: 3, hiit: 2, screen: 1, value: 1, design: 3 },
@@ -991,11 +1001,11 @@ const PRODUCTS = [
     bestFor: 'Best for coach-led classes on a big screen', tier: 'Smart screen', typeLabel: 'Magnetic', type: 'magnetic',
     price: 499.99, was: 699.99, rating: 5.0, reviews: 1, badges: ['New'],
     bullets: [
-      { text: '21.5″ rotating screen with 1000+ classes', needs: ['screen'] },
-      { text: 'Whisper-quiet belt drive and silent rail', needs: ['quiet'] },
-      { text: 'Up to 130 lb resistance, 3 auto modes', needs: ['hiit'] }
+      { icon: 'screen', text: '21.5″ rotating screen with 1000+ classes', needs: ['screen'] },
+      { icon: 'volumeOff', text: 'Whisper-quiet belt drive and silent rail', needs: ['quiet'] },
+      { icon: 'sliders', text: 'Up to 130 lb resistance, 3 auto modes', needs: ['hiit'] }
     ],
-    uniq: 'The only model with a built-in 21.5″ rotating screen.',
+    uniqIcon: 'rotateCcw', uniq: 'The only model with a built-in 21.5″ rotating screen.',
     tradeoff: 'Premium price — skip it if you will only use your phone.',
     alt: { id: 'q1s', reason: 'to save $250 and use your phone' },
     fit: { quiet: 3, storage: 1, water: 0, hiit: 2, screen: 3, value: 1, design: 2 },
@@ -1019,11 +1029,11 @@ const PRODUCTS = [
     bestFor: 'Best for HIIT and serious training', tier: 'Performance', typeLabel: 'Air', type: 'air',
     price: 559.99, was: 759.99, rating: 4.8, reviews: 31, badges: ['Hot'],
     bullets: [
-      { text: 'Air resistance that rises with every stroke', needs: ['hiit'] },
-      { text: 'Backlit monitor with offline workout log', needs: [] },
-      { text: 'Folds upright to free up floor space', needs: ['storage'] }
+      { icon: 'fan', text: 'Air resistance that rises with every stroke', needs: ['hiit'] },
+      { icon: 'screen', text: 'Backlit monitor with offline workout log', needs: [] },
+      { icon: 'fold', text: 'Folds upright to free up floor space', needs: ['storage'] }
     ],
-    uniq: 'The only air rower in this lineup.', uniqElse: 'Fan-driven air resistance with a backlit performance monitor.', uniqAloneTypes: ['air'],
+    uniqIcon: 'fan', uniq: 'The only air rower in this lineup.', uniqElse: 'Fan-driven air resistance with a backlit performance monitor.', uniqAloneTypes: ['air'],
     tradeoff: 'The fan is the loudest option here.',
     alt: { id: 'r7aura', reason: 'if you need a quieter ride' },
     fit: { quiet: 1, storage: 2, water: 0, hiit: 3, screen: 1, value: 1, design: 1 },
@@ -1047,11 +1057,11 @@ const PRODUCTS = [
     bestFor: 'Best for immersive air training', tier: 'Air + screen', typeLabel: 'Air', type: 'air',
     price: 569.99, was: 859.99, rating: 0, reviews: 0, badges: [],
     bullets: [
-      { text: 'Rotating HD screen with wireless casting', needs: ['screen'] },
-      { text: 'Air resistance up to 110 lb, 10 levels', needs: ['hiit'] },
-      { text: 'Tool-free breakdown for storage', needs: ['storage'] }
+      { icon: 'cast', text: 'Rotating HD screen with wireless casting', needs: ['screen'] },
+      { icon: 'fan', text: 'Air resistance up to 110 lb, 10 levels', needs: ['hiit'] },
+      { icon: 'fold', text: 'Tool-free breakdown for storage', needs: ['storage'] }
     ],
-    uniq: 'Air resistance plus a built-in rotating screen.',
+    uniqIcon: 'screen', uniq: 'Air resistance plus a built-in rotating screen.',
     tradeoff: 'Fan noise and a screen — the most to pay for both.',
     alt: { id: 'r50', reason: 'if you don’t need the screen' },
     fit: { quiet: 1, storage: 2, water: 0, hiit: 3, screen: 3, value: 1, design: 2 },
@@ -1075,11 +1085,11 @@ const PRODUCTS = [
     bestFor: 'Best for HIIT and heavier athletes', tier: 'Dual resistance', typeLabel: 'Air + magnetic', type: 'air',
     price: 799.99, was: 1099.99, rating: 0, reviews: 0, badges: ['New'],
     bullets: [
-      { text: 'Air + magnetic: 45% more peak resistance', needs: ['hiit'] },
-      { text: 'One-piece aluminum rail holds up to 500 lb', needs: [] },
-      { text: 'Self-powered console charges as you row', needs: [] }
+      { icon: 'magnet', text: 'Air + magnetic: 45% more peak resistance', needs: ['hiit'] },
+      { icon: 'rails', text: 'One-piece aluminum rail holds up to 500 lb', needs: [] },
+      { icon: 'bolt', text: 'Self-powered console charges as you row', needs: [] }
     ],
-    uniq: 'The strongest, highest-capacity rower we make.',
+    uniqIcon: 'dumbbell', uniq: 'The strongest, highest-capacity rower we make.',
     tradeoff: 'The biggest spend — more machine than most homes need.',
     alt: { id: 'r50', reason: 'if 350 lb capacity is enough' },
     fit: { quiet: 1, storage: 2, water: 0, hiit: 3, screen: 1, value: 0, design: 2 },
@@ -1457,7 +1467,6 @@ MC.modelCount = START_COUNT;
   const mobile = matchMedia('(max-width:639px)');
   const prev = document.querySelector('.ln-prev'), next = document.querySelector('.ln-next');
   prev.innerHTML = next.innerHTML = MC.icon('arrowRight');
-  const expandedCards = new Set();
   let showAll = false;
   const COLLAPSE_AT = 8;
 
@@ -1496,19 +1505,17 @@ MC.modelCount = START_COUNT;
     const badges = (save ? '<span class="ln-badge ln-badge--save">Save $' + save + '</span>' : '') +
       (p.badges || []).slice(0, save ? 1 : 2).map((b) => '<span class="ln-badge">' + esc(b) + '</span>').join('');
     const why = p.bullets.map((b) => (
-      '<li' + (hit(b.needs) ? ' class="is-hit"' : '') + '>' + MC.icon('check') + '<span>' + esc(b.text) + '</span></li>'
+      '<li' + (hit(b.needs) ? ' class="is-hit"' : '') + '>' + MC.icon(b.icon || 'check') + '<span>' + esc(b.text) + '</span></li>'
     )).join('');
     const aloneOk = !p.uniqAloneTypes || !MC.state.products.some((o) => o.id !== p.id && p.uniqAloneTypes.indexOf(o.type) >= 0);
     const uniqText = p.uniq ? (aloneOk ? p.uniq : (p.uniqElse || '')) : '';
-    const uniq = uniqText ? '<li class="ln-uniq' + (cheapest && needs.has('value') ? ' is-hit' : '') + '">' + MC.icon('bolt') + '<span>' + esc(uniqText) + '</span></li>' : '';
+    const uniq = uniqText ? '<li class="ln-uniq' + (cheapest && needs.has('value') ? ' is-hit' : '') + '">' + MC.icon(p.uniqIcon || 'sparkles') + '<span>' + esc(uniqText) + '</span></li>' : '';
     const alt = p.alt && MC.byId(p.alt.id) && p.alt.id !== p.id
       ? '<p class="ln-alt">Not quite? <button type="button" data-goto="' + p.alt.id + '"><b>' + esc(MC.byId(p.alt.id).short) + '</b> <em>' + esc(p.alt.reason) + '</em></button></p>'
       : '';
     const on = s.compare.indexOf(p.id) >= 0;
-    const highlights = '<ul class="ln-why">' + why + uniq + '</ul>';
-    const details = mobile.matches
-      ? '<details class="ln-detail"' + (expandedCards.has(p.id) ? ' open' : '') + '><summary>Model details' + MC.icon('chevronDown') + '</summary>' + highlights + alt + '</details>'
-      : alt;
+    const highlights = '<ul class="ln-why" aria-label="' + esc(p.short) + ' highlights"' +
+      (mobile.matches ? ' tabindex="0"' : '') + '>' + why + uniq + '</ul>';
     return (
       '<article class="ln-card ' + cardState(p) + '" id="card-' + p.id + '" data-id="' + p.id + '">' +
         '<a class="ln-card-media" href="' + p.url + '" tabindex="-1" aria-hidden="true">' +
@@ -1519,12 +1526,12 @@ MC.modelCount = START_COUNT;
           '<h3 class="ln-best"><a href="' + p.url + '">' + esc(p.bestFor) + '</a></h3>' +
           '<p class="ln-name">' + esc(p.name) + '</p>' +
           (p.reviews ? '<p class="ln-rating">' + stars(p.rating) + '<span>' + p.rating.toFixed(1) + ' (' + p.reviews + ')</span></p>' : '<p class="ln-rating"></p>') +
-          (mobile.matches ? '' : highlights) +
+          highlights + alt +
           '<p class="ln-price"><span class="ln-price-now">' + MC.money(p.price) + '</span>' + (save ? '<s>' + MC.money(p.was) + '</s>' : '') + '</p>' +
           '<div class="ln-cta">' +
             '<a class="btn btn--primary" href="' + p.url + '">Add to cart</a>' +
             '<button class="ln-cmp" type="button" data-compare="' + p.id + '" aria-pressed="' + on + '" aria-label="Compare ' + esc(p.short) + '" title="Compare">' + MC.icon('compare') + '</button>' +
-          '</div>' + details +
+          '</div>' +
         '</div>' +
       '</article>'
     );
@@ -1536,7 +1543,15 @@ MC.modelCount = START_COUNT;
     const cheapest = all.length ? all.reduce((a, b) => (b.price < a.price ? b : a)) : null;
     grid.dataset.cols = String(Math.min(4, Math.max(2, all.length)));
     grid.classList.toggle('is-collapsed', list.length < all.length);
+    const offsets = new Map();
+    for (const track of grid.querySelectorAll('.ln-why')) {
+      if (track.scrollLeft) offsets.set(track.closest('.ln-card').dataset.id, track.scrollLeft);
+    }
     grid.innerHTML = list.map((p) => card(p, cheapest && p.id === cheapest.id)).join('');
+    for (const cardEl of grid.children) {
+      const offset = offsets.get(cardEl.dataset.id);
+      if (offset) cardEl.querySelector('.ln-why').scrollLeft = offset;
+    }
     if (countEl) countEl.textContent = all.length;
     requestAnimationFrame(syncPaging);
     if (moreBox) {
@@ -1608,11 +1623,6 @@ MC.modelCount = START_COUNT;
   prev.addEventListener('click', () => pageBy(-1));
   next.addEventListener('click', () => pageBy(1));
   grid.addEventListener('scroll', syncPaging, {passive:true});
-  grid.addEventListener('toggle', e => {
-    if (!e.target.matches('.ln-detail')) return;
-    const id = e.target.closest('.ln-card').dataset.id;
-    if (e.target.open) expandedCards.add(id); else expandedCards.delete(id);
-  }, true);
   window.addEventListener('resize', syncPaging);
   mobile.addEventListener('change', renderCards);
   MC.on('reveal-card', e => {

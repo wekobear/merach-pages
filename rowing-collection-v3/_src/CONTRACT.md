@@ -176,8 +176,8 @@ MC_DATA = {
   rating: 5.0, reviews: 3,                     // numbers; reviews may be 0
   badges: ['Clearance', 'Hot'],
   img: 'https://…/x.webp',                     // 760×760 product photo on a PURE WHITE background
-  bullets: [ { text:'Self-powered — no outlet needed', needs:['storage','value'] }, … ],   // exactly 3
-  uniq: 'Lowest price in the lineup, and it tucks away in a 1.6 × 2.1 ft spot.',
+  bullets: [ { icon:'bolt', text:'Self-powered — no outlet needed', needs:['storage','value'] }, … ],   // exactly 3
+  uniqIcon: 'tag', uniq: 'Lowest price in the lineup, and it tucks away in a 1.6 × 2.1 ft spot.',
   tradeoff: 'No built-in screen — classes run on your phone or tablet.',
   alt: { id:'r50', reason:'for a bigger challenge' },
   fit:     { quiet:2, storage:3, water:0, hiit:1, screen:1, value:3 },   // 0–3 per need
