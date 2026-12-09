@@ -10,7 +10,8 @@
 .ft-contact a{color:#fff;text-decoration:none}
 .ft-contact a:hover{text-decoration:underline;text-underline-offset:3px}
 .ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ft-col h2{margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#A1A1AA}
+.ft-col summary{list-style:none;cursor:pointer;margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#A1A1AA}
+.ft-col summary::-webkit-details-marker{display:none}
 .ft-col li{margin-bottom:8px}
 .ft-col a{font-size:14px;color:#E4E4E7;text-decoration:none}
 .ft-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
@@ -19,7 +20,20 @@
 .ft-social a{font-size:13px;color:#D4D4D8;text-decoration:none}
 .ft-social a:hover{color:#fff}
 @media (max-width:1023px){.ft-top{grid-template-columns:1fr;gap:36px}}
-@media (max-width:639px){.ft{padding:48px 0 24px}.ft-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){
+  .ft{padding:28px 0 max(52px,env(safe-area-inset-bottom))}
+  .ft-top{gap:16px;padding-bottom:16px}
+  .ft-cols{display:block}
+  .ft-col{border-top:1px solid #38383b}
+  .ft-col summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0;color:#fff}
+  .ft-col summary::after{content:"";width:8px;height:8px;margin-right:3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+  .ft-col[open] summary::after{transform:rotate(225deg)}
+  .ft-col ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ft-col li{margin:0}
+  .ft-col a,.ft-social a{display:inline-flex;align-items:center;min-height:44px}
+  .ft-bottom{display:grid;gap:4px;padding-top:12px}
+}
+@media (min-width:640px){.ft-col summary::after{content:"▾";margin-left:6px}.ft-col[open] summary::after{content:"▴"}}
 </style>
 
 <footer class="ft">
@@ -36,8 +50,8 @@
         </p>
       </div>
       <div class="ft-cols">
-        <div class="ft-col">
-          <h2>Support</h2>
+        <details class="ft-col" open>
+          <summary>Support</summary>
           <ul>
             <li><a href="https://merachfit.com/policies/shipping-policy">Shipping</a></li>
             <li><a href="https://merachfit.com/policies/refund-policy">Return &amp; Refund</a></li>
@@ -45,9 +59,9 @@
             <li><a href="https://merachfit.com/pages/assembly-guides">Assembly Guides</a></li>
             <li><a href="https://merachfit.com/apps/track123">Track your order</a></li>
           </ul>
-        </div>
-        <div class="ft-col">
-          <h2>Service</h2>
+        </details>
+        <details class="ft-col" open>
+          <summary>Service</summary>
           <ul>
             <li><a href="https://merachfit.com/pages/contact-us">Contact us</a></li>
             <li><a href="https://merachfit.com/pages/faqs">FAQ</a></li>
@@ -55,16 +69,16 @@
             <li><a href="https://merachfit.com/pages/affiliate-program">Affiliate Program</a></li>
             <li><a href="https://merachfit.com/pages/merach-reviews">Review</a></li>
           </ul>
-        </div>
-        <div class="ft-col">
-          <h2>Policy</h2>
+        </details>
+        <details class="ft-col" open>
+          <summary>Policy</summary>
           <ul>
             <li><a href="https://merachfit.com/pages/privacy-policy">Privacy Policy</a></li>
             <li><a href="https://merachfit.com/policies/terms-of-service">Terms of Service</a></li>
             <li><a href="https://merachfit.com/pages/accessibility">Accessibility</a></li>
             <li><a href="https://merachfit.com/pages/cookies">Cookie Settings</a></li>
           </ul>
-        </div>
+        </details>
       </div>
     </div>
     <div class="ft-bottom">
@@ -78,3 +92,15 @@
     </div>
   </div>
 </footer>
+
+
+<script>
+(() => {
+  const phone = matchMedia('(max-width:639px)');
+  function setFooterLayout() {
+    document.querySelectorAll('.ft-col').forEach(group => { group.open = !phone.matches; });
+  }
+  phone.addEventListener('change', setFooterLayout);
+  setFooterLayout();
+})();
+</script>

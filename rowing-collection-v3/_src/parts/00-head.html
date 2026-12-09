@@ -38,11 +38,10 @@ ul,ol{padding:0;list-style:none}
 ::selection{background:var(--c-match-bg);color:var(--c-match)}
 
 .wrap{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
-.sec{padding:88px 0;position:relative}
+.sec{padding:56px 0;position:relative}
 .sec--paper{background:var(--c-paper)}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-text-2)}
-.sec-head{max-width:760px;margin:0 0 40px}
-.sec-head h2{margin:10px 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.sec-head{max-width:760px;margin:0 0 28px}
+.sec-head h2{margin:0 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
 .sec-head p{font-size:17px;line-height:1.55;color:var(--c-text-2)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--r-btn);font:500 15px/1 var(--font);letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
@@ -61,8 +60,8 @@ ul,ol{padding:0;list-style:none}
 .todo{text-decoration:underline dotted var(--c-text-3);text-underline-offset:3px;cursor:help}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-@media (max-width:1023px){.sec{padding:56px 0}}
-@media (max-width:639px){.sec{padding:48px 0}.sec-head{margin-bottom:28px}.sec-head p{font-size:16px}}
+@media (max-width:1023px){:root{--gutter:clamp(20px,4vw,40px)}.sec{padding:40px 0}}
+@media (max-width:639px){:root{--gutter:16px;--subnav-h:48px}.sec{padding:28px 0}.sec-head{margin-bottom:16px}.sec-head h2{margin:0 0 8px}.sec-head p{font-size:15px;line-height:1.45}}
 </style>
 <!--@@STYLES@@-->
 <script>
@@ -503,7 +502,7 @@ window.MC_DATA = {
   },
   notes: [
     { n: 1, title: '首屏分流', body: '主按钮进问卷（不知道怎么选的人），次按钮直达对比表（想看参数的人）。SKU 少时首屏不需要筛选器，目标是让流量在 10 秒内选对自己的路径。' },
-    { n: 2, title: '吸顶导航', body: '页面变长了，问卷和对比入口要在任何滚动位置都一键可达。' },
+    { n: 2, title: '吸顶导航', body: '滚动时可以从吸顶导航跳到产品、对比和常见问题等章节。' },
     { n: 3, title: '产品区：替代筛选器', body: '每款只讲三件事：适合谁（Best for）、为什么（3 条利益点）、不合适时换谁（Not quite 互链），产品线因此变成一张决策树。上方标签按「用户需求」而不是参数分流，点一下就标出匹配机型——承接长尾词流量（quiet rower / rower with screen）。' },
     { n: 4, title: '决策中转带', body: '看完卡片还没决定的人，在这里再给一次问卷入口；同时链到品牌已有的 Rower Buyer’s Guide。' },
     { n: 5, title: '对比表', body: '只显示差异，相同项收进底部标签；表头吸顶、列可勾选；只选 2 台时自动出现「二选一结论」。给分析型用户。' },
@@ -601,10 +600,12 @@ function offsetTop(el) { return el.getBoundingClientRect().top + (window.pageYOf
 function scrollTo(target) {
   const el = typeof target === 'string' ? document.getElementById(target) : target;
   if (!el || !el.getBoundingClientRect) return;
-  const y = offsetTop(el) - 56 - 12;
-  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  const nav = document.querySelector('.sh-subnav');
+  const y = offsetTop(el) - (nav ? nav.offsetHeight : 0) - 8;
+  window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 function flashProduct(id) {
+  emit('reveal-card', { id });
   const el = document.getElementById('card-' + id);
   if (!el) return;
   scrollTo(el);

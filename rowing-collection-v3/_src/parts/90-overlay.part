@@ -50,17 +50,19 @@ body.annos .sh-subnav-in{padding-left:40px}
 .rb-bar .an-badge{left:auto;top:-36px;right:12px}
 .pp-short{display:none}
 @media (max-width:639px){
-  .pp{left:auto;right:12px;bottom:12px}
+  .pp{left:auto;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
   .pp-panel{left:auto;right:0}
-  .pp-toggle{height:34px;padding:0 12px}
+  .pp-toggle{height:44px;padding:0 12px}
   .pp-full{display:none}
   .pp-short{display:inline}
+  .rb-bar{padding-bottom:env(safe-area-inset-bottom)}
+  .rb-close,.rb-actions .btn{min-width:44px;min-height:44px}
   .rb-in{min-height:64px;gap:10px}
   .rb-thumb{width:44px;height:44px}
   .rb-tag{display:none}
   .rb-name{font-size:14px;white-space:nowrap}
   .rb-retest{display:none}
-  body.has-reco .pp{bottom:80px}
+  body.has-reco .pp{bottom:calc(74px + env(safe-area-inset-bottom))}
   .sh-subnav .an-badge{display:none}
   body.annos .sh-subnav-in{padding-left:0}
 }

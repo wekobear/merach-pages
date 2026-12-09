@@ -80,10 +80,11 @@ by the lead and is guaranteed to exist before your script runs.
 --ease:cubic-bezier(.22,1,.36,1);
 ```
 
+Start each section, card and dialog with its main heading. Keep supporting text below it.
+
 ### Type scale (Inter)
 | role | size / weight |
 |---|---|
-| eyebrow | 12px / 600 / uppercase / letter-spacing .09em / `--c-text-2` |
 | H2 | `clamp(26px, 2.6vw, 36px)` / 700 / lh 1.12 / letter-spacing -.025em |
 | lead paragraph | 17px / 400 / lh 1.55 / `--c-text-2` |
 | card title | 19px / 650 / lh 1.25 / letter-spacing -.02em |
@@ -114,7 +115,6 @@ by the lead and is guaranteed to exist before your script runs.
 .wrap            width:min(var(--max), 100% - 2*var(--gutter)); margin-inline:auto
 .sec             section padding; position:relative
 .sec--paper      background:var(--c-paper)
-.eyebrow         eyebrow text
 .sec-head        max-width:760px; margin:0 0 40px
 .sec-head h2     H2 style, margin:10px 0 12px
 .sec-head p      lead paragraph
@@ -170,7 +170,7 @@ MC_DATA = {
   name: 'Q1S Self-Powered Auto Magnetic Rower',
   short: 'Q1S',                                // short name for tables / chips / verdicts
   bestFor: 'Best for first-timers and small spaces',
-  tier: 'Entry', typeLabel: 'Magnetic',        // eyebrow: "Entry · Magnetic"
+  tier: 'Entry', typeLabel: 'Magnetic',
   type: 'magnetic',                            // 'magnetic' | 'air' | 'water' | 'hybrid'
   price: 249.99, was: 359.99,                  // numbers
   rating: 5.0, reviews: 3,                     // numbers; reviews may be 0

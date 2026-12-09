@@ -38,11 +38,10 @@ ul,ol{padding:0;list-style:none}
 ::selection{background:var(--c-match-bg);color:var(--c-match)}
 
 .wrap{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
-.sec{padding:88px 0;position:relative}
+.sec{padding:56px 0;position:relative}
 .sec--paper{background:var(--c-paper)}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-text-2)}
-.sec-head{max-width:760px;margin:0 0 40px}
-.sec-head h2{margin:10px 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.sec-head{max-width:760px;margin:0 0 28px}
+.sec-head h2{margin:0 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
 .sec-head p{font-size:17px;line-height:1.55;color:var(--c-text-2)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--r-btn);font:500 15px/1 var(--font);letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
@@ -61,8 +60,8 @@ ul,ol{padding:0;list-style:none}
 .todo{text-decoration:underline dotted var(--c-text-3);text-underline-offset:3px;cursor:help}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-@media (max-width:1023px){.sec{padding:56px 0}}
-@media (max-width:639px){.sec{padding:48px 0}.sec-head{margin-bottom:28px}.sec-head p{font-size:16px}}
+@media (max-width:1023px){:root{--gutter:clamp(20px,4vw,40px)}.sec{padding:40px 0}}
+@media (max-width:639px){:root{--gutter:16px;--subnav-h:48px}.sec{padding:28px 0}.sec-head{margin-bottom:16px}.sec-head h2{margin:0 0 8px}.sec-head p{font-size:15px;line-height:1.45}}
 </style>
 <style>
 .sh-ann{background:#000;color:#fff;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;letter-spacing:.01em;text-align:center}
@@ -91,24 +90,12 @@ ul,ol{padding:0;list-style:none}
 .sh-burger{display:none}
 
 .sh-hero{background:var(--c-paper);position:relative;border-bottom:1px solid var(--c-line)}
-.sh-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);row-gap:28px;align-items:center;padding:48px 0}
-.sh-hero h1{font-size:clamp(38px,4.5vw,62px);line-height:1.01;letter-spacing:-.038em;font-weight:700;margin:14px 0 18px;text-wrap:balance}
+.sh-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);row-gap:28px;align-items:center;padding:36px 0}
+.sh-hero h1{font-size:clamp(38px,4.5vw,62px);line-height:1.01;letter-spacing:-.038em;font-weight:700;margin:0 0 18px;text-wrap:balance}
 .sh-hero-lead{font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:var(--c-text-2);max-width:44ch}
 .sh-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .sh-hero-media{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/2.75;background:#DDD}
 .sh-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
-
-.sh-lineup{grid-column:1/-1;display:flex;align-items:stretch;min-width:0;margin-top:8px;border-top:1px solid var(--c-line-2)}
-.sh-lineup-label{display:flex;align-items:center;flex:none;padding:0 20px 0 0;margin-right:4px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-text-2)}
-.sh-lineup-scroll{display:flex;align-items:stretch;min-width:0;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
-.sh-lineup-scroll::-webkit-scrollbar{display:none}
-.sh-lineup-item{display:flex;flex:1 0 auto;align-items:center;gap:12px;padding:8px 20px 8px 16px;border:0;border-left:1px solid var(--c-line-2);background:transparent;cursor:pointer;text-align:left;transition:background .2s ease}
-.sh-lineup-item:hover{background:#fff}
-.sh-lineup-item.is-pick .sh-lineup-name::after{content:"Your match";margin-left:8px;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c-match);background:var(--c-match-bg);padding:3px 6px;border-radius:3px;vertical-align:1px}
-.sh-lineup-thumb{width:56px;height:56px;flex:none;background:#fff;border-radius:4px}
-.sh-lineup-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.sh-lineup-name{display:block;font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
-.sh-lineup-price{display:block;font-size:13px;line-height:1.3;color:var(--c-text-2);white-space:nowrap}
 
 .sh-subnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--c-line)}
 .sh-subnav-in{height:var(--subnav-h);display:flex;align-items:center;gap:2px}
@@ -119,35 +106,43 @@ ul,ol{padding:0;list-style:none}
 .sh-subnav-link.is-active::after{transform:scaleX(1)}
 .sh-subnav-links{display:flex;align-items:stretch;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
 .sh-subnav-links::-webkit-scrollbar{display:none}
-.sh-subnav-quiz{flex:none;margin-left:12px}
-.sh-subnav-quiz .icon{font-size:16px}
-.sh-subnav-short{display:none}
+.sh-jump{display:none}
 
 @media (max-width:1279px){.sh-nav{gap:20px}.sh-header-in{gap:20px}}
-@media (max-width:1023px){
+@media (max-width:1199px){
+  .sh-header-in{justify-content:space-between}
   .sh-nav{display:none}
+  .sh-header.is-open .sh-nav{display:grid;position:absolute;top:100%;inset-inline:0;background:var(--c-white);padding:8px var(--gutter) 16px;gap:0;border-block:1px solid var(--c-line);z-index:1}
+  .sh-header.is-open .sh-nav-link{min-height:44px;justify-self:start}
+  .sh-header.is-open{z-index:51}
   .sh-burger{display:inline-grid}
   .sh-header-in{height:64px}
-  .sh-hero-grid{grid-template-columns:1fr;padding:40px 0;gap:28px}
-  .sh-hero h1{font-size:clamp(36px,7.2vw,52px)}
-  .sh-hero-media{aspect-ratio:16/10}
+}
+@media (max-width:1023px){
+  .sh-hero-grid{gap:24px;padding:28px 0}
+  .sh-hero h1{font-size:clamp(32px,4.6vw,46px)}
+  .sh-hero-media{aspect-ratio:4/3}
 }
 @media (max-width:639px){
   .sh-ann{height:40px;font-size:12px}
   .sh-hide-s{display:none}
-  .sh-lineup-label{display:none}
-  .sh-lineup{margin-inline:calc(var(--gutter) * -1);border-top:0}
-  .sh-lineup-item{flex:0 0 auto;padding:8px 16px 8px 12px;gap:10px}
-  .sh-lineup-thumb{width:48px;height:48px}
-  .sh-lineup-item:first-child{border-left:0}
+  .sh-header-in{height:56px;gap:8px}
+  .sh-logo svg{height:clamp(14px,4vw,18px)}
+  .sh-hero-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0}
+  .sh-hero h1{margin:0 0 10px;font-size:clamp(30px,8vw,40px);line-height:1.04}
+  .sh-hero-lead{font-size:15px;line-height:1.45}
+  .sh-hero-media{aspect-ratio:2.4;max-height:200px}
   .sh-subnav-link{padding:0 12px;font-size:13px}
-  .sh-subnav-quiz{margin-left:4px;padding:0 14px}
-  .sh-subnav-short{display:inline}
-  .sh-subnav-full{display:none}
-  .sh-hero-cta{flex-direction:column;align-items:stretch}
-  .sh-hero-cta .btn{width:100%}
+  .sh-hero-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .sh-hero-cta .btn{padding:0 6px;height:44px;font-size:14px}
+  .sh-subnav-links{display:none}
+  .sh-jump{display:flex;flex:1;min-width:0;align-items:center;gap:8px}
+  .sh-jump-label{font-size:13px;color:var(--c-text-2)}
+  .sh-jump-field{position:relative;flex:1;min-width:0}
+  .sh-jump-field select{appearance:none;width:100%;height:44px;padding:0 24px 0 0;border:0;background:transparent;color:var(--c-text);font:600 14px/1.3 var(--font);cursor:pointer}
+  .sh-jump-field .icon{position:absolute;right:4px;top:50%;transform:translateY(-50%);pointer-events:none}
 }
-@media (prefers-reduced-motion:reduce){.sh-nav-link,.sh-icon-btn,.sh-subnav-link,.sh-subnav-link::after,.sh-lineup-item{transition:none}}
+@media (prefers-reduced-motion:reduce){.sh-nav-link,.sh-icon-btn,.sh-subnav-link,.sh-subnav-link::after{transition:none}}
 </style>
 <style>
 .ln-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
@@ -171,6 +166,7 @@ ul,ol{padding:0;list-style:none}
 .ln-clear{margin-left:auto;height:36px;padding:0 10px;border:0;background:none;font:500 14px/1 var(--font);color:var(--c-text-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ln-clear:hover{color:#000}
 
+.ln-paging{display:none}
 .ln-grid{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .ln-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ln-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -198,8 +194,7 @@ ul,ol{padding:0;list-style:none}
 .ln-card.is-pick .ln-match{background:#000;color:#fff;border-color:#000}
 
 .ln-card-body{display:flex;flex-direction:column;flex:1;padding:26px 18px 18px}
-.ln-tier{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--c-text-2)}
-.ln-best{margin:8px 0 4px;font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.ln-best{margin:0 0 4px;font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .ln-best a{color:inherit;text-decoration:none}
 .ln-best a:hover{text-decoration:underline;text-underline-offset:3px}
 .ln-name{font-size:14px;line-height:1.4;color:var(--c-text-2)}
@@ -234,8 +229,7 @@ ul,ol{padding:0;list-style:none}
 .ln-hub{position:relative;background:#0B0B0C;color:#fff;overflow:hidden}
 .ln-hub-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch;gap:40px}
 .ln-hub-copy{padding:60px 0}
-.ln-hub-kicker{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-brand)}
-.ln-hub-title{max-width:22ch;margin:12px 0 26px;font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.ln-hub-title{max-width:22ch;margin:0 0 26px;font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .ln-hub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .ln-hub-link{font-size:14px;color:#D4D4D8;text-decoration:none;border-bottom:1px solid #52525B;padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
 .ln-hub-link:hover{color:#fff;border-color:#fff}
@@ -252,14 +246,34 @@ ul,ol{padding:0;list-style:none}
   .ln-hub-copy{padding:44px 0}
 }
 @media (max-width:639px){
-  .ln-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .ln-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+  .ln-top .sec-head{grid-column:1/-1}
+  .ln-count{padding:0;align-self:center}
+  .ln-paging{display:flex;gap:4px}
+  .ln-paging button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--c-line-2);border-radius:50%;background:white;cursor:pointer}
+  .ln-paging button:disabled{color:var(--c-text-3);border-color:var(--c-line)}
+  .ln-prev .icon{transform:rotate(180deg)}
+  .ln-chip{height:44px}
+  .ln-chips{margin-top:6px;padding-block:6px;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scrollbar-width:none}
   .ln-chips::-webkit-scrollbar{display:none}
   .ln-chips-label{display:none}
-  .ln-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter) 8px;gap:12px;scrollbar-width:none}
+  .ln-grid{margin-top:8px;display:flex;overflow-x:auto;scroll-padding-inline:var(--gutter);scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter) 8px;gap:12px;scrollbar-width:none}
   .ln-grid::-webkit-scrollbar{display:none}
-  .ln-card{flex:0 0 84%;scroll-snap-align:start}
-  .ln-card-media{aspect-ratio:1/.78}
-  .ln-card-body{padding:26px 16px 16px}
+  .ln-card{flex:0 0 min(88%,380px);align-self:start;scroll-snap-align:start}
+  .ln-card-media{height:clamp(132px,39vw,194px);aspect-ratio:auto}
+  .ln-card-body{padding:16px 14px 0}
+  .ln-price{padding-top:8px}
+  .ln-detail{border-top:1px solid var(--c-line);margin-top:10px}
+  .ln-detail summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600;font-size:14px}
+  .ln-detail summary::-webkit-details-marker{display:none}
+  .ln-detail[open] summary .icon{transform:rotate(180deg)}
+  .ln-detail .ln-why{margin:0 0 12px;border:0;padding:0}
+  .ln-detail .ln-alt{margin-bottom:12px}
+  .ln-hub-copy{padding:24px 0}
+  .ln-hub-title{margin:0 0 12px}
+  .ln-hub-link{display:inline-flex;align-items:center;min-height:44px}
+  .ln-hub-actions{gap:4px 16px}
+
 }
 @media (prefers-reduced-motion:reduce){.ln-card,.ln-card-media img,.ln-chip,.ln-cmp{transition:none}.ln-card.ln-flash{animation:none}}
 </style>
@@ -272,7 +286,7 @@ ul,ol{padding:0;list-style:none}
 .qz-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r-btn);background:none;cursor:pointer;font-size:20px}
 .qz-close:hover{background:var(--c-surface)}
 .qz-head{padding-right:44px}
-.qz-title{margin:4px 0 14px;font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em}
+.qz-title{margin:0 0 14px;font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em}
 .qz-progress{height:2px;overflow:hidden;border-radius:2px;background:var(--c-line)}
 .qz-progress-fill{display:block;width:0;height:100%;background:#000;transition:width .3s var(--ease)}
 .qz-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-top:8px}
@@ -417,7 +431,10 @@ ul,ol{padding:0;list-style:none}
 .cp-table[data-hover="3"] tbody td:nth-child(4),
 .cp-table[data-hover="4"] tbody td:nth-child(5){background:var(--c-surface)}
 
-.cp-same{margin-top:22px}
+.cp-table.is-compact .cp-extra{display:none}
+.cp-disclosure{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;margin:12px auto 0;background:var(--c-white);border:1px solid var(--c-line-2);border-radius:var(--r-btn);font:600 14px/1.3 var(--font);cursor:pointer}
+.cp-disclosure[aria-expanded="true"] .icon{transform:rotate(180deg)}
+.cp-same{margin-top:16px}
 .cp-same-title{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-2)}
 .cp-same-chips{display:flex;flex-wrap:wrap;gap:8px}
 .cp-same-chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--c-surface);font-size:14px;color:var(--c-text)}
@@ -431,7 +448,24 @@ ul,ol{padding:0;list-style:none}
   .cp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 @media (max-width:639px){
+  .cp-picker{display:block;margin-bottom:14px}
+  .cp-picker-label{display:block;margin-bottom:6px}
+  .cp-picker-row{mask-image:none;-webkit-mask-image:none}
   .cp-chip{height:44px}
+  .cp-scroll{margin-inline:calc(-1 * var(--gutter));padding-right:var(--gutter)}
+  .cp-table thead th{padding:8px 6px}
+  .cp-table thead th:not(.cp-corner){width:clamp(104px,32vw,152px)}
+  .cp-table .cp-corner,.cp-table .cp-rowh{width:clamp(88px,25vw,108px)}
+  .cp-table .cp-names td,.cp-table .cp-names th{padding:7px 6px}
+  .cp-table tbody td,.cp-table .cp-rowh{padding:8px}
+  .cp-table .cp-h-img{width:56px;height:56px;margin-bottom:4px}
+  .cp-table .cp-h-price{font-size:17px;gap:2px 4px;margin-bottom:6px}
+  .cp-h-was{font-size:12px}
+  .cp-h-cart{height:44px;padding-inline:4px;font-size:13px}
+  .cp-h-best{display:none}
+  .cp-same-chip{height:auto;min-height:28px;white-space:normal;font-size:13px}
+  .cp-val{font-size:14px}
+  .cp-disclosure{width:100%}
   .cp-verdict{padding:16px}
   .cp-verdict-grid{gap:12px}
   .cp-verdict-t{font-size:13px}
@@ -452,11 +486,17 @@ ul,ol{padding:0;list-style:none}
 <style>
 /* ct: content sections — types / included / faq / explore */
 .ct-type-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.ct-type { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); padding:28px 24px; display:flex; flex-direction:column; }
+.ct-type { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); padding:20px; display:block; }
 .ct-type-ico { width:44px; height:44px; border-radius:50%; background:var(--c-surface); display:flex; align-items:center; justify-content:center; flex:none; }
 .ct-type-ico .icon { width:22px; height:22px; }
-.ct-type-title { font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; margin:16px 0 2px; }
-.ct-type-tag { font-size:15px; font-weight:600; margin:0; }
+.ct-type-summary { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; list-style:none; }
+.ct-type-summary::-webkit-details-marker { display:none; }
+.ct-type-heading { min-width:0; flex:1; }
+.ct-type-heading > span { display:block; }
+.ct-toggle-icon { display:inline-flex; color:var(--c-text-2); }
+.ct-type[open] .ct-toggle-icon { transform:rotate(180deg); }
+.ct-type-title { font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; margin:0 0 2px; }
+.ct-type-tag { font-size:14px; font-weight:500; color:var(--c-text-2); margin:0; }
 .ct-type-body { font-size:14px; line-height:1.55; color:var(--c-text-2); margin:10px 0 0; }
 .ct-noise { display:flex; align-items:center; gap:10px; margin-top:16px; padding:12px 0; border-top:1px solid var(--c-line); }
 .ct-dots { display:inline-flex; align-items:center; gap:5px; flex:none; }
@@ -466,7 +506,7 @@ ul,ol{padding:0;list-style:none}
 .ct-lbl { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--c-text-3); margin:0 0 6px; }
 .ct-block { margin-top:16px; }
 .ct-block-txt { font-size:14px; line-height:1.55; margin:0; }
-.ct-type-foot { margin-top:auto; padding-top:16px; border-top:1px solid var(--c-line); }
+.ct-type-foot { margin-top:16px; padding-top:12px; border-top:1px solid var(--c-line); }
 .ct-type-foot .ct-lbl { margin-bottom:10px; }
 .ct-chips { display:flex; flex-wrap:wrap; gap:8px; }
 .ct-chip { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px 0 6px; border-radius:var(--r-pill); border:1px solid var(--c-line-2); background:#fff; color:var(--c-black); font:600 14px/1 var(--font); cursor:pointer; transition:border-color .18s ease, box-shadow .18s ease; }
@@ -483,7 +523,7 @@ ul,ol{padding:0;list-style:none}
 .ct-inc-title { font-size:15px; font-weight:650; margin:0 0 4px; }
 .ct-inc-txt { font-size:14px; line-height:1.5; color:var(--c-text-2); margin:0; }
 .ct-faq-grid { display:grid; grid-template-columns:1fr; gap:32px; }
-.ct-faq-title { font-size:clamp(26px,2.6vw,36px); font-weight:700; line-height:1.12; letter-spacing:-.025em; margin:10px 0 12px; }
+.ct-faq-title { font-size:clamp(26px,2.6vw,36px); font-weight:700; line-height:1.12; letter-spacing:-.025em; margin:0 0 12px; }
 .ct-faq-lede { font-size:17px; line-height:1.55; color:var(--c-text-2); margin:0 0 24px; }
 .ct-faq-card { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); }
 .ct-faq-h { margin:0; }
@@ -501,7 +541,7 @@ ul,ol{padding:0;list-style:none}
 .ct-cat-ico { display:inline-flex; }
 .ct-cat-ico .icon { width:26px; height:26px; }
 .ct-cat-bottom { margin-top:auto; padding-top:20px; }
-.ct-cat-txt { display:block; font-size:14px; color:var(--c-text-2); margin:0 0 8px; }
+.ct-cat-txt { display:block; font-size:14px; color:var(--c-text-2); margin:8px 0 0; }
 .ct-cat-title { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; }
 .ct-cat-ar { display:inline-flex; flex:none; }
 .ct-cat-ar .icon { width:18px; height:18px; transition:transform .2s ease; }
@@ -515,7 +555,9 @@ ul,ol{padding:0;list-style:none}
 .ct-btn-ic { display:inline-flex; }
 .ct-btn-ic .icon { width:16px; height:16px; }
 @media (max-width:1023px) {
-  .ct-type-grid, .ct-cat-grid { grid-template-columns:1fr; }
+  .ct-type-grid { grid-template-columns:1fr; }
+  .ct-faq-item { padding:8px 16px; }
+  .ct-type { padding:12px 16px; }
   .ct-inc-grid { grid-template-columns:repeat(2,1fr); }
 }
 @media (min-width:1024px) {
@@ -523,7 +565,28 @@ ul,ol{padding:0;list-style:none}
   .ct-faq-side { position:sticky; top:calc(var(--subnav-h) + 24px); align-self:start; }
 }
 @media (max-width:639px) {
-  .ct-inc-grid { grid-template-columns:1fr; }
+  .ct-type-grid,.ct-cat-grid { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .ct-type { padding:8px 12px; }
+  .ct-type-ico { width:36px; height:36px; }
+  .ct-type-title { font-size:17px; }
+  .ct-type-details { padding-bottom:8px; }
+  .ct-chip { min-height:44px; }
+  .ct-inc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ct-inc { padding:12px; }
+  .ct-inc-ico { margin-bottom:6px; }
+  .ct-inc-ico .icon { width:20px; height:20px; }
+  .ct-inc-txt { line-height:1.4; }
+  .ct-faq-grid { gap:12px; }
+  .ct-faq-lede { margin-bottom:0; }
+  .ct-faq-side #ct-quiz-btn { display:none; }
+  .ct-faq-item { padding:4px 12px; }
+  .ct-faq-q { font-size:15px; padding:5px 0; }
+  .ct-faq-a { margin:0 0 10px; }
+  .ct-cat { min-height:64px; padding:8px 12px; flex-direction:row; align-items:center; gap:12px; }
+  .ct-cat-bottom { flex:1; margin:0; padding:0; display:grid; }
+  .ct-cat-title { grid-row:1; font-size:16px; }
+  .ct-cat-txt { margin:0; }
+  .ct-deep { margin-top:16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ct-chip, .ct-cat, .ct-cat-ar .icon { transition:none; }
@@ -542,7 +605,8 @@ ul,ol{padding:0;list-style:none}
 .ft-contact a{color:#fff;text-decoration:none}
 .ft-contact a:hover{text-decoration:underline;text-underline-offset:3px}
 .ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ft-col h2{margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#A1A1AA}
+.ft-col summary{list-style:none;cursor:pointer;margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#A1A1AA}
+.ft-col summary::-webkit-details-marker{display:none}
 .ft-col li{margin-bottom:8px}
 .ft-col a{font-size:14px;color:#E4E4E7;text-decoration:none}
 .ft-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
@@ -551,7 +615,20 @@ ul,ol{padding:0;list-style:none}
 .ft-social a{font-size:13px;color:#D4D4D8;text-decoration:none}
 .ft-social a:hover{color:#fff}
 @media (max-width:1023px){.ft-top{grid-template-columns:1fr;gap:36px}}
-@media (max-width:639px){.ft{padding:48px 0 24px}.ft-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){
+  .ft{padding:28px 0 max(52px,env(safe-area-inset-bottom))}
+  .ft-top{gap:16px;padding-bottom:16px}
+  .ft-cols{display:block}
+  .ft-col{border-top:1px solid #38383b}
+  .ft-col summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0;color:#fff}
+  .ft-col summary::after{content:"";width:8px;height:8px;margin-right:3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+  .ft-col[open] summary::after{transform:rotate(225deg)}
+  .ft-col ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ft-col li{margin:0}
+  .ft-col a,.ft-social a{display:inline-flex;align-items:center;min-height:44px}
+  .ft-bottom{display:grid;gap:4px;padding-top:12px}
+}
+@media (min-width:640px){.ft-col summary::after{content:"▾";margin-left:6px}.ft-col[open] summary::after{content:"▴"}}
 </style>
 <style>
 .rb-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid var(--c-line-2);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
@@ -605,17 +682,19 @@ body.annos .sh-subnav-in{padding-left:40px}
 .rb-bar .an-badge{left:auto;top:-36px;right:12px}
 .pp-short{display:none}
 @media (max-width:639px){
-  .pp{left:auto;right:12px;bottom:12px}
+  .pp{left:auto;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
   .pp-panel{left:auto;right:0}
-  .pp-toggle{height:34px;padding:0 12px}
+  .pp-toggle{height:44px;padding:0 12px}
   .pp-full{display:none}
   .pp-short{display:inline}
+  .rb-bar{padding-bottom:env(safe-area-inset-bottom)}
+  .rb-close,.rb-actions .btn{min-width:44px;min-height:44px}
   .rb-in{min-height:64px;gap:10px}
   .rb-thumb{width:44px;height:44px}
   .rb-tag{display:none}
   .rb-name{font-size:14px;white-space:nowrap}
   .rb-retest{display:none}
-  body.has-reco .pp{bottom:80px}
+  body.has-reco .pp{bottom:calc(74px + env(safe-area-inset-bottom))}
   .sh-subnav .an-badge{display:none}
   body.annos .sh-subnav-in{padding-left:0}
 }
@@ -1058,7 +1137,7 @@ window.MC_DATA = {
   },
   notes: [
     { n: 1, title: '首屏分流', body: '主按钮进问卷（不知道怎么选的人），次按钮直达对比表（想看参数的人）。SKU 少时首屏不需要筛选器，目标是让流量在 10 秒内选对自己的路径。' },
-    { n: 2, title: '吸顶导航', body: '页面变长了，问卷和对比入口要在任何滚动位置都一键可达。' },
+    { n: 2, title: '吸顶导航', body: '滚动时可以从吸顶导航跳到产品、对比和常见问题等章节。' },
     { n: 3, title: '产品区：替代筛选器', body: '每款只讲三件事：适合谁（Best for）、为什么（3 条利益点）、不合适时换谁（Not quite 互链），产品线因此变成一张决策树。上方标签按「用户需求」而不是参数分流，点一下就标出匹配机型——承接长尾词流量（quiet rower / rower with screen）。' },
     { n: 4, title: '决策中转带', body: '看完卡片还没决定的人，在这里再给一次问卷入口；同时链到品牌已有的 Rower Buyer’s Guide。' },
     { n: 5, title: '对比表', body: '只显示差异，相同项收进底部标签；表头吸顶、列可勾选；只选 2 台时自动出现「二选一结论」。给分析型用户。' },
@@ -1156,10 +1235,12 @@ function offsetTop(el) { return el.getBoundingClientRect().top + (window.pageYOf
 function scrollTo(target) {
   const el = typeof target === 'string' ? document.getElementById(target) : target;
   if (!el || !el.getBoundingClientRect) return;
-  const y = offsetTop(el) - 56 - 12;
-  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  const nav = document.querySelector('.sh-subnav');
+  const y = offsetTop(el) - (nav ? nav.offsetHeight : 0) - 8;
+  window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 function flashProduct(id) {
+  emit('reveal-card', { id });
   const el = document.getElementById('card-' + id);
   if (!el) return;
   scrollTo(el);
@@ -1205,7 +1286,7 @@ MC.modelCount = START_COUNT;
     <a class="sh-logo" href="https://merachfit.com/" aria-label="Merach home">
       <svg viewBox="0 0 870.7 112.5" fill="none" aria-hidden="true"><g fill="#000"><path d="M192.68 112.5H167.68V34.04L128.32 58.09C108.59 70.15 84.07 70.15 64.34 58.09L24.98 34.04V112.5H0V0H17.23L77.38 36.76C89.07 43.91 103.59 43.9 115.29 36.76L175.45 0H192.69V112.5H192.68Z"/><path d="M332.89 25.02V0.02H214.55V112.5H332.89V87.5H239.55V68.76H324.2V43.76H239.55V25.02H332.89Z"/><path d="M845.7 0.02V43.76H772.36V0.02H747.36V112.5H772.36V68.76H845.7V112.5H870.7V0.02H845.7Z"/><path d="M729.87 87.5H672.77C655.54 87.5 641.53 73.48 641.53 56.26C641.53 39.04 655.55 25.02 672.77 25.02H729.87V0.02H672.77C641.76 0.02 616.53 25.25 616.53 56.26C616.53 87.27 641.76 112.5 672.77 112.5H729.87V87.5Z"/><path d="M447.25 77.96C463.78 73.14 475.9 57.86 475.9 39.79C475.9 17.86 458.06 0.02 436.13 0.02H350.26V112.5H375.26V79.55H415.96L443.61 112.5H476.24L447.26 77.96H447.25ZM436.13 54.56H375.26V25.02H436.13C444.27 25.02 450.9 31.65 450.9 39.79C450.9 47.93 444.27 54.56 436.13 54.56Z"/><path d="M507.03 112.5L551.54 35.4L596.06 112.5H624.92L559.98 0.02H543.11L478.17 112.5H507.03Z"/></g></svg>
     </a>
-    <nav class="sh-nav" aria-label="Main">
+    <nav id="sh-main-nav" class="sh-nav" aria-label="Main">
       <a class="sh-nav-link is-sale" href="https://merachfit.com/pages/sale">Christmas Sale</a>
       <a class="sh-nav-link is-active" href="https://merachfit.com/collections/rowing-machines">Cardio <span class="icon-slot"></span><span class="sh-flag sh-flag--hot">Hot</span></a>
       <a class="sh-nav-link" href="https://merachfit.com/collections/training">Strength <span class="sh-flag sh-flag--new">New</span></a>
@@ -1218,7 +1299,7 @@ MC.modelCount = START_COUNT;
       <a class="sh-icon-btn" href="https://merachfit.com/search" aria-label="Search"></a>
       <a class="sh-icon-btn sh-hide-s" href="https://merachfit.com/customer_authentication/login" aria-label="Log in"></a>
       <a class="sh-icon-btn" href="https://merachfit.com/cart" aria-label="Cart, 0 items"></a>
-      <button class="sh-icon-btn sh-burger" type="button" aria-label="Menu"></button>
+      <button class="sh-icon-btn sh-burger" type="button" aria-label="Menu" aria-controls="sh-main-nav" aria-expanded="false"></button>
     </div>
   </div>
 </header>
@@ -1226,7 +1307,7 @@ MC.modelCount = START_COUNT;
 <section class="sh-hero" data-anno="1" aria-labelledby="sh-title">
   <div class="wrap sh-hero-grid">
     <div>
-      <p class="eyebrow">Rowing Machines</p>
+
       <h1 id="sh-title"><span data-count-word>Four</span> rowers. One that's right for you.</h1>
       <p class="sh-hero-lead">A full-body, low-impact workout at home. Tell us what matters and we'll point you to your model — or compare them side by side.</p>
       <div class="sh-hero-cta">
@@ -1240,10 +1321,6 @@ MC.modelCount = START_COUNT;
         <img src="https://wekobear.github.io/merach-pages/collections/rowing-machines/assets/rowing/collection-guide.webp" alt="A family in their home gym with a Merach rowing machine" width="850" height="463" fetchpriority="high">
       </picture>
     </figure>
-    <div class="sh-lineup" aria-label="The lineup">
-      <span class="sh-lineup-label">The lineup</span>
-      <div class="sh-lineup-scroll" data-strip></div>
-    </div>
   </div>
 </section>
 
@@ -1256,14 +1333,20 @@ MC.modelCount = START_COUNT;
       <a class="sh-subnav-link" href="#included" data-scroll="included">What's included</a>
       <a class="sh-subnav-link" href="#faq" data-scroll="faq">FAQ</a>
     </div>
-    <button class="btn btn--primary btn--sm sh-subnav-quiz" type="button" data-quiz aria-label="Help me choose"><span data-icon="compass"></span><span class="sh-subnav-full">Help me choose</span><span class="sh-subnav-short">Quiz</span></button>
+    <label class="sh-jump">
+      <span class="sh-jump-label">Jump to</span>
+      <span class="sh-jump-field">
+        <select aria-label="Jump to section"><option value="" disabled selected>Page section</option></select>
+        <span data-icon="chevronDown"></span>
+      </span>
+    </label>
   </div>
 </nav>
 
 <script>
 (() => {
   'use strict';
-  const MC = window.MC, esc = MC.esc;
+  const MC = window.MC;
   const WORDS = { 3: 'Three', 4: 'Four', 5: 'Five', 12: 'Twelve' };
 
   document.querySelectorAll('[data-icon]').forEach((el) => { el.outerHTML = MC.icon(el.getAttribute('data-icon')); });
@@ -1274,38 +1357,49 @@ MC.modelCount = START_COUNT;
   const burger = document.querySelector('.sh-burger');
   if (burger) burger.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
-  const strip = document.querySelector('[data-strip]');
-  const word = document.querySelector('[data-count-word]');
-  function renderStrip() {
-    if (word) word.textContent = WORDS[MC.state.products.length] || 'Our';
-    if (!strip) return;
-    strip.innerHTML = MC.state.products.map((p) => (
-      '<button class="sh-lineup-item' + (MC.state.pick === p.id ? ' is-pick' : '') + '" type="button" data-goto="' + p.id + '" aria-label="Jump to ' + esc(p.short) + ', ' + MC.money(p.price) + '">' +
-        '<span class="sh-lineup-thumb"><img src="' + p.img + '" alt="" width="56" height="56" loading="lazy"></span>' +
-        '<span><span class="sh-lineup-name">' + esc(p.short) + '</span><span class="sh-lineup-price">' + MC.money(p.price) + '</span></span>' +
-      '</button>'
-    )).join('');
+  const header = document.querySelector('.sh-header');
+  function setMenu(open) {
+    header.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
   }
-  strip.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-goto]');
-    if (b) MC.flashProduct(b.getAttribute('data-goto'));
+  burger.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+  document.addEventListener('click', (e) => {
+    if (header.classList.contains('is-open') && !header.contains(e.target)) setMenu(false);
   });
-  renderStrip();
-  MC.on('products', renderStrip);
-  MC.on('pick', renderStrip);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+  matchMedia('(max-width:1199px)').addEventListener('change', () => setMenu(false));
+
+  const word = document.querySelector('[data-count-word]');
+  function updateCount() {
+    word.textContent = WORDS[MC.state.products.length] || 'Our';
+  }
+  updateCount();
+  MC.on('products', updateCount);
 
   const links = [...document.querySelectorAll('.sh-subnav-link')];
-  const targets = links.map((a) => a.getAttribute('data-scroll')).filter(Boolean).map((id) => document.getElementById(id)).filter(Boolean);
+  const sectionPicker = document.querySelector('.sh-jump select');
+  links.forEach(link => sectionPicker.add(new Option(link.textContent, link.dataset.scroll)));
+  sectionPicker.addEventListener('change', () => MC.scrollTo(sectionPicker.value));
+  let targets = [];
   let ticking = false;
   function update() {
     ticking = false;
     const y = window.pageYOffset + 56 + Math.min(220, window.innerHeight * 0.3);
-    let current = targets[0] ? targets[0].id : null;
+    let current = '';
     targets.forEach((el) => { if (el.getBoundingClientRect().top + window.pageYOffset <= y) current = el.id; });
     links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('data-scroll') === current));
+    sectionPicker.value = current;
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
+  document.addEventListener('DOMContentLoaded', () => {
+    targets = links.map(a => document.getElementById(a.dataset.scroll)).filter(Boolean);
+    update();
+  });
 })();
 </script>
 
@@ -1313,17 +1407,21 @@ MC.modelCount = START_COUNT;
   <div class="wrap">
     <div class="ln-top">
       <div class="sec-head">
-        <p class="eyebrow">The lineup</p>
+
         <h2 id="ln-title">Every rower has one job. Find yours.</h2>
         <p>Pick what matters to you — we'll flag the models that fit.</p>
       </div>
       <p class="ln-count"><span data-count>4</span> models</p>
+      <div class="ln-paging" role="group" aria-label="Browse models">
+        <button type="button" class="ln-prev" aria-label="Previous model" aria-controls="ln-models" disabled></button>
+        <button type="button" class="ln-next" aria-label="Next model" aria-controls="ln-models"></button>
+      </div>
     </div>
 
     <div class="ln-chips" role="group" aria-label="What matters to you" data-chips></div>
     <p class="ln-result" aria-live="polite" data-result hidden></p>
 
-    <div class="ln-grid" data-grid></div>
+    <div class="ln-grid" id="ln-models" data-grid></div>
     <div class="ln-more" data-more hidden>
       <button class="btn btn--ghost" type="button" data-more-btn></button>
     </div>
@@ -1333,7 +1431,7 @@ MC.modelCount = START_COUNT;
 <section class="ln-hub" data-anno="4" aria-labelledby="ln-hub-title">
   <div class="wrap ln-hub-in">
     <div class="ln-hub-copy">
-      <p class="ln-hub-kicker">Still deciding?</p>
+
       <h2 class="ln-hub-title" id="ln-hub-title">Answer three questions and we'll point you to your rower.</h2>
       <div class="ln-hub-actions">
         <button class="btn btn--light" type="button" data-quiz>Take the 20-second quiz</button>
@@ -1356,6 +1454,10 @@ MC.modelCount = START_COUNT;
   const countEl = document.querySelector('[data-count]');
   const moreBox = document.querySelector('[data-more]');
   const moreBtn = document.querySelector('[data-more-btn]');
+  const mobile = matchMedia('(max-width:639px)');
+  const prev = document.querySelector('.ln-prev'), next = document.querySelector('.ln-next');
+  prev.innerHTML = next.innerHTML = MC.icon('arrowRight');
+  const expandedCards = new Set();
   let showAll = false;
   const COLLAPSE_AT = 8;
 
@@ -1403,6 +1505,10 @@ MC.modelCount = START_COUNT;
       ? '<p class="ln-alt">Not quite? <button type="button" data-goto="' + p.alt.id + '"><b>' + esc(MC.byId(p.alt.id).short) + '</b> <em>' + esc(p.alt.reason) + '</em></button></p>'
       : '';
     const on = s.compare.indexOf(p.id) >= 0;
+    const highlights = '<ul class="ln-why">' + why + uniq + '</ul>';
+    const details = mobile.matches
+      ? '<details class="ln-detail"' + (expandedCards.has(p.id) ? ' open' : '') + '><summary>Model details' + MC.icon('chevronDown') + '</summary>' + highlights + alt + '</details>'
+      : alt;
     return (
       '<article class="ln-card ' + cardState(p) + '" id="card-' + p.id + '" data-id="' + p.id + '">' +
         '<a class="ln-card-media" href="' + p.url + '" tabindex="-1" aria-hidden="true">' +
@@ -1410,16 +1516,15 @@ MC.modelCount = START_COUNT;
           (badges ? '<span class="ln-badges">' + badges + '</span>' : '') + matchTag(p) +
         '</a>' +
         '<div class="ln-card-body">' +
-          '<p class="ln-tier">' + esc(p.tier) + ' · ' + esc(p.typeLabel) + '</p>' +
           '<h3 class="ln-best"><a href="' + p.url + '">' + esc(p.bestFor) + '</a></h3>' +
           '<p class="ln-name">' + esc(p.name) + '</p>' +
           (p.reviews ? '<p class="ln-rating">' + stars(p.rating) + '<span>' + p.rating.toFixed(1) + ' (' + p.reviews + ')</span></p>' : '<p class="ln-rating"></p>') +
-          '<ul class="ln-why">' + why + uniq + '</ul>' +
+          (mobile.matches ? '' : highlights) +
           '<p class="ln-price"><span class="ln-price-now">' + MC.money(p.price) + '</span>' + (save ? '<s>' + MC.money(p.was) + '</s>' : '') + '</p>' +
           '<div class="ln-cta">' +
             '<a class="btn btn--primary" href="' + p.url + '">Add to cart</a>' +
             '<button class="ln-cmp" type="button" data-compare="' + p.id + '" aria-pressed="' + on + '" aria-label="Compare ' + esc(p.short) + '" title="Compare">' + MC.icon('compare') + '</button>' +
-          '</div>' + alt +
+          '</div>' + details +
         '</div>' +
       '</article>'
     );
@@ -1433,6 +1538,7 @@ MC.modelCount = START_COUNT;
     grid.classList.toggle('is-collapsed', list.length < all.length);
     grid.innerHTML = list.map((p) => card(p, cheapest && p.id === cheapest.id)).join('');
     if (countEl) countEl.textContent = all.length;
+    requestAnimationFrame(syncPaging);
     if (moreBox) {
       const rest = all.length - list.length;
       moreBox.hidden = rest <= 0;
@@ -1482,13 +1588,46 @@ MC.modelCount = START_COUNT;
   });
   if (moreBtn) moreBtn.addEventListener('click', () => { showAll = true; renderCards(); });
 
+  function panTo(card) {
+    if (!card) return;
+    const gutter = parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+    const left = grid.scrollLeft + card.getBoundingClientRect().left - grid.getBoundingClientRect().left - gutter;
+    grid.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  }
+  function syncPaging() {
+    if (!mobile.matches) return;
+    prev.disabled = grid.scrollLeft <= 1;
+    next.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 1;
+  }
+  function pageBy(step) {
+    const cards = [...grid.children];
+    const start = grid.getBoundingClientRect().left + parseFloat(getComputedStyle(grid).paddingLeft);
+    const candidates = step > 0 ? cards : cards.reverse();
+    panTo(candidates.find(card => step * (card.getBoundingClientRect().left - start) > 2));
+  }
+  prev.addEventListener('click', () => pageBy(-1));
+  next.addEventListener('click', () => pageBy(1));
+  grid.addEventListener('scroll', syncPaging, {passive:true});
+  grid.addEventListener('toggle', e => {
+    if (!e.target.matches('.ln-detail')) return;
+    const id = e.target.closest('.ln-card').dataset.id;
+    if (e.target.open) expandedCards.add(id); else expandedCards.delete(id);
+  }, true);
+  window.addEventListener('resize', syncPaging);
+  mobile.addEventListener('change', renderCards);
+  MC.on('reveal-card', e => {
+    if (!document.getElementById('card-' + e.detail.id) && MC.state.products.some(p => p.id === e.detail.id)) {
+      showAll = true;
+      renderCards();
+    }
+  });
   MC.on('products', () => { showAll = false; render(); });
   MC.on('needs', render);
   MC.on('pick', renderCards);
   MC.on('compare', renderCards);
   MC.on('flash', (e) => {
     const el = e.detail && document.getElementById('card-' + e.detail.id);
-    if (el && getComputedStyle(grid).display === 'flex') grid.scrollTo({ left: el.offsetLeft - parseFloat(getComputedStyle(grid).paddingLeft), behavior: 'smooth' });
+    if (mobile.matches) panTo(el);
   });
   render();
 })();
@@ -1498,7 +1637,7 @@ MC.modelCount = START_COUNT;
   <div class="qz-modal" role="dialog" aria-modal="true" aria-labelledby="qz-title">
     <button class="qz-close" type="button" aria-label="Close"></button>
     <div class="qz-head">
-      <p class="eyebrow" data-kicker>Help me choose</p>
+
       <h2 class="qz-title" id="qz-title" data-title>Three quick questions</h2>
       <div class="qz-progress" aria-hidden="true"><span class="qz-progress-fill" data-fill></span></div>
     </div>
@@ -1519,7 +1658,6 @@ MC.modelCount = START_COUNT;
   const body = root.querySelector('[data-body]');
   const fill = root.querySelector('[data-fill]');
   const cap = root.querySelector('[data-caption]');
-  const kicker = root.querySelector('[data-kicker]');
   const title = root.querySelector('[data-title]');
   const backBtn = root.querySelector('[data-back]');
   const closeBtn = root.querySelector('.qz-close');
@@ -1625,7 +1763,6 @@ MC.modelCount = START_COUNT;
   function renderQuestion() {
     const q = QS[step];
     const chosen = answers[step];
-    kicker.textContent = 'Help me choose';
     title.textContent = 'Three quick questions';
     fill.style.width = (step / TOTAL) * 100 + '%';
     cap.textContent = 'Question ' + (step + 1) + ' of ' + TOTAL;
@@ -1647,7 +1784,6 @@ MC.modelCount = START_COUNT;
   function renderResult() {
     const c = compute();
     const p = c.pick;
-    kicker.textContent = 'Your match';
     title.textContent = c.flat ? 'Our most popular pick' : 'This is the one for you';
     fill.style.width = '100%';
     cap.textContent = 'Based on your ' + TOTAL + ' answers';
@@ -1860,6 +1996,9 @@ MC.modelCount = START_COUNT;
     return open + inner + '</td>';
   }
 
+  const keySpecs = new Set(['resistance', 'noise', 'display', 'storage']);
+  let allSpecs = false;
+
   function attrRow(attr, vis, hiId) {
     const specs = vis.map((p) => specOf(p, attr.id));
     const vs = specs.map((s) => (s && s.v != null) ? String(s.v) : null);
@@ -1873,7 +2012,7 @@ MC.modelCount = START_COUNT;
       : '';
     let tds = '';
     specs.forEach((s, i) => { tds += cellHtml(s, vis[i], attr, vis[i].id === hiId); });
-    return { row: '<tr><th class="cp-rowh" scope="row"><span class="cp-rowh-l">' + esc(attr.label || '') + '</span>' + hint + '</th>' + tds + '</tr>' };
+    return { row: '<tr' + (keySpecs.has(attr.id) ? '' : ' class="cp-extra"') + '><th class="cp-rowh" scope="row"><span class="cp-rowh-l">' + esc(attr.label || '') + '</span>' + hint + '</th>' + tds + '</tr>' };
   }
 
   /* anyTag: the tag slot is only rendered when at least one column has a tag, so a plain compare has no empty row. */
@@ -1930,21 +2069,29 @@ MC.modelCount = START_COUNT;
     vis.forEach((p) => { head += headCellHtml(p, hiId, anyTag); });
     head += '</tr></thead>';
     let body = '';
+    let hasExtra = false;
     const sameList = [];
     groups.forEach((g) => {
       let rows = '';
+      let hasKey = false;
       byGroup[g].forEach((a) => {
         const r = attrRow(a, vis, hiId);
         if (r.same) sameList.push({ label: a.label, v: r.v });
-        else rows += r.row;
+        else if (r.row) {
+          rows += r.row;
+          if (keySpecs.has(a.id)) hasKey = true;
+          else hasExtra = true;
+        }
       });
       if (rows) {
-        body += '<tr class="cp-grouph"><th scope="colgroup" colspan="' + (vis.length + 1) + '"><span class="cp-grouph-l">' + esc(g) + '</span></th></tr>' + rows;
+        body += '<tr class="cp-grouph' + (hasKey ? '' : ' cp-extra') + '"><th scope="colgroup" colspan="' + (vis.length + 1) + '"><span class="cp-grouph-l">' + esc(g) + '</span></th></tr>' + rows;
       }
     });
+    const toggle = hasExtra ? '<button type="button" class="cp-disclosure" aria-controls="cp-spec-table" aria-expanded="' + allSpecs + '"><span>' +
+      (allSpecs ? 'Show key differences' : 'Show all specifications') + '</span>' + icon('chevronDown') + '</button>' : '';
     return '<div class="cp-scroll" tabindex="0" role="region" aria-label="Model comparison">' +
-      '<table class="cp-table">' + head + '<tbody>' + namesRowHtml(vis, hiId) + body + '</tbody></table></div>' +
-      sameHtml(sameList);
+      '<table id="cp-spec-table" class="cp-table' + (allSpecs ? '' : ' is-compact') + '">' + head + '<tbody>' + namesRowHtml(vis, hiId) + body + '</tbody></table></div>' +
+      toggle + sameHtml(sameList);
   }
 
   function bindTable(table) {
@@ -1996,7 +2143,7 @@ MC.modelCount = START_COUNT;
     const vis = visibleProducts();
     const inVis = (id) => !!id && vis.some((p) => p.id === id);
     const hiId = inVis(MC.state.pick) ? MC.state.pick : (inVis(MC.state.best) ? MC.state.best : null);
-    let html = '<div class="sec-head"><p class="eyebrow">Side by side</p>' +
+    let html = '<div class="sec-head">' +
       '<h2>Compare the models</h2>' +
       '<p>We’ve left out everything the rowers share, so you only read what’s different.</p></div>';
     html += pickerHtml(lineup, vis);
@@ -2009,6 +2156,15 @@ MC.modelCount = START_COUNT;
 
   root.addEventListener('click', (e) => {
     const t = e.target;
+    const toggle = t.closest('.cp-disclosure');
+    if (toggle) {
+      allSpecs = !allSpecs;
+      toggle.setAttribute('aria-expanded', String(allSpecs));
+      toggle.querySelector('span').textContent = allSpecs ? 'Show key differences' : 'Show all specifications';
+      root.querySelector('.cp-table').classList.toggle('is-compact', !allSpecs);
+      placePin();
+      return;
+    }
     const chip = t && t.closest ? t.closest('.cp-chip') : null;
     if (!chip || chip.getAttribute('aria-disabled') === 'true') return;
     const id = chip.getAttribute('data-cp-id');
@@ -2032,80 +2188,92 @@ MC.modelCount = START_COUNT;
 <section id="types" class="sec sec--paper" data-anno="6">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Resistance, explained</p>
+
       <h2>Magnetic, air or water — which feel is yours?</h2>
       <p>Resistance type is the biggest difference between these rowers. Here's what you'll actually notice on each one.</p>
     </div>
     <div class="ct-type-grid">
 
-      <article class="ct-type" data-types="magnetic">
-        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="magnet"></div>
-        <h3 class="ct-type-title">Magnetic</h3>
-        <p class="ct-type-tag">Smooth, even and quiet</p>
-        <p class="ct-type-body">The same controlled pull at every level. Set your level and settle into a rhythm — ideal for apartments, early mornings and shared walls.</p>
-        <div class="ct-noise">
-          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span><span class="ct-dot"></span></span>
-          <span class="ct-noise-lbl">Near-silent</span>
+      <details class="ct-type" data-types="magnetic" open>
+        <summary class="ct-type-summary">
+          <span class="ct-type-ico" aria-hidden="true" data-ct-icon="magnet"></span>
+          <span class="ct-type-heading"><span class="ct-type-title">Magnetic</span><span class="ct-type-tag">Smooth, even and quiet</span></span>
+          <span class="ct-toggle-icon" aria-hidden="true" data-ct-icon="chevronDown"></span>
+        </summary>
+        <div class="ct-type-details">
+          <p class="ct-type-body">The same controlled pull at every level. Set your level and settle into a rhythm — ideal for apartments, early mornings and shared walls.</p>
+          <div class="ct-noise">
+            <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span><span class="ct-dot"></span></span>
+            <span class="ct-noise-lbl">Near-silent</span>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">You'll love it if</p>
+            <p class="ct-block-txt">you want to row while others sleep, watch TV or take calls nearby.</p>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">Keep in mind</p>
+            <p class="ct-block-txt">less of the 'real boat' sensation than water or air.</p>
+          </div>
+          <div class="ct-type-foot">
+            <p class="ct-lbl">In this lineup</p>
+            <div class="ct-chips"></div>
+          </div>
         </div>
-        <div class="ct-block">
-          <p class="ct-lbl">You'll love it if</p>
-          <p class="ct-block-txt">you want to row while others sleep, watch TV or take calls nearby.</p>
-        </div>
-        <div class="ct-block">
-          <p class="ct-lbl">Keep in mind</p>
-          <p class="ct-block-txt">less of the 'real boat' sensation than water or air.</p>
-        </div>
-        <div class="ct-type-foot">
-          <p class="ct-lbl">In this lineup</p>
-          <div class="ct-chips"></div>
-        </div>
-      </article>
+      </details>
 
-      <article class="ct-type" data-types="air">
-        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="fan"></div>
-        <h3 class="ct-type-title">Air</h3>
-        <p class="ct-type-tag">Responsive — it pushes back</p>
-        <p class="ct-type-body">Pull harder and the fan pushes back instantly. Effort and resistance rise together, the way a sprint on water feels.</p>
-        <div class="ct-noise">
-          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span></span>
-          <span class="ct-noise-lbl">You'll hear the fan</span>
+      <details class="ct-type" data-types="air" open>
+        <summary class="ct-type-summary">
+          <span class="ct-type-ico" aria-hidden="true" data-ct-icon="fan"></span>
+          <span class="ct-type-heading"><span class="ct-type-title">Air</span><span class="ct-type-tag">Responsive — it pushes back</span></span>
+          <span class="ct-toggle-icon" aria-hidden="true" data-ct-icon="chevronDown"></span>
+        </summary>
+        <div class="ct-type-details">
+          <p class="ct-type-body">Pull harder and the fan pushes back instantly. Effort and resistance rise together, the way a sprint on water feels.</p>
+          <div class="ct-noise">
+            <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span></span>
+            <span class="ct-noise-lbl">You'll hear the fan</span>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">You'll love it if</p>
+            <p class="ct-block-txt">you're after HIIT, intervals and a training-session feel.</p>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">Keep in mind</p>
+            <p class="ct-block-txt">the fan is the loudest of the three — best with a door to close or headphones.</p>
+          </div>
+          <div class="ct-type-foot">
+            <p class="ct-lbl">In this lineup</p>
+            <div class="ct-chips"></div>
+          </div>
         </div>
-        <div class="ct-block">
-          <p class="ct-lbl">You'll love it if</p>
-          <p class="ct-block-txt">you're after HIIT, intervals and a training-session feel.</p>
-        </div>
-        <div class="ct-block">
-          <p class="ct-lbl">Keep in mind</p>
-          <p class="ct-block-txt">the fan is the loudest of the three — best with a door to close or headphones.</p>
-        </div>
-        <div class="ct-type-foot">
-          <p class="ct-lbl">In this lineup</p>
-          <div class="ct-chips"></div>
-        </div>
-      </article>
+      </details>
 
-      <article class="ct-type" data-types="water,hybrid">
-        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="droplet"></div>
-        <h3 class="ct-type-title">Water</h3>
-        <p class="ct-type-tag">Fluid, with a natural catch</p>
-        <p class="ct-type-body">A smooth, fluid pull and a gentle water swirl. The feel follows your pace — and a wooden tank looks at home in a living room.</p>
-        <div class="ct-noise">
-          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span></span>
-          <span class="ct-noise-lbl">Gentle water swirl</span>
+      <details class="ct-type" data-types="water,hybrid" open>
+        <summary class="ct-type-summary">
+          <span class="ct-type-ico" aria-hidden="true" data-ct-icon="droplet"></span>
+          <span class="ct-type-heading"><span class="ct-type-title">Water</span><span class="ct-type-tag">Fluid, with a natural catch</span></span>
+          <span class="ct-toggle-icon" aria-hidden="true" data-ct-icon="chevronDown"></span>
+        </summary>
+        <div class="ct-type-details">
+          <p class="ct-type-body">A smooth, fluid pull and a gentle water swirl. The feel follows your pace — and a wooden tank looks at home in a living room.</p>
+          <div class="ct-noise">
+            <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span></span>
+            <span class="ct-noise-lbl">Gentle water swirl</span>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">You'll love it if</p>
+            <p class="ct-block-txt">you want the closest thing to rowing on water, and a machine you're happy to leave on display.</p>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">Keep in mind</p>
+            <p class="ct-block-txt">the tank adds weight, so choose its spot before you fill it.</p>
+          </div>
+          <div class="ct-type-foot">
+            <p class="ct-lbl">In this lineup</p>
+            <div class="ct-chips"></div>
+          </div>
         </div>
-        <div class="ct-block">
-          <p class="ct-lbl">You'll love it if</p>
-          <p class="ct-block-txt">you want the closest thing to rowing on water, and a machine you're happy to leave on display.</p>
-        </div>
-        <div class="ct-block">
-          <p class="ct-lbl">Keep in mind</p>
-          <p class="ct-block-txt">the tank adds weight, so choose its spot before you fill it.</p>
-        </div>
-        <div class="ct-type-foot">
-          <p class="ct-lbl">In this lineup</p>
-          <div class="ct-chips"></div>
-        </div>
-      </article>
+      </details>
 
     </div>
     <p class="ct-type-note">Noise is a relative guide based on resistance type, not a measured decibel rating.</p>
@@ -2115,7 +2283,7 @@ MC.modelCount = START_COUNT;
 <section id="included" class="sec" data-anno="7">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">The Merach standard</p>
+
       <h2>Included with every model</h2>
       <p>Whichever rower you pick, these come as standard.</p>
     </div>
@@ -2158,7 +2326,7 @@ MC.modelCount = START_COUNT;
   <div class="wrap">
     <div class="ct-faq-grid">
       <div class="ct-faq-side">
-        <p class="eyebrow">FAQ</p>
+
         <h2 class="ct-faq-title">Questions people ask before they pick</h2>
         <p class="ct-faq-lede">Short answers, with the models they point to.</p>
         <button type="button" class="btn btn--ghost" id="ct-quiz-btn">
@@ -2278,29 +2446,29 @@ MC.modelCount = START_COUNT;
 <section id="explore" class="sec" data-anno="9">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Beyond rowers</p>
+
       <h2>Keep exploring</h2>
     </div>
     <div class="ct-cat-grid">
       <a class="ct-cat" href="https://merachfit.com/collections/treadmills" target="_blank" rel="noopener">
         <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="footprints"></span>
         <span class="ct-cat-bottom">
-          <span class="ct-cat-txt">Walk, jog or train with incline.</span>
           <span class="ct-cat-title">Treadmills <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+          <span class="ct-cat-txt">Walk, jog or train with incline.</span>
         </span>
       </a>
       <a class="ct-cat" href="https://merachfit.com/collections/indoor-cycling-bikes" target="_blank" rel="noopener">
         <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="bike"></span>
         <span class="ct-cat-bottom">
-          <span class="ct-cat-txt">Upright, recumbent and studio rides.</span>
           <span class="ct-cat-title">Exercise Bikes <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+          <span class="ct-cat-txt">Upright, recumbent and studio rides.</span>
         </span>
       </a>
       <a class="ct-cat" href="https://merachfit.com/collections/training" target="_blank" rel="noopener">
         <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="dumbbell"></span>
         <span class="ct-cat-bottom">
-          <span class="ct-cat-txt">Benches, racks and free weights.</span>
           <span class="ct-cat-title">Strength <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+          <span class="ct-cat-txt">Benches, racks and free weights.</span>
         </span>
       </a>
     </div>
@@ -2404,6 +2572,15 @@ MC.modelCount = START_COUNT;
   ctFillIcons();
   ctRenderAll();
   ctInitFaq();
+  const compactTypes = matchMedia('(max-width:1023px)');
+  function syncTypeLayout() {
+    ct$$('.ct-type').forEach(type => { type.open = !compactTypes.matches; });
+  }
+  compactTypes.addEventListener('change', syncTypeLayout);
+  syncTypeLayout();
+  if (matchMedia('(max-width:639px)').matches) {
+    ct$('.ct-faq-q[aria-expanded="true"]')?.click();
+  }
   ctInitQuiz();
   ctInitChipClicks();
   if (typeof M.on === 'function') M.on('products', ctRenderAll);
@@ -2424,8 +2601,8 @@ MC.modelCount = START_COUNT;
         </p>
       </div>
       <div class="ft-cols">
-        <div class="ft-col">
-          <h2>Support</h2>
+        <details class="ft-col" open>
+          <summary>Support</summary>
           <ul>
             <li><a href="https://merachfit.com/policies/shipping-policy">Shipping</a></li>
             <li><a href="https://merachfit.com/policies/refund-policy">Return &amp; Refund</a></li>
@@ -2433,9 +2610,9 @@ MC.modelCount = START_COUNT;
             <li><a href="https://merachfit.com/pages/assembly-guides">Assembly Guides</a></li>
             <li><a href="https://merachfit.com/apps/track123">Track your order</a></li>
           </ul>
-        </div>
-        <div class="ft-col">
-          <h2>Service</h2>
+        </details>
+        <details class="ft-col" open>
+          <summary>Service</summary>
           <ul>
             <li><a href="https://merachfit.com/pages/contact-us">Contact us</a></li>
             <li><a href="https://merachfit.com/pages/faqs">FAQ</a></li>
@@ -2443,16 +2620,16 @@ MC.modelCount = START_COUNT;
             <li><a href="https://merachfit.com/pages/affiliate-program">Affiliate Program</a></li>
             <li><a href="https://merachfit.com/pages/merach-reviews">Review</a></li>
           </ul>
-        </div>
-        <div class="ft-col">
-          <h2>Policy</h2>
+        </details>
+        <details class="ft-col" open>
+          <summary>Policy</summary>
           <ul>
             <li><a href="https://merachfit.com/pages/privacy-policy">Privacy Policy</a></li>
             <li><a href="https://merachfit.com/policies/terms-of-service">Terms of Service</a></li>
             <li><a href="https://merachfit.com/pages/accessibility">Accessibility</a></li>
             <li><a href="https://merachfit.com/pages/cookies">Cookie Settings</a></li>
           </ul>
-        </div>
+        </details>
       </div>
     </div>
     <div class="ft-bottom">
@@ -2466,6 +2643,18 @@ MC.modelCount = START_COUNT;
     </div>
   </div>
 </footer>
+
+
+<script>
+(() => {
+  const phone = matchMedia('(max-width:639px)');
+  function setFooterLayout() {
+    document.querySelectorAll('.ft-col').forEach(group => { group.open = !phone.matches; });
+  }
+  phone.addEventListener('change', setFooterLayout);
+  setFooterLayout();
+})();
+</script>
 
 <div class="rb-bar" id="reco" data-anno="10" hidden>
   <div class="wrap rb-in" data-reco-in></div>

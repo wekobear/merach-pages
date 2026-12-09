@@ -1,11 +1,17 @@
 <style>
 /* ct: content sections — types / included / faq / explore */
 .ct-type-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.ct-type { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); padding:28px 24px; display:flex; flex-direction:column; }
+.ct-type { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); padding:20px; display:block; }
 .ct-type-ico { width:44px; height:44px; border-radius:50%; background:var(--c-surface); display:flex; align-items:center; justify-content:center; flex:none; }
 .ct-type-ico .icon { width:22px; height:22px; }
-.ct-type-title { font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; margin:16px 0 2px; }
-.ct-type-tag { font-size:15px; font-weight:600; margin:0; }
+.ct-type-summary { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; list-style:none; }
+.ct-type-summary::-webkit-details-marker { display:none; }
+.ct-type-heading { min-width:0; flex:1; }
+.ct-type-heading > span { display:block; }
+.ct-toggle-icon { display:inline-flex; color:var(--c-text-2); }
+.ct-type[open] .ct-toggle-icon { transform:rotate(180deg); }
+.ct-type-title { font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; margin:0 0 2px; }
+.ct-type-tag { font-size:14px; font-weight:500; color:var(--c-text-2); margin:0; }
 .ct-type-body { font-size:14px; line-height:1.55; color:var(--c-text-2); margin:10px 0 0; }
 .ct-noise { display:flex; align-items:center; gap:10px; margin-top:16px; padding:12px 0; border-top:1px solid var(--c-line); }
 .ct-dots { display:inline-flex; align-items:center; gap:5px; flex:none; }
@@ -15,7 +21,7 @@
 .ct-lbl { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--c-text-3); margin:0 0 6px; }
 .ct-block { margin-top:16px; }
 .ct-block-txt { font-size:14px; line-height:1.55; margin:0; }
-.ct-type-foot { margin-top:auto; padding-top:16px; border-top:1px solid var(--c-line); }
+.ct-type-foot { margin-top:16px; padding-top:12px; border-top:1px solid var(--c-line); }
 .ct-type-foot .ct-lbl { margin-bottom:10px; }
 .ct-chips { display:flex; flex-wrap:wrap; gap:8px; }
 .ct-chip { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px 0 6px; border-radius:var(--r-pill); border:1px solid var(--c-line-2); background:#fff; color:var(--c-black); font:600 14px/1 var(--font); cursor:pointer; transition:border-color .18s ease, box-shadow .18s ease; }
@@ -32,7 +38,7 @@
 .ct-inc-title { font-size:15px; font-weight:650; margin:0 0 4px; }
 .ct-inc-txt { font-size:14px; line-height:1.5; color:var(--c-text-2); margin:0; }
 .ct-faq-grid { display:grid; grid-template-columns:1fr; gap:32px; }
-.ct-faq-title { font-size:clamp(26px,2.6vw,36px); font-weight:700; line-height:1.12; letter-spacing:-.025em; margin:10px 0 12px; }
+.ct-faq-title { font-size:clamp(26px,2.6vw,36px); font-weight:700; line-height:1.12; letter-spacing:-.025em; margin:0 0 12px; }
 .ct-faq-lede { font-size:17px; line-height:1.55; color:var(--c-text-2); margin:0 0 24px; }
 .ct-faq-card { background:#fff; border:1px solid var(--c-line); border-radius:var(--r-card); }
 .ct-faq-h { margin:0; }
@@ -50,7 +56,7 @@
 .ct-cat-ico { display:inline-flex; }
 .ct-cat-ico .icon { width:26px; height:26px; }
 .ct-cat-bottom { margin-top:auto; padding-top:20px; }
-.ct-cat-txt { display:block; font-size:14px; color:var(--c-text-2); margin:0 0 8px; }
+.ct-cat-txt { display:block; font-size:14px; color:var(--c-text-2); margin:8px 0 0; }
 .ct-cat-title { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:19px; font-weight:650; line-height:1.25; letter-spacing:-.02em; }
 .ct-cat-ar { display:inline-flex; flex:none; }
 .ct-cat-ar .icon { width:18px; height:18px; transition:transform .2s ease; }
@@ -64,7 +70,9 @@
 .ct-btn-ic { display:inline-flex; }
 .ct-btn-ic .icon { width:16px; height:16px; }
 @media (max-width:1023px) {
-  .ct-type-grid, .ct-cat-grid { grid-template-columns:1fr; }
+  .ct-type-grid { grid-template-columns:1fr; }
+  .ct-faq-item { padding:8px 16px; }
+  .ct-type { padding:12px 16px; }
   .ct-inc-grid { grid-template-columns:repeat(2,1fr); }
 }
 @media (min-width:1024px) {
@@ -72,7 +80,28 @@
   .ct-faq-side { position:sticky; top:calc(var(--subnav-h) + 24px); align-self:start; }
 }
 @media (max-width:639px) {
-  .ct-inc-grid { grid-template-columns:1fr; }
+  .ct-type-grid,.ct-cat-grid { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .ct-type { padding:8px 12px; }
+  .ct-type-ico { width:36px; height:36px; }
+  .ct-type-title { font-size:17px; }
+  .ct-type-details { padding-bottom:8px; }
+  .ct-chip { min-height:44px; }
+  .ct-inc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ct-inc { padding:12px; }
+  .ct-inc-ico { margin-bottom:6px; }
+  .ct-inc-ico .icon { width:20px; height:20px; }
+  .ct-inc-txt { line-height:1.4; }
+  .ct-faq-grid { gap:12px; }
+  .ct-faq-lede { margin-bottom:0; }
+  .ct-faq-side #ct-quiz-btn { display:none; }
+  .ct-faq-item { padding:4px 12px; }
+  .ct-faq-q { font-size:15px; padding:5px 0; }
+  .ct-faq-a { margin:0 0 10px; }
+  .ct-cat { min-height:64px; padding:8px 12px; flex-direction:row; align-items:center; gap:12px; }
+  .ct-cat-bottom { flex:1; margin:0; padding:0; display:grid; }
+  .ct-cat-title { grid-row:1; font-size:16px; }
+  .ct-cat-txt { margin:0; }
+  .ct-deep { margin-top:16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ct-chip, .ct-cat, .ct-cat-ar .icon { transition:none; }
@@ -83,80 +112,92 @@
 <section id="types" class="sec sec--paper" data-anno="6">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Resistance, explained</p>
+
       <h2>Magnetic, air or water — which feel is yours?</h2>
       <p>Resistance type is the biggest difference between these rowers. Here's what you'll actually notice on each one.</p>
     </div>
     <div class="ct-type-grid">
 
-      <article class="ct-type" data-types="magnetic">
-        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="magnet"></div>
-        <h3 class="ct-type-title">Magnetic</h3>
-        <p class="ct-type-tag">Smooth, even and quiet</p>
-        <p class="ct-type-body">The same controlled pull at every level. Set your level and settle into a rhythm — ideal for apartments, early mornings and shared walls.</p>
-        <div class="ct-noise">
-          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span><span class="ct-dot"></span></span>
-          <span class="ct-noise-lbl">Near-silent</span>
+      <details class="ct-type" data-types="magnetic" open>
+        <summary class="ct-type-summary">
+          <span class="ct-type-ico" aria-hidden="true" data-ct-icon="magnet"></span>
+          <span class="ct-type-heading"><span class="ct-type-title">Magnetic</span><span class="ct-type-tag">Smooth, even and quiet</span></span>
+          <span class="ct-toggle-icon" aria-hidden="true" data-ct-icon="chevronDown"></span>
+        </summary>
+        <div class="ct-type-details">
+          <p class="ct-type-body">The same controlled pull at every level. Set your level and settle into a rhythm — ideal for apartments, early mornings and shared walls.</p>
+          <div class="ct-noise">
+            <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span><span class="ct-dot"></span></span>
+            <span class="ct-noise-lbl">Near-silent</span>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">You'll love it if</p>
+            <p class="ct-block-txt">you want to row while others sleep, watch TV or take calls nearby.</p>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">Keep in mind</p>
+            <p class="ct-block-txt">less of the 'real boat' sensation than water or air.</p>
+          </div>
+          <div class="ct-type-foot">
+            <p class="ct-lbl">In this lineup</p>
+            <div class="ct-chips"></div>
+          </div>
         </div>
-        <div class="ct-block">
-          <p class="ct-lbl">You'll love it if</p>
-          <p class="ct-block-txt">you want to row while others sleep, watch TV or take calls nearby.</p>
-        </div>
-        <div class="ct-block">
-          <p class="ct-lbl">Keep in mind</p>
-          <p class="ct-block-txt">less of the 'real boat' sensation than water or air.</p>
-        </div>
-        <div class="ct-type-foot">
-          <p class="ct-lbl">In this lineup</p>
-          <div class="ct-chips"></div>
-        </div>
-      </article>
+      </details>
 
-      <article class="ct-type" data-types="air">
-        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="fan"></div>
-        <h3 class="ct-type-title">Air</h3>
-        <p class="ct-type-tag">Responsive — it pushes back</p>
-        <p class="ct-type-body">Pull harder and the fan pushes back instantly. Effort and resistance rise together, the way a sprint on water feels.</p>
-        <div class="ct-noise">
-          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span></span>
-          <span class="ct-noise-lbl">You'll hear the fan</span>
+      <details class="ct-type" data-types="air" open>
+        <summary class="ct-type-summary">
+          <span class="ct-type-ico" aria-hidden="true" data-ct-icon="fan"></span>
+          <span class="ct-type-heading"><span class="ct-type-title">Air</span><span class="ct-type-tag">Responsive — it pushes back</span></span>
+          <span class="ct-toggle-icon" aria-hidden="true" data-ct-icon="chevronDown"></span>
+        </summary>
+        <div class="ct-type-details">
+          <p class="ct-type-body">Pull harder and the fan pushes back instantly. Effort and resistance rise together, the way a sprint on water feels.</p>
+          <div class="ct-noise">
+            <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span></span>
+            <span class="ct-noise-lbl">You'll hear the fan</span>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">You'll love it if</p>
+            <p class="ct-block-txt">you're after HIIT, intervals and a training-session feel.</p>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">Keep in mind</p>
+            <p class="ct-block-txt">the fan is the loudest of the three — best with a door to close or headphones.</p>
+          </div>
+          <div class="ct-type-foot">
+            <p class="ct-lbl">In this lineup</p>
+            <div class="ct-chips"></div>
+          </div>
         </div>
-        <div class="ct-block">
-          <p class="ct-lbl">You'll love it if</p>
-          <p class="ct-block-txt">you're after HIIT, intervals and a training-session feel.</p>
-        </div>
-        <div class="ct-block">
-          <p class="ct-lbl">Keep in mind</p>
-          <p class="ct-block-txt">the fan is the loudest of the three — best with a door to close or headphones.</p>
-        </div>
-        <div class="ct-type-foot">
-          <p class="ct-lbl">In this lineup</p>
-          <div class="ct-chips"></div>
-        </div>
-      </article>
+      </details>
 
-      <article class="ct-type" data-types="water,hybrid">
-        <div class="ct-type-ico" aria-hidden="true" data-ct-icon="droplet"></div>
-        <h3 class="ct-type-title">Water</h3>
-        <p class="ct-type-tag">Fluid, with a natural catch</p>
-        <p class="ct-type-body">A smooth, fluid pull and a gentle water swirl. The feel follows your pace — and a wooden tank looks at home in a living room.</p>
-        <div class="ct-noise">
-          <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span></span>
-          <span class="ct-noise-lbl">Gentle water swirl</span>
+      <details class="ct-type" data-types="water,hybrid" open>
+        <summary class="ct-type-summary">
+          <span class="ct-type-ico" aria-hidden="true" data-ct-icon="droplet"></span>
+          <span class="ct-type-heading"><span class="ct-type-title">Water</span><span class="ct-type-tag">Fluid, with a natural catch</span></span>
+          <span class="ct-toggle-icon" aria-hidden="true" data-ct-icon="chevronDown"></span>
+        </summary>
+        <div class="ct-type-details">
+          <p class="ct-type-body">A smooth, fluid pull and a gentle water swirl. The feel follows your pace — and a wooden tank looks at home in a living room.</p>
+          <div class="ct-noise">
+            <span class="ct-dots" aria-hidden="true"><span class="ct-dot ct-dot--on"></span><span class="ct-dot ct-dot--on"></span><span class="ct-dot"></span></span>
+            <span class="ct-noise-lbl">Gentle water swirl</span>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">You'll love it if</p>
+            <p class="ct-block-txt">you want the closest thing to rowing on water, and a machine you're happy to leave on display.</p>
+          </div>
+          <div class="ct-block">
+            <p class="ct-lbl">Keep in mind</p>
+            <p class="ct-block-txt">the tank adds weight, so choose its spot before you fill it.</p>
+          </div>
+          <div class="ct-type-foot">
+            <p class="ct-lbl">In this lineup</p>
+            <div class="ct-chips"></div>
+          </div>
         </div>
-        <div class="ct-block">
-          <p class="ct-lbl">You'll love it if</p>
-          <p class="ct-block-txt">you want the closest thing to rowing on water, and a machine you're happy to leave on display.</p>
-        </div>
-        <div class="ct-block">
-          <p class="ct-lbl">Keep in mind</p>
-          <p class="ct-block-txt">the tank adds weight, so choose its spot before you fill it.</p>
-        </div>
-        <div class="ct-type-foot">
-          <p class="ct-lbl">In this lineup</p>
-          <div class="ct-chips"></div>
-        </div>
-      </article>
+      </details>
 
     </div>
     <p class="ct-type-note">Noise is a relative guide based on resistance type, not a measured decibel rating.</p>
@@ -166,7 +207,7 @@
 <section id="included" class="sec" data-anno="7">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">The Merach standard</p>
+
       <h2>Included with every model</h2>
       <p>Whichever rower you pick, these come as standard.</p>
     </div>
@@ -209,7 +250,7 @@
   <div class="wrap">
     <div class="ct-faq-grid">
       <div class="ct-faq-side">
-        <p class="eyebrow">FAQ</p>
+
         <h2 class="ct-faq-title">Questions people ask before they pick</h2>
         <p class="ct-faq-lede">Short answers, with the models they point to.</p>
         <button type="button" class="btn btn--ghost" id="ct-quiz-btn">
@@ -329,29 +370,29 @@
 <section id="explore" class="sec" data-anno="9">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Beyond rowers</p>
+
       <h2>Keep exploring</h2>
     </div>
     <div class="ct-cat-grid">
       <a class="ct-cat" href="https://merachfit.com/collections/treadmills" target="_blank" rel="noopener">
         <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="footprints"></span>
         <span class="ct-cat-bottom">
-          <span class="ct-cat-txt">Walk, jog or train with incline.</span>
           <span class="ct-cat-title">Treadmills <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+          <span class="ct-cat-txt">Walk, jog or train with incline.</span>
         </span>
       </a>
       <a class="ct-cat" href="https://merachfit.com/collections/indoor-cycling-bikes" target="_blank" rel="noopener">
         <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="bike"></span>
         <span class="ct-cat-bottom">
-          <span class="ct-cat-txt">Upright, recumbent and studio rides.</span>
           <span class="ct-cat-title">Exercise Bikes <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+          <span class="ct-cat-txt">Upright, recumbent and studio rides.</span>
         </span>
       </a>
       <a class="ct-cat" href="https://merachfit.com/collections/training" target="_blank" rel="noopener">
         <span class="ct-cat-ico" aria-hidden="true" data-ct-icon="dumbbell"></span>
         <span class="ct-cat-bottom">
-          <span class="ct-cat-txt">Benches, racks and free weights.</span>
           <span class="ct-cat-title">Strength <span class="ct-cat-ar" aria-hidden="true" data-ct-icon="arrowRight"></span></span>
+          <span class="ct-cat-txt">Benches, racks and free weights.</span>
         </span>
       </a>
     </div>
@@ -455,6 +496,15 @@
   ctFillIcons();
   ctRenderAll();
   ctInitFaq();
+  const compactTypes = matchMedia('(max-width:1023px)');
+  function syncTypeLayout() {
+    ct$$('.ct-type').forEach(type => { type.open = !compactTypes.matches; });
+  }
+  compactTypes.addEventListener('change', syncTypeLayout);
+  syncTypeLayout();
+  if (matchMedia('(max-width:639px)').matches) {
+    ct$('.ct-faq-q[aria-expanded="true"]')?.click();
+  }
   ctInitQuiz();
   ctInitChipClicks();
   if (typeof M.on === 'function') M.on('products', ctRenderAll);

@@ -7,7 +7,7 @@
 .qz-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r-btn);background:none;cursor:pointer;font-size:20px}
 .qz-close:hover{background:var(--c-surface)}
 .qz-head{padding-right:44px}
-.qz-title{margin:4px 0 14px;font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em}
+.qz-title{margin:0 0 14px;font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em}
 .qz-progress{height:2px;overflow:hidden;border-radius:2px;background:var(--c-line)}
 .qz-progress-fill{display:block;width:0;height:100%;background:#000;transition:width .3s var(--ease)}
 .qz-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-top:8px}
@@ -79,7 +79,7 @@
   <div class="qz-modal" role="dialog" aria-modal="true" aria-labelledby="qz-title">
     <button class="qz-close" type="button" aria-label="Close"></button>
     <div class="qz-head">
-      <p class="eyebrow" data-kicker>Help me choose</p>
+
       <h2 class="qz-title" id="qz-title" data-title>Three quick questions</h2>
       <div class="qz-progress" aria-hidden="true"><span class="qz-progress-fill" data-fill></span></div>
     </div>
@@ -100,7 +100,6 @@
   const body = root.querySelector('[data-body]');
   const fill = root.querySelector('[data-fill]');
   const cap = root.querySelector('[data-caption]');
-  const kicker = root.querySelector('[data-kicker]');
   const title = root.querySelector('[data-title]');
   const backBtn = root.querySelector('[data-back]');
   const closeBtn = root.querySelector('.qz-close');
@@ -206,7 +205,6 @@
   function renderQuestion() {
     const q = QS[step];
     const chosen = answers[step];
-    kicker.textContent = 'Help me choose';
     title.textContent = 'Three quick questions';
     fill.style.width = (step / TOTAL) * 100 + '%';
     cap.textContent = 'Question ' + (step + 1) + ' of ' + TOTAL;
@@ -228,7 +226,6 @@
   function renderResult() {
     const c = compute();
     const p = c.pick;
-    kicker.textContent = 'Your match';
     title.textContent = c.flat ? 'Our most popular pick' : 'This is the one for you';
     fill.style.width = '100%';
     cap.textContent = 'Based on your ' + TOTAL + ' answers';

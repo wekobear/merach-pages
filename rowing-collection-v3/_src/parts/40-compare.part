@@ -76,7 +76,10 @@
 .cp-table[data-hover="3"] tbody td:nth-child(4),
 .cp-table[data-hover="4"] tbody td:nth-child(5){background:var(--c-surface)}
 
-.cp-same{margin-top:22px}
+.cp-table.is-compact .cp-extra{display:none}
+.cp-disclosure{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;margin:12px auto 0;background:var(--c-white);border:1px solid var(--c-line-2);border-radius:var(--r-btn);font:600 14px/1.3 var(--font);cursor:pointer}
+.cp-disclosure[aria-expanded="true"] .icon{transform:rotate(180deg)}
+.cp-same{margin-top:16px}
 .cp-same-title{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-2)}
 .cp-same-chips{display:flex;flex-wrap:wrap;gap:8px}
 .cp-same-chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--c-surface);font-size:14px;color:var(--c-text)}
@@ -90,7 +93,24 @@
   .cp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 @media (max-width:639px){
+  .cp-picker{display:block;margin-bottom:14px}
+  .cp-picker-label{display:block;margin-bottom:6px}
+  .cp-picker-row{mask-image:none;-webkit-mask-image:none}
   .cp-chip{height:44px}
+  .cp-scroll{margin-inline:calc(-1 * var(--gutter));padding-right:var(--gutter)}
+  .cp-table thead th{padding:8px 6px}
+  .cp-table thead th:not(.cp-corner){width:clamp(104px,32vw,152px)}
+  .cp-table .cp-corner,.cp-table .cp-rowh{width:clamp(88px,25vw,108px)}
+  .cp-table .cp-names td,.cp-table .cp-names th{padding:7px 6px}
+  .cp-table tbody td,.cp-table .cp-rowh{padding:8px}
+  .cp-table .cp-h-img{width:56px;height:56px;margin-bottom:4px}
+  .cp-table .cp-h-price{font-size:17px;gap:2px 4px;margin-bottom:6px}
+  .cp-h-was{font-size:12px}
+  .cp-h-cart{height:44px;padding-inline:4px;font-size:13px}
+  .cp-h-best{display:none}
+  .cp-same-chip{height:auto;min-height:28px;white-space:normal;font-size:13px}
+  .cp-val{font-size:14px}
+  .cp-disclosure{width:100%}
   .cp-verdict{padding:16px}
   .cp-verdict-grid{gap:12px}
   .cp-verdict-t{font-size:13px}
@@ -210,6 +230,9 @@
     return open + inner + '</td>';
   }
 
+  const keySpecs = new Set(['resistance', 'noise', 'display', 'storage']);
+  let allSpecs = false;
+
   function attrRow(attr, vis, hiId) {
     const specs = vis.map((p) => specOf(p, attr.id));
     const vs = specs.map((s) => (s && s.v != null) ? String(s.v) : null);
@@ -223,7 +246,7 @@
       : '';
     let tds = '';
     specs.forEach((s, i) => { tds += cellHtml(s, vis[i], attr, vis[i].id === hiId); });
-    return { row: '<tr><th class="cp-rowh" scope="row"><span class="cp-rowh-l">' + esc(attr.label || '') + '</span>' + hint + '</th>' + tds + '</tr>' };
+    return { row: '<tr' + (keySpecs.has(attr.id) ? '' : ' class="cp-extra"') + '><th class="cp-rowh" scope="row"><span class="cp-rowh-l">' + esc(attr.label || '') + '</span>' + hint + '</th>' + tds + '</tr>' };
   }
 
   /* anyTag: the tag slot is only rendered when at least one column has a tag, so a plain compare has no empty row. */
@@ -280,21 +303,29 @@
     vis.forEach((p) => { head += headCellHtml(p, hiId, anyTag); });
     head += '</tr></thead>';
     let body = '';
+    let hasExtra = false;
     const sameList = [];
     groups.forEach((g) => {
       let rows = '';
+      let hasKey = false;
       byGroup[g].forEach((a) => {
         const r = attrRow(a, vis, hiId);
         if (r.same) sameList.push({ label: a.label, v: r.v });
-        else rows += r.row;
+        else if (r.row) {
+          rows += r.row;
+          if (keySpecs.has(a.id)) hasKey = true;
+          else hasExtra = true;
+        }
       });
       if (rows) {
-        body += '<tr class="cp-grouph"><th scope="colgroup" colspan="' + (vis.length + 1) + '"><span class="cp-grouph-l">' + esc(g) + '</span></th></tr>' + rows;
+        body += '<tr class="cp-grouph' + (hasKey ? '' : ' cp-extra') + '"><th scope="colgroup" colspan="' + (vis.length + 1) + '"><span class="cp-grouph-l">' + esc(g) + '</span></th></tr>' + rows;
       }
     });
+    const toggle = hasExtra ? '<button type="button" class="cp-disclosure" aria-controls="cp-spec-table" aria-expanded="' + allSpecs + '"><span>' +
+      (allSpecs ? 'Show key differences' : 'Show all specifications') + '</span>' + icon('chevronDown') + '</button>' : '';
     return '<div class="cp-scroll" tabindex="0" role="region" aria-label="Model comparison">' +
-      '<table class="cp-table">' + head + '<tbody>' + namesRowHtml(vis, hiId) + body + '</tbody></table></div>' +
-      sameHtml(sameList);
+      '<table id="cp-spec-table" class="cp-table' + (allSpecs ? '' : ' is-compact') + '">' + head + '<tbody>' + namesRowHtml(vis, hiId) + body + '</tbody></table></div>' +
+      toggle + sameHtml(sameList);
   }
 
   function bindTable(table) {
@@ -346,7 +377,7 @@
     const vis = visibleProducts();
     const inVis = (id) => !!id && vis.some((p) => p.id === id);
     const hiId = inVis(MC.state.pick) ? MC.state.pick : (inVis(MC.state.best) ? MC.state.best : null);
-    let html = '<div class="sec-head"><p class="eyebrow">Side by side</p>' +
+    let html = '<div class="sec-head">' +
       '<h2>Compare the models</h2>' +
       '<p>We’ve left out everything the rowers share, so you only read what’s different.</p></div>';
     html += pickerHtml(lineup, vis);
@@ -359,6 +390,15 @@
 
   root.addEventListener('click', (e) => {
     const t = e.target;
+    const toggle = t.closest('.cp-disclosure');
+    if (toggle) {
+      allSpecs = !allSpecs;
+      toggle.setAttribute('aria-expanded', String(allSpecs));
+      toggle.querySelector('span').textContent = allSpecs ? 'Show key differences' : 'Show all specifications';
+      root.querySelector('.cp-table').classList.toggle('is-compact', !allSpecs);
+      placePin();
+      return;
+    }
     const chip = t && t.closest ? t.closest('.cp-chip') : null;
     if (!chip || chip.getAttribute('aria-disabled') === 'true') return;
     const id = chip.getAttribute('data-cp-id');

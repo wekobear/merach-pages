@@ -20,6 +20,7 @@
 .ln-clear{margin-left:auto;height:36px;padding:0 10px;border:0;background:none;font:500 14px/1 var(--font);color:var(--c-text-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ln-clear:hover{color:#000}
 
+.ln-paging{display:none}
 .ln-grid{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .ln-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ln-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -47,8 +48,7 @@
 .ln-card.is-pick .ln-match{background:#000;color:#fff;border-color:#000}
 
 .ln-card-body{display:flex;flex-direction:column;flex:1;padding:26px 18px 18px}
-.ln-tier{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--c-text-2)}
-.ln-best{margin:8px 0 4px;font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.ln-best{margin:0 0 4px;font-size:19px;font-weight:650;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .ln-best a{color:inherit;text-decoration:none}
 .ln-best a:hover{text-decoration:underline;text-underline-offset:3px}
 .ln-name{font-size:14px;line-height:1.4;color:var(--c-text-2)}
@@ -83,8 +83,7 @@
 .ln-hub{position:relative;background:#0B0B0C;color:#fff;overflow:hidden}
 .ln-hub-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch;gap:40px}
 .ln-hub-copy{padding:60px 0}
-.ln-hub-kicker{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--c-brand)}
-.ln-hub-title{max-width:22ch;margin:12px 0 26px;font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.ln-hub-title{max-width:22ch;margin:0 0 26px;font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .ln-hub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .ln-hub-link{font-size:14px;color:#D4D4D8;text-decoration:none;border-bottom:1px solid #52525B;padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
 .ln-hub-link:hover{color:#fff;border-color:#fff}
@@ -101,14 +100,34 @@
   .ln-hub-copy{padding:44px 0}
 }
 @media (max-width:639px){
-  .ln-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .ln-top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+  .ln-top .sec-head{grid-column:1/-1}
+  .ln-count{padding:0;align-self:center}
+  .ln-paging{display:flex;gap:4px}
+  .ln-paging button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--c-line-2);border-radius:50%;background:white;cursor:pointer}
+  .ln-paging button:disabled{color:var(--c-text-3);border-color:var(--c-line)}
+  .ln-prev .icon{transform:rotate(180deg)}
+  .ln-chip{height:44px}
+  .ln-chips{margin-top:6px;padding-block:6px;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scrollbar-width:none}
   .ln-chips::-webkit-scrollbar{display:none}
   .ln-chips-label{display:none}
-  .ln-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter) 8px;gap:12px;scrollbar-width:none}
+  .ln-grid{margin-top:8px;display:flex;overflow-x:auto;scroll-padding-inline:var(--gutter);scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter) 8px;gap:12px;scrollbar-width:none}
   .ln-grid::-webkit-scrollbar{display:none}
-  .ln-card{flex:0 0 84%;scroll-snap-align:start}
-  .ln-card-media{aspect-ratio:1/.78}
-  .ln-card-body{padding:26px 16px 16px}
+  .ln-card{flex:0 0 min(88%,380px);align-self:start;scroll-snap-align:start}
+  .ln-card-media{height:clamp(132px,39vw,194px);aspect-ratio:auto}
+  .ln-card-body{padding:16px 14px 0}
+  .ln-price{padding-top:8px}
+  .ln-detail{border-top:1px solid var(--c-line);margin-top:10px}
+  .ln-detail summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600;font-size:14px}
+  .ln-detail summary::-webkit-details-marker{display:none}
+  .ln-detail[open] summary .icon{transform:rotate(180deg)}
+  .ln-detail .ln-why{margin:0 0 12px;border:0;padding:0}
+  .ln-detail .ln-alt{margin-bottom:12px}
+  .ln-hub-copy{padding:24px 0}
+  .ln-hub-title{margin:0 0 12px}
+  .ln-hub-link{display:inline-flex;align-items:center;min-height:44px}
+  .ln-hub-actions{gap:4px 16px}
+
 }
 @media (prefers-reduced-motion:reduce){.ln-card,.ln-card-media img,.ln-chip,.ln-cmp{transition:none}.ln-card.ln-flash{animation:none}}
 </style>
@@ -117,17 +136,21 @@
   <div class="wrap">
     <div class="ln-top">
       <div class="sec-head">
-        <p class="eyebrow">The lineup</p>
+
         <h2 id="ln-title">Every rower has one job. Find yours.</h2>
         <p>Pick what matters to you — we'll flag the models that fit.</p>
       </div>
       <p class="ln-count"><span data-count>4</span> models</p>
+      <div class="ln-paging" role="group" aria-label="Browse models">
+        <button type="button" class="ln-prev" aria-label="Previous model" aria-controls="ln-models" disabled></button>
+        <button type="button" class="ln-next" aria-label="Next model" aria-controls="ln-models"></button>
+      </div>
     </div>
 
     <div class="ln-chips" role="group" aria-label="What matters to you" data-chips></div>
     <p class="ln-result" aria-live="polite" data-result hidden></p>
 
-    <div class="ln-grid" data-grid></div>
+    <div class="ln-grid" id="ln-models" data-grid></div>
     <div class="ln-more" data-more hidden>
       <button class="btn btn--ghost" type="button" data-more-btn></button>
     </div>
@@ -137,7 +160,7 @@
 <section class="ln-hub" data-anno="4" aria-labelledby="ln-hub-title">
   <div class="wrap ln-hub-in">
     <div class="ln-hub-copy">
-      <p class="ln-hub-kicker">Still deciding?</p>
+
       <h2 class="ln-hub-title" id="ln-hub-title">Answer three questions and we'll point you to your rower.</h2>
       <div class="ln-hub-actions">
         <button class="btn btn--light" type="button" data-quiz>Take the 20-second quiz</button>
@@ -160,6 +183,10 @@
   const countEl = document.querySelector('[data-count]');
   const moreBox = document.querySelector('[data-more]');
   const moreBtn = document.querySelector('[data-more-btn]');
+  const mobile = matchMedia('(max-width:639px)');
+  const prev = document.querySelector('.ln-prev'), next = document.querySelector('.ln-next');
+  prev.innerHTML = next.innerHTML = MC.icon('arrowRight');
+  const expandedCards = new Set();
   let showAll = false;
   const COLLAPSE_AT = 8;
 
@@ -207,6 +234,10 @@
       ? '<p class="ln-alt">Not quite? <button type="button" data-goto="' + p.alt.id + '"><b>' + esc(MC.byId(p.alt.id).short) + '</b> <em>' + esc(p.alt.reason) + '</em></button></p>'
       : '';
     const on = s.compare.indexOf(p.id) >= 0;
+    const highlights = '<ul class="ln-why">' + why + uniq + '</ul>';
+    const details = mobile.matches
+      ? '<details class="ln-detail"' + (expandedCards.has(p.id) ? ' open' : '') + '><summary>Model details' + MC.icon('chevronDown') + '</summary>' + highlights + alt + '</details>'
+      : alt;
     return (
       '<article class="ln-card ' + cardState(p) + '" id="card-' + p.id + '" data-id="' + p.id + '">' +
         '<a class="ln-card-media" href="' + p.url + '" tabindex="-1" aria-hidden="true">' +
@@ -214,16 +245,15 @@
           (badges ? '<span class="ln-badges">' + badges + '</span>' : '') + matchTag(p) +
         '</a>' +
         '<div class="ln-card-body">' +
-          '<p class="ln-tier">' + esc(p.tier) + ' · ' + esc(p.typeLabel) + '</p>' +
           '<h3 class="ln-best"><a href="' + p.url + '">' + esc(p.bestFor) + '</a></h3>' +
           '<p class="ln-name">' + esc(p.name) + '</p>' +
           (p.reviews ? '<p class="ln-rating">' + stars(p.rating) + '<span>' + p.rating.toFixed(1) + ' (' + p.reviews + ')</span></p>' : '<p class="ln-rating"></p>') +
-          '<ul class="ln-why">' + why + uniq + '</ul>' +
+          (mobile.matches ? '' : highlights) +
           '<p class="ln-price"><span class="ln-price-now">' + MC.money(p.price) + '</span>' + (save ? '<s>' + MC.money(p.was) + '</s>' : '') + '</p>' +
           '<div class="ln-cta">' +
             '<a class="btn btn--primary" href="' + p.url + '">Add to cart</a>' +
             '<button class="ln-cmp" type="button" data-compare="' + p.id + '" aria-pressed="' + on + '" aria-label="Compare ' + esc(p.short) + '" title="Compare">' + MC.icon('compare') + '</button>' +
-          '</div>' + alt +
+          '</div>' + details +
         '</div>' +
       '</article>'
     );
@@ -237,6 +267,7 @@
     grid.classList.toggle('is-collapsed', list.length < all.length);
     grid.innerHTML = list.map((p) => card(p, cheapest && p.id === cheapest.id)).join('');
     if (countEl) countEl.textContent = all.length;
+    requestAnimationFrame(syncPaging);
     if (moreBox) {
       const rest = all.length - list.length;
       moreBox.hidden = rest <= 0;
@@ -286,13 +317,46 @@
   });
   if (moreBtn) moreBtn.addEventListener('click', () => { showAll = true; renderCards(); });
 
+  function panTo(card) {
+    if (!card) return;
+    const gutter = parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+    const left = grid.scrollLeft + card.getBoundingClientRect().left - grid.getBoundingClientRect().left - gutter;
+    grid.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  }
+  function syncPaging() {
+    if (!mobile.matches) return;
+    prev.disabled = grid.scrollLeft <= 1;
+    next.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 1;
+  }
+  function pageBy(step) {
+    const cards = [...grid.children];
+    const start = grid.getBoundingClientRect().left + parseFloat(getComputedStyle(grid).paddingLeft);
+    const candidates = step > 0 ? cards : cards.reverse();
+    panTo(candidates.find(card => step * (card.getBoundingClientRect().left - start) > 2));
+  }
+  prev.addEventListener('click', () => pageBy(-1));
+  next.addEventListener('click', () => pageBy(1));
+  grid.addEventListener('scroll', syncPaging, {passive:true});
+  grid.addEventListener('toggle', e => {
+    if (!e.target.matches('.ln-detail')) return;
+    const id = e.target.closest('.ln-card').dataset.id;
+    if (e.target.open) expandedCards.add(id); else expandedCards.delete(id);
+  }, true);
+  window.addEventListener('resize', syncPaging);
+  mobile.addEventListener('change', renderCards);
+  MC.on('reveal-card', e => {
+    if (!document.getElementById('card-' + e.detail.id) && MC.state.products.some(p => p.id === e.detail.id)) {
+      showAll = true;
+      renderCards();
+    }
+  });
   MC.on('products', () => { showAll = false; render(); });
   MC.on('needs', render);
   MC.on('pick', renderCards);
   MC.on('compare', renderCards);
   MC.on('flash', (e) => {
     const el = e.detail && document.getElementById('card-' + e.detail.id);
-    if (el && getComputedStyle(grid).display === 'flex') grid.scrollTo({ left: el.offsetLeft - parseFloat(getComputedStyle(grid).paddingLeft), behavior: 'smooth' });
+    if (mobile.matches) panTo(el);
   });
   render();
 })();
