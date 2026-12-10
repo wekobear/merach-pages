@@ -110,7 +110,7 @@
     header.innerHTML=`<div class="wrap topbar">
       <a href="#home" data-route="home" class="wordmark" aria-label="MERACH · ${t('回到首页','Home')}"><img src="assets/merach.png" alt="MERACH" width="104" height="14"><span class="brand-rule"></span><span class="edition">ROUTINE QUEST</span></a>
       <nav aria-label="${t('主要导航','Main navigation')}">
-        ${inGame?`<a data-route="camp" href="#camp" ${view==='camp'?'aria-current="page"':''}>${t('冒险营地','Camp')}</a><a data-route="forge" href="#forge" ${view==='forge'?'aria-current="page"':''}>${t('宝箱工坊','Forge')}</a>`:`<a class="how-link" href="#how" data-action="how">${t('怎么玩','How to play')}</a>`}
+        ${inGame?`<a data-route="camp" href="#camp" ${view==='camp'?'aria-current="page"':''}>${t('冒险营地','Camp')}</a><a data-route="forge" href="#forge" ${view==='forge'?'aria-current="page"':''}>${t('宝箱工坊','Forge')}</a>`:`<a class="showcase-link" href="#showcase" data-action="section" data-section="showcase">${t('运动素材','Video showcase')}</a><a class="how-link" href="#how" data-action="section" data-section="how">${t('怎么玩','How to play')}</a>`}
         <button type="button" class="language" data-action="language" aria-label="${t('Switch to English','切换到简体中文')}">${t('EN','中文')}</button>
       </nav>
     </div>`;
@@ -128,11 +128,12 @@
       <div class="hero-scrim"></div><div class="wrap hero-inner"><div class="hero-copy">
         ${eyebrow('2027 NEW ROUTINE QUEST',t('新年运动挑战','NEW YEAR CHALLENGE'))}
         <h1>${t('练一次，<br><em>前进一步。</em>','Show up.<br><em>Go one step further.</em>')}</h1>
-        <p class="hero-summary">${t('选择一位冒险者。每天运动打卡，带着体力出任务，逐片拼出属于你的宝箱。','Choose an adventurer. Check in after a workout, take on a challenge and build your own chest, one shard at a time.')}</p>
-        <div class="hero-actions">${btn(state?t('继续我的冒险','Continue my quest'):t('选择打卡角色','Choose my character'),state?'#camp':'#choose','primary','data-route="'+(state?'camp':'choose')+'"')}<a href="#how" class="thin-link" data-action="how">${t('看看怎么玩','See how it works')} ↓</a></div>
+        <p class="hero-summary">${t('选择一位冒险者，边打卡边做任务。用真实运动视频，留下自己使用器材的变化。','Choose an adventurer, check in and play. Share a real workout video that shows how you use your equipment and what changes along the way.')}</p>
+        <div class="hero-actions">${btn(state?t('继续我的冒险','Continue my quest'):t('选择打卡角色','Choose my character'),state?'#camp':'#choose','primary','data-route="'+(state?'camp':'choose')+'"')}<a href="#showcase" class="thin-link" data-action="section" data-section="showcase">${t('看运动视频','See workout videos')} ↓</a></div>
         <p class="hero-note">${t('允许休息 · 漏打卡不回退 · 宝箱不要求全勤','Rest days welcome. Keep your progress. No perfect streak required.')}</p>
       </div><div class="region-chip"><span>01</span><div>FIRST LIGHT VALLEY<small>${t('序章 · 晨光谷','PROLOGUE / NEW ROUTINE WORLD')}</small></div></div></div>
     </section>
+    ${globalThis.QuestUGC.render({lang})}
     <section class="wrap how" id="how" tabindex="-1">
       <div class="section-head">${eyebrow(t('冒险手册','QUEST HANDBOOK'))}<h2>${t('四步走到宝箱前。','Four steps to the chest.')}</h2><p>${t('21 天是日历期限。每一次回来，都保留之前攒下的进度。','The quest runs for 21 calendar days. Every time you return, your progress is still here.')}</p></div>
       <div class="steps">${steps.map(([i,zh,en,pz,pe],k)=>`<article><span class="step-pin">${icon(i,22)}</span><span class="step-number">0${k+1}</span><h3>${t(zh,en)}</h3><p>${t(pz,pe)}</p></article>`).join('')}</div>
@@ -187,24 +188,20 @@
             <div><span class="resource-icon energy">${icon('energy',21)}</span><div><div class="micro">${t('体力','STAMINA')}</div><div class="energy-meter" role="meter" aria-label="${t('体力','Stamina')}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${s.energy}">${Array.from({length:C.ENERGY_CAP},(_,i)=>`<i class="${i<s.energy?'filled':''}"></i>`).join('')}<strong id="energy">${s.energy}/5</strong></div></div></div>
             <div><span class="resource-icon gem">${icon('gem',21)}</span><div><div class="micro">${t('碎片','SHARDS')}</div><strong id="fragments">${s.fragments}</strong></div></div>
           </div>
-          <div class="log-card panel ${r.checkedIn?'logged':''}">
+          <div id="checkin-card" class="log-card panel ${r.checkedIn?'logged':''}">
             <div class="log-copy">${eyebrow(r.checkedIn?t('今日已打卡','CHECKED IN TODAY'):t('你的今日签到','TODAY’S CHECK-IN'))}<h2>${r.checkedIn?t('今天的资源已领取','Today’s rewards collected'):t('做一次运动打卡','Log today’s workout')}</h2><p>${r.checkedIn?t('可开始任务。每天只能领一次打卡奖励。','You can play tasks now. Check-in rewards are once a day.'):t('把今天的运动记下来，领取金币和体力。','Log some movement to collect coins and stamina.')}</p></div>
             <div class="log-actions"><div class="loot-label"><span class="count coin">${icon('coin',17)} +20</span><span class="count energy">${icon('energy',17)} +3</span></div>${action(s.chest?t('本轮已结算','Quest complete'):r.checkedIn?t('已打卡','Checked in')+icon('check',17):t('今日打卡','Check in today')+arrow(),'checkin','primary',r.checkedIn||s.chest?'disabled':'id="checkin"')}</div>
           </div>
-          <div class="board-head"><div>${eyebrow(t('消耗体力 · 收集碎片','SPEND STAMINA · EARN SHARDS'))}<h2>${t('今日任务','Today’s tasks')}</h2></div></div>
+          ${globalThis.QuestJournal.render({state:s,lang})}
+          <div class="board-head" id="tasks-heading" tabindex="-1"><div>${eyebrow(t('消耗体力 · 收集碎片','SPEND STAMINA · EARN SHARDS'))}<h2>${t('今日任务','Today’s tasks')}</h2></div></div>
           <div class="task-list" id="tasks">${['warmup','class','elite'].map(taskCard).join('')}</div>
           <div class="supply panel"><span class="task-icon">${icon('bag',23)}</span><div><strong>${t('营地补给','Camp supplies')}</strong><p>${r.supply?t('今日补给已兑换。','Today’s supply already claimed.'):t('30 金币换 2 点体力，每天一次，最多持有 5 点。','Trade 30 coins for 2 stamina, once per day. Max 5 stamina.')}</p></div>
           ${action(r.supply?t('已兑换','Claimed'):t('兑换补给','Resupply'),'supply','outline',allowSupply?'':'disabled')}</div>
+          <div class="supply panel camp-capture"><span class="task-icon">${icon('flag',23)}</span><div><strong>${t('留一段自己的运动实拍','Capture one real workout')}</strong><p>${t('拍到你和器材同框。投稿独立于打卡和宝箱。','Keep you and the equipment in frame. Sharing is separate from check-ins and chests.')}</p></div>
+          ${action(t('投稿视频','Share a video'),'submit-video','outline')}</div>
         </div>
       </div>
       <div class="camp-bottom">
-        <section class="panel calendar"><div class="mini-head"><div><p class="micro">${t('21 天日历','21-DAY JOURNAL')}</p><h2>${t('我的旅程','My journey')}</h2></div><span class="pill">${nCheckins(s.checkins)}</span></div>
-          <ol class="days">${Array.from({length:C.LAST_DAY},(_,i)=>{
-            const n=i+1, hit=s.days[n]?.checkedIn, today=n===s.day, past=n<s.day;
-            const label=t(`第 ${n} 天`,`Day ${n}`)+ (today?t('，今天',', today'):'')+(hit?t('，已打卡',', checked in'):past?t('，休息',', rest'):'');
-            return `<li class="${hit?'hit':past?'rest':'future'} ${today?'today':''}" ${today?'aria-current="date"':''}><span class="sr-only">${label}</span><span aria-hidden="true">${d2(n)}${hit?icon('check',13):past?'·':''}</span></li>`;
-          }).join('')}</ol><p class="small">${t('休息日不扣等级、金币或碎片。未使用的体力不带到次日。','Rest days don’t cost levels, coins or shards. Unspent stamina expires at day’s end.')}</p>
-        </section>
         <section class="panel chest-peek"><div><p class="micro">${t('当前碎片对应','CURRENT PROJECTED REWARD')}</p><h2>${nameTier(tier)}</h2><p class="small">${nextTier?t(`再集 ${C.TIERS[nextTier]-s.fragments} 枚碎片可达${nameTier(nextTier)}。`,`${C.TIERS[nextTier]-s.fragments} more shards to reach ${nameTier(nextTier)}.`):t('已达到最高档。第 21 天即可结算。','Top tier reached. Forge it on Day 21.')}</p></div><div class="peek-art">${chestArt(tier==='none'?'bronze':tier,!!s.chest)}</div>${btn(t('查看合成进度','View forge progress'),'#forge','textbtn','data-route="forge"')}</section>
       </div>
       <section class="panel demo" aria-label="${t('试玩工具','Playtest tools')}">
@@ -241,6 +238,8 @@
     document.body.dataset.view = view;
     chrome(view);
     main.innerHTML = view==='home'?home():view==='choose'?choose():view==='camp'?camp():forge();
+    if(view==='home')globalThis.QuestUGC.mount($('showcase'),{lang,openDialog,onSubmit:openSubmission});
+    if(view==='camp')globalThis.QuestJournal.mount($('journal'),{state,lang,onSubmit:openSubmission,onJump:goToCampPart});
   }
 
   function closeDialog() { if(dialog.open) dialog.close(); }
@@ -249,6 +248,23 @@
     closingFocus=trigger;
     $('dialog-body').innerHTML=`<header class="dialog-head"><h2 id="dialog-title">${title}</h2><button class="icon-btn" aria-label="${t('关闭','Close')}" type="button" data-action="close">${icon('close',22)}</button></header>${body}`;
     if(!dialog.open) dialog.showModal();
+  }
+  function openSubmission(trigger,day) {
+    const moment=[1,10,21].includes(day)?day:undefined;
+    const config={lang,day:moment,role:state?.role};
+    const module=globalThis.QuestSubmission;
+    openDialog(t('投稿你的运动视频','Share your workout video'),module.markup(config),trigger);
+    module.mount($('video-submission'),config);
+  }
+  function anchorTo(el,focus=true) {
+    if(!el)return;
+    if(focus){if(!el.hasAttribute('tabindex')&&el.tagName!=='BUTTON')el.tabIndex=-1;el.focus({preventScroll:true});}
+    el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  function goToCampPart(part) {
+    if(part==='checkin')anchorTo($('checkin')||$('checkin-card'));
+    if(part==='tasks')anchorTo($('tasks-heading'));
+    if(part==='forge')jump('forge');
   }
   function confirm(title,explanation,cta,key,trigger) {
     openDialog(title,`<p class="dialog-note">${explanation}</p><div class="dialog-actions">${action(t('先返回','Go back'),'close','outline')}${action(cta,key)}</div>`,trigger);
@@ -291,12 +307,15 @@
     const go=target.dataset.route;
     if(go) {e.preventDefault();jump(go);return;}
     switch(target.dataset.action){
-      case 'how':
+      case 'section': {
         e.preventDefault();
-        if(route()!=='home') jump('home',false);
-        $('how').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-        $('how').focus({preventScroll:true});
+        const section=target.dataset.section;
+        if(!['how','showcase'].includes(section))break;
+        if(location.hash!=='#'+section)history.pushState(null,'','#'+section);
+        anchorTo($(section));
         break;
+      }
+      case 'submit-video': openSubmission(target,state?.day);break;
       case 'language':
         closeDialog();
         lang=t('en','zh');write(LANG,lang);render();
@@ -308,7 +327,7 @@
       case 'checkin':
         if(apply('checkin')) {
           notice(t('打卡成功！+20 金币，+3 体力。','Checked in! +20 coins, +3 stamina.'));
-          main.querySelector('[data-action="task"]:not(:disabled)')?.focus({preventScroll:true});
+          main.querySelector('#journal [aria-current="date"]')?.focus({preventScroll:true});
         }
         break;
       case 'task': useTask(target.dataset.task,target);break;
@@ -316,7 +335,7 @@
         if(apply('supply')) { notice(t('补给到账。+2 体力。','Supplied. +2 stamina.')); main.querySelector('[data-action="task"]:not(:disabled)')?.focus({preventScroll:true}); }
         break;
       case 'advance': {
-        const advance=()=>{closeDialog();if(apply('advance')){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true});notice(t(`来到第 ${state.day} 天。`,`Day ${state.day} has begun.`));}};
+        const advance=()=>{closeDialog();if(apply('advance')){anchorTo($('journal'),false);main.querySelector('#journal [aria-current="date"]')?.focus({preventScroll:true});notice(t(`来到第 ${state.day} 天。`,`Day ${state.day} has begun.`));}};
         if(!C.dayRecord(state).checkedIn||state.energy>0) {
           pendingAdvance=advance;
           confirm(t('前往下一天？','Advance to tomorrow?'),t('今天将结束。未打卡记为休息，剩余体力清空，金币和碎片保留。','Today will close. No check-in means a rest day. Stamina resets, but coins and shards stay.'),t('确认推进','Advance'), 'advance-confirmed',target);
@@ -337,9 +356,15 @@
     }
   });
   let pendingAdvance=null;
-  const handleRoute=()=>{closeDialog();render();if(location.hash==='#how')$('how')?.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});};
+  const handleRoute=()=>{
+    closeDialog();
+    render();
+    const hash=location.hash.slice(1);
+    if(['how','showcase'].includes(hash))anchorTo($(hash),false);
+    else window.scrollTo({top:0,behavior:'instant'});
+  };
   window.addEventListener('popstate',handleRoute);
   window.addEventListener('hashchange',handleRoute);
   render();
-  if(location.hash==='#how')$('how')?.scrollIntoView();
+  if(['#how','#showcase'].includes(location.hash))requestAnimationFrame(()=>anchorTo($(location.hash.slice(1)),false));
 })();
