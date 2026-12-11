@@ -64,24 +64,96 @@
       finally{busy=false;form.querySelectorAll('input,button,select').forEach(e=>e.disabled=false);}
     };
   }
+  // Public creator features from the MERACH storefront, shown alongside approved campaign entries.
+  const featuredWorkouts = [
+  {
+    "author": "raceacrossthestates",
+    "heading": [
+      "跟着训练计划动起来",
+      "Following a training plan"
+    ],
+    "cover": "assets/workout-raceacrossthestates.webp",
+    "video": "https://merachfit.com/cdn/shop/videos/c/vp/29548745adfc4eec8275f314ab46a6c5/29548745adfc4eec8275f314ab46a6c5.HD-1080p-2.5Mbps-84616088.mp4?v=0"
+  },
+  {
+    "author": "mamirosetv",
+    "heading": [
+      "在家开始跑步",
+      "A treadmill session at home"
+    ],
+    "cover": "assets/workout-mamirosetv.webp",
+    "video": "https://merachfit.com/cdn/shop/videos/c/vp/996a2943315744d1be6dce9f3e5b2b93/996a2943315744d1be6dce9f3e5b2b93.HD-1080p-2.5Mbps-84616398.mp4?v=0"
+  },
+  {
+    "author": "joshlevitan",
+    "heading": [
+      "把划船加入日常训练",
+      "Adding rowing to a workout"
+    ],
+    "cover": "assets/workout-joshlevitan.webp",
+    "video": "https://merachfit.com/cdn/shop/videos/c/vp/a6e40c7b865a41628f7058a46e82e20d/a6e40c7b865a41628f7058a46e82e20d.HD-1080p-2.5Mbps-84616660.mp4?v=0"
+  },
+  {
+    "author": "dr.zachcolls",
+    "heading": [
+      "体验风阻划船",
+      "Trying air-resistance rowing"
+    ],
+    "cover": "assets/workout-dr.zachcolls.webp",
+    "video": "https://merachfit.com/cdn/shop/videos/c/vp/b4c315e99630489a8d0ad1ba4d490f04/b4c315e99630489a8d0ad1ba4d490f04.HD-1080p-2.5Mbps-84617915.mp4?v=0"
+  }
+];
+  function renderCommunity(){
+    const gallery=$('community-videos');
+    const clips=[...globalThis.MerachApprovedClips, ...featuredWorkouts];
+    for(const clip of clips){
+      const card=document.createElement('article');
+      card.className='p2-reel';
+      const title=t(...clip.heading);
+      const video=document.createElement('video');
+      video.playsInline=true;
+      video.preload='none';
+      video.src=clip.video;
+      video.setAttribute('aria-label',title);
+      if(clip.cover)video.poster=clip.cover;
+      const play=document.createElement('button');
+      play.type='button';
+      play.className='p2-reel-cover';
+      play.setAttribute('aria-label',t('播放：','Play: ')+title);
+      const author=document.createElement('span');
+      author.textContent=clip.author?'@'+clip.author:t('活动投稿','Challenge entry');
+      const heading=document.createElement('strong');
+      heading.textContent=title;
+      play.append(author,heading);
+      const error=document.createElement('span');
+      error.className='p2-reel-error';
+      error.setAttribute('role','status');
+      play.onclick=async()=>{
+        error.textContent='';
+        try {
+          await video.play();
+          video.focus();
+        }catch{
+          error.textContent=t('未能播放，请点按重试。','Could not play. Tap to retry.');
+        }
+      };
+      video.onplay=()=>{
+        gallery.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()});
+        play.hidden=true;
+        video.controls=true;
+      };
+      video.onended=()=>{video.controls=false;play.hidden=false;video.load()};
+      card.append(video,play,error);
+      gallery.append(card);
+    }
+  }
   function render(){
     if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';
     document.documentElement.lang=t('zh-Hans','en');document.title=t('2027 新年运动挑战 · MERACH','2027 New Year Workout Challenge | MERACH');
     $('header').innerHTML=`<div class="tq-wrap tq-header-inner"><a class="tq-brand" href="#"><img src="assets/merach.png" alt="MERACH"></a><nav class="plan-switch" aria-label="${t('方案切换','Switch version')}"><a href="plan1.html">${t('方案 1','Plan 1')}</a><a href="./" aria-current="page">${t('方案 2','Plan 2')}</a></nav><button class="tq-btn tq-lang" id="lang">${t('EN','中文')}</button></div>`;
     $('main').innerHTML=home();$('footer').textContent='MERACH';
     $('lang').onclick=()=>{if(busy)return;lang=t('en','zh');localStorage.setItem(languageKey,lang);render();};
-    const gallery=$('community-videos');
-    for(const clip of globalThis.MerachApprovedClips){
-      const video=document.createElement('video');
-      video.controls=true;video.playsInline=true;video.preload='metadata';video.src=clip.video;
-      if(clip.cover)video.poster=clip.cover;
-      const caption=document.createElement('figcaption');
-      caption.textContent=t(...clip.heading);
-      video.setAttribute('aria-label',caption.textContent);
-      const figure=document.createElement('figure');
-      figure.append(video,caption);gallery.append(figure);
-    }
-    if(!gallery.childElementCount)gallery.textContent=t('首批运动实拍将在征得投稿者同意后展示。','The first community clips will appear here with permission from their creators.');
+    renderCommunity();
     bindForm();
   }
   function route(){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();else window.scrollTo(0,0);}
