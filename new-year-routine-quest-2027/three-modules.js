@@ -15,7 +15,7 @@
       desc:['踩踏即可供电，骑行中可自动调节阻力。','Pedal to power the bike and let resistance adjust as you ride.'] }
   ];
   const icons = {
-    arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    arrow:'<path d="m9 5 7 7-7 7"/>',
     down:'<path d="M12 4v15m-6-6 6 6 6-6"/>',
     check:'<path d="m5 12 4 4L19 6"/>',
     plus:'<path d="M12 5v14M5 12h14"/>'
@@ -34,7 +34,7 @@
     ];
     // Keep each Chinese phrase whole when the heading wraps on a phone.
     return sec('prizes',`${laurel()}<span>${t('<span class="tm-keep">坚持运动，</span><span class="tm-keep">可以收获什么？</span>','<span class="tm-keep">What You Get</span>')}</span>${laurel(true)}`,`
-      <p class="tm-subline">${t('不比谁最强，给坚持多一个理由。','The challenge celebrates what it takes to keep going.')}</p>
+      <p class="tm-subline">${t('也许今天只练了一小会儿。谢谢你在忙碌的一天里，给自己留了这点时间。','Maybe today’s workout was just a few minutes. We’re glad you found that time for yourself.')}</p>
       <div class="tm-prizes">
         <article class="tm-prize tm-prize-gold">
           <span class="tm-tag">${t('每人 US$500，共 10 人','US$500 × 10')}</span>
@@ -75,9 +75,9 @@
     return {label:state.count===3?t('看记录','View results'):t('继续挑战','Continue'),action:'camp'};
   }
 
-  function challengeButton(t,state) {
+  function challengeButton(t,state,caption) {
     const {label,action,target}=challengeAction(t,state);
-    return `<button type="button" class="tq-btn tq-primary tq-challenge-btn" data-action="${action}" ${target?`data-target="${target}"`:''}>${label}${icon('arrow',18)}</button>`;
+    return `<button type="button" class="tq-btn tq-primary tq-challenge-btn" data-action="${action}" ${target?`data-target="${target}"`:''}>${caption||label}${icon('arrow',18)}</button>`;
   }
 
   function how(t,state) {
@@ -184,10 +184,10 @@
   function cta(t,state) {
     const done=state.count===3, left=3-state.count;
     const first=!state.role
-      ? `<h3 class="tm-h3">${t('准备好第一次打卡了吗？','Ready For Your First Check-In?')}</h3><p class="tm-text">${t('活动期间下单即报名。收货后选好器材，上传第一段视频，最迟 2 月 28 日。','Ordering during the campaign is your entry. When your order arrives, pick your gear and upload your first clip by February 28.')}</p>`
+      ? `<h3 class="tm-h3">${t('从你最自在的那个动作开始吧。','Start with a movement that feels like you.')}</h3><p class="tm-text">${t('活动期间下单即报名。收货后选好器材，上传第一段视频，最迟 2 月 28 日。','Ordering during the campaign is your entry. When your order arrives, pick your gear and upload your first clip by February 28.')}</p>`
       : done
         ? `<h3 class="tm-h3">${t('挑战完成','Quest Complete')}</h3><p class="tm-text">${t('三段视频都已接收。完赛礼和故事奖按活动规则发放。','All three clips are in. See the campaign rules for details on finisher gifts and story prizes.')}</p>`
-        : `<h3 class="tm-h3">${t('继续你的挑战','Keep Going')}</h3><p class="tm-text">${t(`还差 ${left} 段视频。每上传成功一段，自动记一次打卡。`,`${left} clip${left===1?'':'s'} to go. Each successful upload counts as one check-in.`)}</p>`;
+        : `<h3 class="tm-h3">${t('很高兴你又回来了。','Welcome back.')}</h3><p class="tm-text">${t(`接下来还有 ${left} 段，按自己的节奏拍。每上传成功一段，自动记一次打卡。`,`You have ${left} clip${left===1?'':'s'} to go. Film at your own pace. Each successful upload counts as one check-in.`)}</p>`;
     const main=challengeButton(t,state);
     return `<section class="tm-sec tm-sec-cta" id="join" tabindex="-1" aria-labelledby="join-title"><div class="tq-wrap">
       <h2 class="tm-h2" id="join-title">${t('新年，新习惯。','New Year. New Routine.')}</h2>
