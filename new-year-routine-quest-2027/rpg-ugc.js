@@ -19,17 +19,17 @@
     },
     {
       id:'row', role:'voyager', cover:'assets/voyager.webp',
-      equipment:['划船机','Rowing machine'],
+      equipment:['R50 Pro 风阻划船机','R50 Pro Air Rower'],
       heading:['第一桨，到今天这一桨','From my first stroke to today'],
       teaser:['从侧面拍下完整划动。','Show one complete stroke from the side.'],
       direction:['用侧面全景拍下器材和一组划动，避免把把手或脚踏裁出画面。如果要拍前后对比，尽量保持同一机位。','Use a wide side shot that includes the rower and your full stroke. Keep the same framing if you show a before-and-after.']
     },
     {
-      id:'run', role:'pacer', cover:'assets/pacer.webp',
-      equipment:['跑步机','Treadmill'],
-      heading:['我的居家跑步角','My running corner at home'],
-      teaser:['记录一次在家开跑的日常。','Capture a real session in your home setup.'],
-      direction:['用固定机位拍到人、跑步机和使用环境。开始运动后把手机留在机位上，结束时说说这个角落怎么进入了你的日常。','Set the phone down to capture you, the treadmill and your setup. End by saying how this corner became part of your routine.']
+      id:'q1s', role:'q1s', cover:'assets/q1s-cutout.png',
+      equipment:['Q1S 磁阻划船机','Q1S Magnetic Rower'],
+      heading:['找到自己的划行节奏','Find your rowing rhythm'],
+      teaser:['拍下连续三桨，留下自己的节奏。','Capture three strokes at your own pace.'],
+      direction:['将手机固定在器材侧面，让座椅和脚踏都入镜。连续拍三桨，收桨后说一句这次训练的感受。','Place your phone beside the rower with the seat and footrests in frame. Film three consecutive strokes, then share how the session felt.']
     }
   ];
 
@@ -55,7 +55,7 @@
   const t = (lang,zh,en) => lang==='zh'?zh:en;
   const text = (lang, pair) => escape(Array.isArray(pair) ? pair[lang==='zh'?0:1] ?? pair[0] : pair);
   const n = value => Number.isSafeInteger(value) && value>=0 ? value : 0;
-  const roles = new Set(['strider','rider','voyager','pacer']);
+  const roles = new Set(['strider','rider','voyager','q1s']);
   const source = input => {
     if (typeof input!=='string' || input.includes('..')) return '';
     if (/^assets\/[a-z0-9./_-]+$/i.test(input)) return input;
@@ -124,9 +124,9 @@
         <h3>${itemTitle}</h3>
         <p class="ugc-teaser">${text(lang,item.teaser)}</p>
         <div class="ugc-metrics">
-          ${info?`<span class="ugc-count">${svg('eye')}<span data-ugc-views>${fmt(lang,info.views)}</span><span class="sr-only">${text(lang,item.demo?labels.views:labels.viewsPublic)}</span></span>
+          ${info?`<span class="ugc-count">${svg('eye')}<span data-ugc-views>${fmt(lang,info.views)}</span><span class="tq-sr">${text(lang,item.demo?labels.views:labels.viewsPublic)}</span></span>
           ${item.demo?`<button class="ugc-like" type="button" data-ugc-like="${escape(item.id)}" aria-pressed="${info.liked}" aria-label="${text(lang,labels.likes)} · ${itemTitle}">${svg('heart',19)}<span data-ugc-likes>${fmt(lang,info.likes)}</span></button>`:
-            `<span class="ugc-count">${svg('heart',19)}<span>${fmt(lang,info.likes)}</span><span class="sr-only">${text(lang,labels.likes)}</span></span>`}
+            `<span class="ugc-count">${svg('heart',19)}<span>${fmt(lang,info.likes)}</span><span class="tq-sr">${text(lang,labels.likes)}</span></span>`}
           <span class="ugc-heat">${svg('heat',16)} <span>${text(lang,labels.heat)}<strong data-ugc-heat>${fmt(lang,score(info))}</strong></span></span>`:
             `<span class="ugc-heat ugc-pending">${t(lang,'热度待同步','Heat unavailable')}</span>`}
         </div>
@@ -139,14 +139,13 @@
       ?t(lang,'当前展示拍摄参考，尚无真实投稿。试玩热度＝本机打开次数＋3×喜欢。','Filming examples only, no real submissions yet. Demo heat = opens on this browser + 3 × likes.')
       :t(lang,'仅展示经审核的视频。热度＝观看数＋3×点赞，未同步指标不计入。','Approved videos only. Heat = views + 3 × likes. Clips without verified metrics are unranked.');
     return `<section class="ugc-section" id="showcase" aria-labelledby="ugc-heading" tabindex="-1">
-      <div class="wrap ugc-inner">
+      <div class="tq-wrap ugc-inner">
         <div class="ugc-head">
           <div>
-            <p class="eyebrow"><span class="rune" aria-hidden="true">✦</span> ROUTINE REELS <span class="eyebrow-divider" aria-hidden="true">/</span> ${t(lang,'运动实拍征集','CALL FOR WORKOUT CLIPS')}</p>
-            <h2 id="ugc-heading">${t(lang,'把你的训练拍下来。','Show how you move.')}</h2>
+            <h2 id="ugc-heading">${t(lang,'视频拍摄参考','Filming references')}</h2>
             <p class="ugc-intro">${t(lang,'拍一段你正在使用 MERACH 器材的视频。把人、器材和动作拍进同一个画面，就够了。','Film a short clip using your MERACH equipment. Keep yourself, the gear and the movement in the same shot.')}</p>
           </div>
-          <button class="btn primary ugc-submit" type="button" data-ugc-submit>${svg('upload',19)} ${t(lang,'投稿视频','Submit a video')}</button>
+          <button class="tq-btn tq-primary ugc-submit" type="button" data-ugc-submit>${svg('upload',19)} ${t(lang,'投稿视频','Submit a video')}</button>
         </div>
         <div class="ugc-toolbar">
           <div class="ugc-status">
@@ -154,7 +153,7 @@
             <p class="ugc-hint" id="ugc-hint">${hint}</p>
           </div>
           <div class="ugc-controls">
-            <label class="sr-only" for="ugc-sort">${t(lang,'素材排序','Sort clips')}</label>
+            <label class="tq-sr" for="ugc-sort">${t(lang,'素材排序','Sort clips')}</label>
             <select class="ugc-sort" id="ugc-sort">
               <option value="default">${showingRefs?t(lang,'默认顺序','Default order'):t(lang,'最新发布','Latest')}</option>
               <option value="heat">${t(lang,'热度优先','Highest heat')}</option>
@@ -171,10 +170,10 @@
             <span class="ugc-end-icon">${svg('video',26)}</span>
             <h3>${t(lang,'下一段镜头，由你来拍。','The next clip is yours.')}</h3>
             <p>${t(lang,'记录你真实使用器材的片段。精选素材经审核后在这里展示。','Capture your real workout. Selected clips appear here after review.')}</p>
-            <button class="btn outline" type="button" data-ugc-submit>${t(lang,'投稿视频','Submit a video')} ${svg('plus',16)}</button>
+            <button class="tq-btn tq-ghost" type="button" data-ugc-submit>${t(lang,'投稿视频','Submit a video')} ${svg('plus',16)}</button>
           </li>
         </ul>
-        <p class="sr-only" data-ugc-feedback role="status" aria-live="polite"></p>
+        <p class="tq-sr" data-ugc-feedback role="status" aria-live="polite"></p>
       </div>
     </section>`;
   }

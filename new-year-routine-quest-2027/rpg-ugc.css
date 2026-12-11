@@ -40,7 +40,7 @@
 }
 .ugc-card.role-rider{--ugc-tint:#3b4962;--ugc-light:#8daac9}
 .ugc-card.role-voyager{--ugc-tint:#2d5452;--ugc-light:#79bcb6}
-.ugc-card.role-pacer{--ugc-tint:#614538;--ugc-light:#d0a47c}
+.ugc-card.role-q1s{--ugc-tint:#614538;--ugc-light:#d0a47c}
 .ugc-thumb{
   position:relative;isolation:isolate;overflow:hidden;width:100%;min-width:0;aspect-ratio:9/9.4;display:grid;
   place-items:center;padding:9px;border:0;text-align:left;border-radius:0;color:var(--text);

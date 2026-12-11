@@ -201,11 +201,11 @@
 
   function render(language,state) {
     const t=(zh,en)=>language==='en'?en:zh;
-    return `<div class="tm">${prizes(t)}${how(t,state)}${clips(t)}${machines(t)}${dates(t)}${faq(t)}${cta(t,state)}</div>`;
+    return `<div class="tm">${prizes(t)}${how(t,state)}${clips(t)}${QuestUGC.render({lang:language})}${machines(t)}${dates(t)}${faq(t)}${cta(t,state)}</div>`;
   }
   function nav(language) {
     const t=(zh,en)=>language==='en'?en:zh;
-    return `<nav class="tq-nav" aria-label="${t('页面导航','Page sections')}">${[['prizes',t('奖品','Prizes')],['how',t('怎么参与','How It Works')],['machines',t('活动设备','Gear')],['dates',t('赛程','Dates')],['faq',t('常见问题','FAQ')]].map(([id,label])=>`<button type="button" data-action="jump" data-target="${id}">${label}</button>`).join('')}</nav>`;
+    return `<nav class="tq-nav" aria-label="${t('页面导航','Page sections')}">${[['prizes',t('奖品','Prizes')],['how',t('怎么参与','How It Works')],['showcase',t('拍摄参考','Filming tips')],['machines',t('活动设备','Gear')],['dates',t('赛程','Dates')],['faq',t('常见问题','FAQ')]].map(([id,label])=>`<button type="button" data-action="jump" data-target="${id}">${label}</button>`).join('')}</nav>`;
   }
   function footer(language) {
     const t=(zh,en)=>language==='en'?en:zh;
