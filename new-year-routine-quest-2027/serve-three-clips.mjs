@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, mkdtemp, open, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ const MAX_VIDEO = 200 * 1024 * 1024;
 const UUID = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
 const ROLES = new Set(['strider', 'rider', 'voyager', 'pacer', 'q1s']);
 const TYPE = {
+  '.mp4':'video/mp4', '.webm':'video/webm',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2',
@@ -293,6 +294,49 @@ async function main() {
     }
   }
 
+  async function singleEntry(req,res) {
+    if(req.method!=='POST')return reject(req,res,405,'method_not_allowed');
+    const client=req.headers['x-entry-id'];
+    if(!UUID.test(client||''))return reject(req,res,400,'invalid_entry',true);
+    let entry;
+    try {
+      const fields=JSON.parse(decodeURIComponent(req.headers['x-entry-details']||''));
+      entry=Object.fromEntries(['email','order','country'].map(k=>[k,fields[k].trim()]));
+      entry.collaboration=fields.collaboration===true;
+    } catch {return reject(req,res,400,'invalid_entry',true);}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email)||entry.email.length>254||!entry.order||entry.order.length>100||!['US','CA','AU'].includes(entry.country))return reject(req,res,400,'invalid_entry',true);
+    const mime=(req.headers['content-type']||'').split(';')[0];
+    if(!ALLOWED_MIMES.has(mime))return reject(req,res,422,'invalid_video',true);
+    if(Number(req.headers['content-length'])>MAX_VIDEO)return reject(req,res,413,'file_too_large',true);
+    const root=join(clipsRoot,'single-entry');
+    await mkdir(root,{recursive:true,mode:0o700});
+    const orderKey=createHash('sha256').update(entry.country+'|'+entry.order.toUpperCase()).digest('hex');
+    const target=join(root,orderKey);
+    if(inFlight.has(orderKey))return reject(req,res,409,'upload_in_progress',true);
+    inFlight.add(orderKey);
+    let pending;
+    try {
+      try {
+        const previous=JSON.parse(await readFile(join(target,'entry.json'),'utf8'));
+        req.resume();
+        return previous.client===client?json(res,200,{receipt:previous.receipt}):json(res,409,{error:'order_already_entered'});
+      } catch(e){if(e.code!=='ENOENT')throw e;}
+      pending=await mkdtemp(join(root,'.pending-'));
+      const type=await storeClip(req,join(pending,'video'),mime);
+      await rename(join(pending,'video'),join(pending,'video.'+type));
+      const receipt=randomUUID();
+      await writeFile(join(pending,'entry.json'),JSON.stringify({entry,client,receipt,date:new Date().toISOString()}),{mode:0o600,flush:true});
+      await rename(pending,target);pending=null;
+      json(res,201,{receipt});
+    } catch(e){
+      if(e instanceof UploadError)return reject(req,res,e.code,e.message,true);
+      throw e;
+    } finally {
+      inFlight.delete(orderKey);
+      if(pending)await rm(pending,{recursive:true,force:true});
+    }
+  }
+
   const server = createServer(async (req, res) => {
     try {
       const address = server.address();
@@ -303,6 +347,7 @@ async function main() {
       let path;
       try { path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
       catch { return reject(req, res, 400, 'bad_request'); }
+      if (path==='/__routine/single-entry')return await singleEntry(req,res);
       if (path.startsWith('/__routine/')) return await api(req, res, path);
       await serve(req, res, path);
     } catch (err) {

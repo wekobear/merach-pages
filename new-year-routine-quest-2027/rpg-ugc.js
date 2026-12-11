@@ -33,11 +33,7 @@
     }
   ];
 
-  // Publish an entry here only once the video is approved for this showcase.
-  // Shape: {id, role, cover, video, equipment:[zh,en], heading:[zh,en],
-  //         teaser:[zh,en], publishedAt:'YYYY-MM-DD', metrics:{views,likes}}.
-  // Omit metrics when no verified counts are available. Do not put private clip URLs here.
-  const approvedClips = [];
+  const approvedClips = globalThis.MerachApprovedClips || [];
 
   const paths = {
     video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
