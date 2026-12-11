@@ -239,6 +239,15 @@
     main.querySelectorAll('.tm-faq details').forEach((item,index)=>{
       if(index<disclosureState.length)item.open=disclosureState[index];
     });
+    if(!camp())QuestUGC.mount($('showcase'),{
+      lang:language,
+      openDialog:(title,body,trigger)=>show(title,body,trigger,'reference'),
+      onSubmit:()=>{
+        if(!role){scrollToTarget('picker');return;}
+        go('camp');
+        if(doneCount()<MAX_STEPS && receiver!=='loading')showUpload(main.querySelector('.tq-action-copy button'));
+      }
+    });
     foot.hidden=camp();
     foot.innerHTML=camp()?'':globalThis.ThreeQuestModules.footer(language);
     stickyAction();
@@ -251,10 +260,11 @@
     dialogInner.innerHTML=`<header class="tq-modal-head"><h2 id="quest-dialog-title" tabindex="-1">${title}</h2>${btn(icon('close',21),'close','tq-close',`aria-label="${t('关闭','Close')}"`)}</header>${body}`;
     if(!dialog.open)dialog.showModal();
     // Open on the task itself: the file picker for uploading.
-    $('tq-clip-file').focus({preventScroll:true});
+    (kind==='upload'?$('tq-clip-file'):$('quest-dialog-title')).focus({preventScroll:true});
   }
   dialog.addEventListener('cancel',event=>{if(uploading)event.preventDefault();});
   dialog.addEventListener('close',()=>{
+    dialog.querySelector('video')?.pause();
     if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
     if(returningFocus?.isConnected)returningFocus.focus();
     returningFocus=null;
