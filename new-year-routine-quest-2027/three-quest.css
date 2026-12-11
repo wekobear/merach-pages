@@ -254,3 +254,18 @@ form:has(#tq-clip-file:disabled) .tq-file{cursor:default;opacity:.72}
 .tq-entry label{display:grid;align-content:start;gap:4px;font-size:14px}
 .tq-entry input,.tq-entry select{min-width:0;width:100%;min-height:44px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--panel);color:var(--text);font:inherit}
 @media(max-width:600px){.tq-entry{grid-template-columns:1fr}.tq-entry input,.tq-entry select{font-size:16px}}
+dialog[data-kind="reward"]{width:min(400px,calc(100% - 32px))}
+dialog[data-kind="reward"] .tq-modal-head h2{font-size:clamp(21px,5vw,27px)}
+.tq-reward-reveal{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:12px;padding:12px 12px 24px;background:radial-gradient(ellipse at 50% 36%,#f5deb0 0,#d4c5a0 44%,#bdaf89 100%);color:#253c32}
+.tq-reward-reveal img{display:block;width:min(55%,168px);margin:auto}
+.tq-reward-reveal h3{font-size:24px;margin:2px 0}
+.tq-reward-reveal p{margin:0;font-size:13px}
+.tq-ribbons{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tq-ribbons i{position:absolute;top:-15px;width:6px;height:13px;border-radius:2px;animation:tq-confetti 1.8s var(--delay) ease-in both}
+@keyframes tq-confetti{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--drift),310px) rotate(var(--spin));opacity:0}}
+@media(prefers-reduced-motion:reduce){.tq-ribbons i{animation:none}.tq-ribbons i:nth-child(4n){top:12%;transform:rotate(25deg)}}
+.plan-switch{display:inline-flex;flex:none;align-items:center;padding:3px;background:#1d3027;border:1px solid #536257;border-radius:6px;margin-left:auto}
+.plan-switch a{display:grid;place-items:center;min-height:36px;min-width:50px;padding:0 8px;font-size:13px;text-decoration:none;color:#dce5dc;border-radius:3px;white-space:nowrap}
+.plan-switch a[aria-current]{background:#f4d89a;color:#263022;font-weight:600}
+@media(max-width:420px){.plan-switch a{min-width:44px;padding:0 5px}.tq-header-inner{gap:5px}}
+@media(min-width:1020px) and (max-width:1199px){.tq-header-inner:has(.plan-switch) .tq-brand b,.tq-header-inner:has(.plan-switch) .tq-brand span{display:none}}

@@ -218,5 +218,5 @@
       </ul></div>`;
   }
 
-  globalThis.ThreeQuestModules = Object.freeze({render,nav,footer,challengeAction,challengeButton});
+  globalThis.ThreeQuestModules = Object.freeze({render,nav,footer,machines,challengeAction,challengeButton});
 })();

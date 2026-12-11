@@ -44,7 +44,18 @@
   };
   const icon=(key,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`;
   function drawChest() {
-    return `<svg viewBox="0 0 100 88" class="tq-chest" aria-hidden="true"><ellipse cx="50" cy="75" rx="39" ry="8" fill="#253516" opacity=".32"/><path d="m16 57 35 18 33-19-31-16z" fill="#5e5a2a"/><path d="M19 33 51 47v24L19 56Z" fill="#a56a2d" stroke="#664719" stroke-width="1.5"/><path d="m51 47 30-16v24L51 71Z" fill="#c18439" stroke="#664719" stroke-width="1.5"/><path d="M19 34c-2-13 1-22 9-25l32 14c10 4 18 10 21 9L51 49Z" fill="#dd9f49" stroke="#76511e" stroke-width="1.5"/><path d="m28 9 29-7c5-1 11 1 15 6l10 11c5 6 4 10-1 13L51 49c-2-14-10-23-20-28z" fill="#f4c968" stroke="#76511e" stroke-width="1.4"/><path d="m33 9 25 11 9 9-8 5-7-8-27-13Zm-9 27 7 3v23l-7-3Zm37 10 9-4v17l-9 5Z" fill="#fff1aa"/><path d="m44 45 10 5v10l-10-4Z" fill="#ffdf79" stroke="#684623" stroke-width="1.6"/><path d="m48 50 3 1v4l-3-1Z" fill="#684623"/><path d="m11 17 3 5 3-5-3-5zm80 22 3 5 3-5-3-5z" fill="#fff1ab"/></svg>`;
+    return `<svg class="tq-chest" viewBox="0 0 116 94" aria-hidden="true">
+      <ellipse cx="59" cy="85" rx="47" ry="6" fill="#13221d" opacity=".42"/>
+      <g stroke="#402a19" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M9 44h80v37H13z" fill="#99502e"/><path d="m89 44 17-9-3 36-14 10z" fill="#61351f"/>
+        <path d="M9 44c0-17 4-27 16-30l60-5c12-1 20 9 21 26l-17 9z" fill="#d18949"/>
+        <path d="M72 11c12-2 17 15 17 33l17-9c-1-17-9-27-21-26z" fill="#92542e"/>
+        <path d="M9 40h80l17-9v8l-17 9H9zM13 73h76l15-8v7l-15 10H13z" fill="#f7c75b"/>
+        <path d="M19 39c0-11 2-21 9-25l8-1c-6 5-9 15-9 26zm50 0c0-13-2-23-8-28l9-1c6 6 9 15 9 29zM20 48h7v25h-7zm51 0h8v25h-8z" fill="#edb749"/>
+        <path d="M42 38h18v17l-9 5-9-5z" fill="#ffdc79"/>
+      </g><path d="M49 49a3 3 0 1 1 4 0l1 4h-6z" fill="#563a21"/>
+      <path d="m98 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff2b2"/>
+    </svg>`;
   }
   const btn=(label,act,cls='tq-primary',extra='')=>`<button type="button" class="tq-btn ${cls}" data-action="${act}" ${extra}>${label}</button>`;
   const roleLabel=()=>role?tr(titles[role].role):'';
@@ -136,7 +147,7 @@
   function stickyAction() {
     const done=receipts.length===MAX_STEPS;
     const spec=view==='camp'&&role
-      ?done?{label:t('查看奖品','See Prizes'),action:'jump',target:'prizes'}:{label:t(`第 ${receipts.length+1} 次打卡`,`Check In ${receipts.length+1}`),action:'upload'}
+      ?done?{label:t('打开宝箱','Open chest'),action:'reward'}:{label:t(`第 ${receipts.length+1} 次打卡`,`Check In ${receipts.length+1}`),action:'upload'}
       :ThreeQuestModules.challengeAction(t,{role,count:receipts.length});
     stickyBtn.textContent=spec.label;
     stickyBtn.dataset.action=spec.action;
@@ -147,6 +158,7 @@
   function header() {
     return `<div class="tq-wrap tq-header-inner"><a class="tq-brand" href="./" data-action="home" aria-label="MERACH · ${t('首页','Home')}"><img src="assets/merach.png" alt="MERACH" width="104" height="14"><span aria-hidden="true"></span><b>${t('新年新习惯挑战','The New Routine Challenge')}</b></a>
       ${globalThis.ThreeQuestModules.nav(language)}
+      <nav class="plan-switch" aria-label="${t('方案切换','Switch version')}"><a href="plan1.html" aria-current="page">${t('方案 1','Plan 1')}</a><a href="./">${t('方案 2','Plan 2')}</a></nav>
       ${btn(t('EN','中文'),'lang','tq-lang',`aria-label="${t('Switch to English','切换简体中文')}"`)}</div>`;
   }
   function home() {
@@ -195,7 +207,7 @@
         const status=index<=count?'done':index===count+1?'now':'next';
         return `<div class="tq-stone tq-stone-${index} is-${status}">${isometricTile(status,index)}${role&&status==='now'?`<span class="tq-pawn"><img src="assets/game/${titles[role].portrait||role}.jpg" alt="" width="44" height="44"></span>`:''}</div>`;
       }).join('')}</div>
-      <button type="button" class="tq-chest-btn" data-action="jump" data-target="prizes" aria-label="${finished?t('已解锁，查看完赛礼','Unlocked · See The Finisher Gift'):t('查看完赛礼','See The Finisher Gift')}">${drawChest()}<span>${finished?t('已解锁','Unlocked'):t('完赛礼','Finisher Gift')}</span></button>
+      <button type="button" class="tq-chest-btn" data-action="${finished?'reward':'jump'}" ${finished?'aria-haspopup="dialog"':'data-target="prizes"'} aria-label="${finished?t('已解锁，查看完赛礼','Unlocked · See The Finisher Gift'):t('查看完赛礼','See The Finisher Gift')}">${drawChest()}<span>${finished?t('打开宝箱','Open chest'):t('完赛礼','Finisher Gift')}</span></button>
     </div>`;
   }
   function journey() {
@@ -216,7 +228,7 @@
             const status=completed?'done':active?'now':'next';
             return `<li class="is-${status}" ${active?'aria-current="step"':''}><span class="tq-step-number">${completed?icon('check',15):p2(index)}</span><div><strong>${tr(item.short)}</strong><small>${completed?t('打卡成功','Checked In'):active?t('下一段要拍','Next Clip'):t('稍后开始','Upcoming')}</small></div></li>`;
           }).join('')}</ol>
-          ${!role?`<div class="tq-action-copy">${ThreeQuestModules.challengeButton(t,{role,count})}</div>`:finished?`<div class="tq-action-copy">${btn(t('查看奖品','See Prizes')+icon('arrow',17),'jump','tq-primary','data-target="prizes"')}<p class="tq-small">${t('当前为本机预览，不进入正式审核，也不发奖。','This is a local preview. Nothing is judged or awarded.')}</p></div>`:
+          ${!role?`<div class="tq-action-copy">${ThreeQuestModules.challengeButton(t,{role,count})}</div>`:finished?`<div class="tq-action-copy">${btn(t('打开宝箱','Open chest')+icon('gift',17),'reward','tq-primary','aria-haspopup="dialog"')}<p class="tq-small">${t('当前为本机预览，不进入正式审核，也不发奖。','This is a local preview. Nothing is judged or awarded.')}</p></div>`:
           `<div class="tq-action-copy"><p>${tr(current.prompt)}</p>
           ${btn((receiver==='loading'?t('读取打卡进度…','Checking Your Progress…'):t(`第 ${count+1} 次打卡`,`Check In ${count+1}`))+icon('camera',19),'upload','tq-primary',receiver==='loading'?'disabled':'')}
           <p class="tq-small">${t('人和所选器材同框即可。','Keep yourself and the equipment in the shot.')}</p></div>`}
@@ -247,6 +259,19 @@
     foot.innerHTML=globalThis.ThreeQuestModules.footer(language);
     stickyAction();
     watchPrimary();
+  }
+
+  function showReward(trigger) {
+    if(doneCount()!==MAX_STEPS)return;
+    const colors=['#ffdb78','#ff9475','#a6e2cc','#93ccfa'];
+    const ribbons=Array.from({length:32},(_,i)=>
+      `<i style="left:${(i*37)%100}%;--delay:${(i%7)*65}ms;--drift:${(i%9-4)*12}px;--spin:${i%2?260:-220}deg;background:${colors[i%4]}"></i>`).join('');
+    show(t('完赛宝箱已开启','Finisher chest unlocked'),`
+      <div class="tq-reward-reveal"><div class="tq-ribbons" aria-hidden="true">${ribbons}</div>
+        <img src="assets/finisher-bottle.svg" width="168" height="184" alt="">
+        <h3>${t('运动水壶','Sport water bottle')}</h3>
+        <p>${t('完赛礼示意','Finisher gift preview')}</p>
+      </div>`,trigger,'reward');
   }
 
   function show(title,body,trigger,kind) {
@@ -415,6 +440,7 @@
       }
       case 'jump':scrollToTarget(hit.dataset.target);break;
       case 'rules':event.preventDefault();scrollToTarget('official-rules');break;
+      case 'reward':showReward(hit);break;
       case 'upload':showUpload(hit);break;
       case 'close':closeModal();break;
       case 'lang':{
