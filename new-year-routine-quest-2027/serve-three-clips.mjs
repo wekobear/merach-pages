@@ -183,6 +183,7 @@ async function snapshot(folder) {
     if (!ROLES.has(role) || (state.role && state.role !== role) || receipt.step !== step || !UUID.test(receipt.id) || !Number.isFinite(Date.parse(receipt.date))) {
       throw new Error('Invalid stored receipt');
     }
+    if(receipt.entry)state.entrySaved=true;
     state.role = role;
     state.receipts.push({ step, id: receipt.id, date: receipt.date });
   }
@@ -249,6 +250,16 @@ async function main() {
         return;
       }
       if (step !== state.receipts.length + 1) return reject(req, res, 409, 'step_out_of_order', true);
+      let entry;
+      if (!state.entrySaved) {
+        try {
+          const body = JSON.parse(decodeURIComponent(req.headers['x-quest-entry'] || ''));
+          entry = Object.fromEntries(['handle','email','order','country'].map(k=>[k,body[k].trim()]));
+        } catch { return reject(req,res,400,'invalid_entry',true); }
+        if (!/^@?[A-Za-z0-9_.]{1,30}$/.test(entry.handle) || !/^[^\s@]+@[^\s@]+$/.test(entry.email) ||
+            entry.email.length>254 || !entry.order || entry.order.length>100 || !['US','CA','AU'].includes(entry.country))
+          return reject(req,res,400,'invalid_entry',true);
+      }
       const length = req.headers['content-length'];
       if (length && Number(length) > MAX_VIDEO) return reject(req, res, 413, 'file_too_large', true);
       if (length === '0') return reject(req, res, 422, 'empty_video');
@@ -259,7 +270,7 @@ async function main() {
       const kind = await storeClip(req, join(pending, 'video'), mime);
       await rename(join(pending, 'video'), join(pending, `video.${kind}`));
       const receipt = { step, id: randomUUID(), date: new Date().toISOString() };
-      await writeFile(join(pending, 'receipt.json'), JSON.stringify({ ...receipt, role }), { mode: 0o600, flag: 'wx', flush: true });
+      await writeFile(join(pending, 'receipt.json'), JSON.stringify({ ...receipt, role, entry }), { mode: 0o600, flag: 'wx', flush: true });
       try {
         await rename(pending, join(folder, index));
         pending = null;
@@ -270,7 +281,7 @@ async function main() {
         if (existing.receipts.length >= step) return json(res, 200, existing);
         throw err;
       }
-      json(res, 201, { role, receipts: [...state.receipts, receipt] });
+      json(res, 201, { role, entrySaved:true, receipts: [...state.receipts, receipt] });
     } catch (err) {
       if (err instanceof UploadError) return reject(req, res, err.code, err.message, true);
       throw err;
