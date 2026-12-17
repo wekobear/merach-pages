@@ -1015,6 +1015,8 @@ h1, h2, h3 { font-weight: 600; }
   border: 1px solid #ffffffb3;
   border-radius: 6px;
 }
+/* The responsive source must not create an empty row above the arrow. */
+.v3l-group-caption source { display: none; }
 .v3l-group-caption img { width: 24px; }
 .v3l-controls {
   display: flex;
@@ -1088,8 +1090,9 @@ h1, h2, h3 { font-weight: 600; }
   .v3l-story:hover .v3l-play { background-color: #ffffff80; }
   .v3l-benefit:hover, .v3l-product:hover { outline-color: var(--primary); }
   .v3l-benefit:hover { background-color: var(--ice); }
-  .v3l-benefit:hover img { filter: brightness(0) saturate(100%) invert(60%) sepia(99%) saturate(1626%) hue-rotate(161deg) brightness(102%); }
-  .v3l-product:hover .v3l-more, .v3l-guide:hover .v3l-guide-copy { color: var(--primary-text); }
+  .v3l-benefit:hover img,
+  .v3l-guide:hover .v3l-guide-copy img { filter: brightness(0) saturate(100%) invert(60%) sepia(99%) saturate(1626%) hue-rotate(161deg) brightness(102%); }
+  .v3l-product:hover .v3l-more { color: var(--primary-text); }
   .v3l-group:hover .v3l-group-caption picture { background-color: #ffffff40; }
 }
 
