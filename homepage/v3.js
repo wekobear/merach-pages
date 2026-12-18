@@ -59,29 +59,45 @@ function bindChoices(buttons, select) {
 // Match scroll snap positions, including a final card aligned to the right edge.
 function setupRail(track, dots, onWideSelect) {
   let cards = [];
+  let stops = [];
   let controls = [];
   let frame;
-  const position = card => Math.min(
-    card.offsetLeft - cards[0].offsetLeft,
-    track.scrollWidth - track.clientWidth
-  );
+  function measureStops() {
+    if (!phoneView.matches) return cards.map((_, index) => index);
+    const end = track.scrollWidth - track.clientWidth;
+    if (!end || cards.length < 2) return [0];
+
+    // Page small equipment cards together. Wider stories advance one card at a time.
+    const stride = cards[1].offsetLeft - cards[0].offsetLeft;
+    const step = track.classList.contains("v3-items") ? Math.max(1, Math.floor(track.clientWidth / stride)) : 1;
+    const positions = [0];
+    for (let i = step; i < cards.length; i += step) {
+      const left = cards[i].offsetLeft - cards[0].offsetLeft;
+      // Merge a near-duplicate final stop into the right-aligned page.
+      if (end - left < stride / 2) break;
+      positions.push(left);
+    }
+    positions.push(end);
+    return positions;
+  }
 
   function sync() {
     if (!phoneView.matches || !cards.length) return;
-    const distances = cards.map(card => Math.abs(position(card) - track.scrollLeft));
+    const distances = stops.map(stop => Math.abs(stop - track.scrollLeft));
     press(controls, distances.indexOf(Math.min(...distances)));
   }
   function refresh() {
     cards = Array.from(track.children).filter(card => card.getClientRects().length);
-    controls = cards.map((card, index) => {
+    stops = measureStops();
+    controls = stops.map((_, index) => {
       const button = document.createElement("button");
-      button.setAttribute("aria-label", "Show slide " + (index + 1) + " of " + cards.length);
+      button.setAttribute("aria-label", "Show slide " + (index + 1) + " of " + stops.length);
       button.addEventListener("click", () => {
         if (!phoneView.matches) {
           onWideSelect?.(index);
           return;
         }
-        track.scrollTo({ left: position(card), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        track.scrollTo({ left: stops[index], behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       });
       return button;
     });
@@ -94,7 +110,14 @@ function setupRail(track, dots, onWideSelect) {
     frame = requestAnimationFrame(sync);
   }
   track.addEventListener("scroll", scheduleSync, { passive: true });
-  new ResizeObserver(scheduleSync).observe(track);
+  new ResizeObserver(() => {
+    if (phoneView.matches) {
+      const next = measureStops();
+      if (next.length !== stops.length) refresh();
+      else stops = next;
+    }
+    scheduleSync();
+  }).observe(track);
   phoneView.addEventListener("change", refresh);
   refresh();
   return refresh;
@@ -124,6 +147,7 @@ bindChoices(hero.querySelectorAll(".v3-dots button"), index => {
 
 const categoryButtons = document.querySelectorAll("#categories .v3-switch button");
 const items = Array.from(document.querySelectorAll(".v3-item"));
+setupRail(document.querySelector(".v3-items"), document.querySelector("#categories .v3-dots"));
 const catalog = items.map(item => ({
   name: item.querySelector(".item-name span").textContent,
   photo: item.querySelector(".item-art img").getAttribute("src")
@@ -155,10 +179,10 @@ items.forEach((item, i) => {
 const feature = document.getElementById("feature-detail");
 const featurePhoto = feature.querySelector("img");
 const features = [
-  [feature.querySelector("small").textContent, feature.querySelector("h3").textContent,
-    feature.querySelector("p").textContent, featurePhoto.getAttribute("src"), featurePhoto.alt],
+  ["<42 dB Glide", "Gym-Grade Fluidity", "Aluminum pulleys and sealed bearings keep each repetition smooth and quiet.", "./assets/p16-spot-fluidity.jpg", "P16 bearings"],
   ["180° Dual Arc", "Natural Biomechanics", "Independent swivel arms follow the path of each movement.", "./assets/p16-spot-biomechanics.jpg", "P16 cable arm"],
-  ["<42 dB Glide", "Gym-Grade Fluidity", "Aluminum pulleys and sealed bearings keep each repetition smooth and quiet.", "./assets/p16-spot-fluidity.jpg", "P16 bearings"]
+  [feature.querySelector("small").textContent, feature.querySelector("h3").textContent,
+    feature.querySelector("p").textContent, featurePhoto.getAttribute("src"), featurePhoto.alt]
 ];
 const pins = document.querySelectorAll(".feature-pin");
 function selectFeature(index = -1) {
@@ -393,11 +417,6 @@ bindChoices(benefitPages, index => {
 benefits.addEventListener("scroll", () => {
   press(benefitPages, Number(benefits.scrollLeft > benefits.clientWidth / 2));
 }, { passive: true });
-
-const devices = document.querySelector(".v3l-devices");
-bindChoices(document.querySelectorAll(".v3l-app .v3-switch button"), index => {
-  devices.classList.toggle("is-alternate", index === 1);
-});
 
 const gallery = document.querySelector(".v3l-gallery");
 const refreshReviews = setupRail(gallery, gallery.nextElementSibling);
