@@ -215,7 +215,6 @@ h1, h2, h3 { font-weight: 600; }
 .v3-spaces .v3-switch button:first-child { flex-basis: 92px; }
 .v3-spaces .v3-switch button:last-child { flex: 0 0 130px; }
 .v3-switch [aria-pressed="true"] { background: white; }
-.v3-switch button:hover { color: var(--primary-text); }
 .v3-items, .space-grid { display: grid; gap: var(--card-gap); }
 .v3-items {
   /* Let the middle track take any remainder, keeping the edges on the gutter. */
