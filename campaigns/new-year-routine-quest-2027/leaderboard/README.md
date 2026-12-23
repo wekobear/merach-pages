@@ -1,6 +1,6 @@
 # 方案二 · 视频投稿人气榜
 
-在活动目录 `new-year-routine-quest-2027` 运行以下命令。已包含前端构建产物，无须先安装依赖。
+在活动目录 `campaigns/new-year-routine-quest-2027` 运行以下命令。已包含前端构建产物，无须先安装依赖。
 
 ```sh
 node serve-three-clips.mjs --port 45127

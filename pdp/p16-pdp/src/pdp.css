@@ -1,6 +1,6 @@
-@import "../../design-system/src/index.css";
+@import "../../../design-system/src/index.css";
 @source "./";
-@source "../../design-system/src/components/merach-ui";
+@source "../../../design-system/src/components/merach-ui";
 @source not "../tests";
 @source not "../INVARIANTS.md";
 

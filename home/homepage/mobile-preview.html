@@ -132,13 +132,20 @@
   </div>
 
   <script>
-    const isV3 = new URLSearchParams(location.search).get("v") === "3";
-    const previewPath = isV3 ? "./v3.html" : "./index.html";
+    const params = new URLSearchParams(location.search);
+    const isV3 = params.get("v") === "3";
+    const isSheet = isV3 && params.get("view") === "states";
+    const previewPath = isSheet ? "./v3.html?view=states" : isV3 ? "./v3.html" : "./index.html";
     document.querySelector("iframe").src = previewPath;
     document.querySelector(".toolbar a").href = previewPath;
     if (isV3) {
       document.title = "MERACH — 首页方案 3 · 移动端预览";
-      document.querySelector(".toolbar-title").textContent = "MERACH 首页方案 3";
+      document.querySelector(".toolbar-title").textContent = isSheet ? "MERACH 首页交互状态" : "MERACH 首页方案 3";
+      const toggle = document.createElement("a");
+      toggle.className = "pill-btn";
+      toggle.href = isSheet ? "?v=3" : "?v=3&view=states";
+      toggle.textContent = isSheet ? "查看首页" : "查看交互状态";
+      document.querySelector(".toolbar").append(toggle);
     }
     const screen = document.getElementById("phoneScreen");
     const btns = document.querySelectorAll(".pill-btn[data-w]");
