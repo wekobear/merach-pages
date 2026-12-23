@@ -96,8 +96,8 @@ test('all JSX excludes arrow characters, external Link, and gallery counters', (
 
 test('Tailwind scans the design system and emits declarations for relied-on utilities', () => {
   const source = read('../src/pdp.css');
-  assert.match(source, /@import ["']\.\.\/\.\.\/design-system\/src\/index\.css["']/);
-  assert.match(source, /@source ["']\.\.\/\.\.\/design-system\/src\/components\/merach-ui["']/);
+  assert.match(source, /@import ["']\.\.\/\.\.\/\.\.\/design-system\/src\/index\.css["']/);
+  assert.match(source, /@source ["']\.\.\/\.\.\/\.\.\/design-system\/src\/components\/merach-ui["']/);
   const built = cssFiles().map((name) => read(`../dist/assets/${name}`)).join('\n');
   for (const rule of [/\.bg-white\{[^}]*background-color:/, /\.px-5\{[^}]*padding-inline:/,
     /\.sr-only\{[^}]*position:absolute/, /\.shrink-0\{[^}]*flex-shrink:0/,

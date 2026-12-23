@@ -3,8 +3,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const designSystemSrc = fileURLToPath(new URL('../design-system/src', import.meta.url));
-const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+const designSystemSrc = fileURLToPath(new URL('../../design-system/src', import.meta.url));
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 export default defineConfig({
   base: './',
