@@ -2,6 +2,7 @@
 
 if (window.self !== window.top) document.documentElement.classList.add("in-preview");
 
+const isSheet = new URLSearchParams(location.search).get("view") === "states";
 const panel = document.querySelector(".v3-dialog");
 const panelBody = panel.querySelector("#panelContent");
 const phoneView = window.matchMedia("(max-width: 767px)");
@@ -15,10 +16,12 @@ function notify(message) {
   toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
 }
 
-function openPanel(title) {
+function openPanel(title, kind = "detail") {
+  panel.dataset.kind = kind;
   document.getElementById("panelTitle").textContent = title;
   panelBody.replaceChildren();
-  if (!panel.open) panel.showModal();
+  if (!isSheet && !panel.open) panel.showModal();
+  else if (panel.open) panel.querySelector("[data-close]").focus();
   panel.scrollTop = 0;
 }
 
@@ -49,6 +52,16 @@ function press(buttons, activeIndex) {
 
 function bindChoices(buttons, select) {
   buttons.forEach((button, index) => {
+    button.addEventListener("keydown", event => {
+      const enabled = Array.from(buttons).filter(item => !item.disabled);
+      const current = enabled.indexOf(button);
+      const next = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: enabled.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = enabled[(next + enabled.length) % enabled.length];
+      target.focus();
+      target.click();
+    });
     button.addEventListener("click", () => {
       press(buttons, index);
       select(index);
@@ -87,6 +100,7 @@ function setupRail(track, dots, onWideSelect) {
     press(controls, distances.indexOf(Math.min(...distances)));
   }
   function refresh() {
+    if (!track.isConnected) return;
     cards = Array.from(track.children).filter(card => card.getClientRects().length);
     stops = measureStops();
     controls = stops.map((_, index) => {
@@ -185,9 +199,19 @@ const features = [
     feature.querySelector("p").textContent, featurePhoto.getAttribute("src"), featurePhoto.alt]
 ];
 const pins = document.querySelectorAll(".feature-pin");
+const featureSteps = features.map(([, title], index) => {
+  const step = document.createElement("button");
+  step.textContent = index + 1;
+  step.setAttribute("aria-label", title);
+  feature.querySelector(".feature-steps").append(step);
+  return step;
+});
+bindChoices(featureSteps, selectFeature);
 function selectFeature(index = -1) {
   feature.hidden = index < 0;
-  pins.forEach((pin, i) => pin.setAttribute("aria-expanded", index === i));
+  // The phone crop has one visible pin that controls the entire detail panel.
+  pins.forEach((pin, i) => pin.setAttribute("aria-expanded", !feature.hidden && (phoneView.matches ? i === 2 : index === i)));
+  press(featureSteps, index);
   if (feature.hidden) return;
   feature.dataset.pin = index;
   const [metric, title, copy, image, alt] = features[index];
@@ -206,19 +230,26 @@ document.getElementById("system").addEventListener("click", event => {
   if (!feature.hidden && !event.target.closest(".feature-pin, #feature-detail")) selectFeature();
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !feature.hidden) selectFeature();
+  if (event.key === "Escape" && !panel.open && !feature.hidden) {
+    if (feature.contains(document.activeElement)) pins[2].focus();
+    selectFeature();
+  }
 });
 phoneView.addEventListener("change", () => {
-  if (phoneView.matches && !feature.hidden) selectFeature(2);
+  if (!feature.hidden) selectFeature(Number(feature.dataset.pin));
 });
 
-// Prices and contents are the same for all three options in the supplied frames.
+// Preserve the three V3 options, including the repeated Standard name and shared price.
 const tiers = document.querySelectorAll(".bundle-tiers button");
 const badge = document.querySelector(".v3-count");
 const bundleTitle = document.getElementById("bundle-title").textContent;
 const bundleImage = document.querySelector(".bundle-art img");
 let chosenTier = 1;
 const bag = [0, 1, 0];
+const bundlePrice = document.querySelector(".bundle-total strong").textContent;
+function optionName(index) {
+  return tiers[index].querySelector("span").textContent + " · Option " + (index + 1);
+}
 bindChoices(tiers, index => { chosenTier = index; });
 const bundleList = document.querySelector(".bundle-list");
 function setBundleLayout() {
@@ -235,24 +266,25 @@ function syncCount() {
   badge.parentElement.setAttribute("aria-label", "Shopping bag, " + quantity + " items");
 }
 function addBundle() {
-  if (panel.open) panel.close();
   bag[chosenTier]++;
   syncCount();
-  notify("Corner Gym · Option " + (chosenTier + 1) + " added to bag");
+  showBag();
 }
 document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", addBundle));
 
-function showBag() {
-  openPanel("Shopping Bag");
+function showBag(quantities = bag) {
+  openPanel("Shopping Bag", "bag");
   let total = 0;
-  bag.forEach((quantity, index) => {
+  quantities.forEach((quantity, index) => {
     if (!quantity) return;
-    total += quantity * 399;
-    const row = document.createElement("div");
+    total += quantity * Number(bundlePrice.slice(1));
+    const row = document.getElementById("bagItem").content.firstElementChild.cloneNode(true);
     row.dataset.option = index;
-    row.innerHTML = '<p>Corner Gym · Option ' + (index + 1) + ' · $399.00</p>' +
-      '<div class="cart-quantity"><button aria-label="Remove one">−</button><span>' + quantity +
-      '</span><button aria-label="Add one">+</button></div>';
+    row.querySelector("img").src = bundleImage.src;
+    row.querySelector("small").textContent = optionName(index);
+    row.querySelector("strong").textContent = bundlePrice;
+    row.querySelector(".cart-quantity span").textContent = quantity;
+    row.querySelector(".cart-quantity").setAttribute("aria-label", optionName(index));
     row.querySelectorAll("button").forEach((button, position) => {
       button.addEventListener("click", () => {
         bag[index] += position === 0 ? -1 : 1;
@@ -267,6 +299,8 @@ function showBag() {
     panelBody.append(row);
   });
   const summary = document.createElement("p");
+  summary.className = "bag-summary";
+  summary.setAttribute("role", "status");
   summary.textContent = total ? "Subtotal · $" + total.toFixed(2) : "Your bag is empty.";
   panelBody.append(summary);
   panelBody.insertAdjacentHTML("beforeend", '<a class="btn-pill btn-dark" href="#bundle">Continue shopping</a>');
@@ -371,14 +405,17 @@ function navigation(searchable) {
 const actions = {
   search: () => navigation(true),
   menu: () => navigation(false),
-  cart: showBag,
+  cart: () => showBag(),
   brand: () => {
     const brand = document.getElementById("brand");
     showDetail(brand.querySelector("h2").textContent, brand.querySelector("p").textContent, brand.querySelector("img").src);
     panelBody.insertAdjacentHTML("beforeend", '<a href="#smart-connectivity" class="btn-pill btn-dark">Explore Our App</a>');
   },
   bundle: () => {
-    showDetail(bundleTitle, document.querySelector(".bundle-list summary").textContent + " · $399.00", bundleImage.src);
+    showDetail(bundleTitle, document.querySelector(".bundle-list summary").textContent, bundleImage.src);
+    const selected = document.createElement("p");
+    selected.textContent = optionName(chosenTier) + " · " + bundlePrice;
+    panelBody.append(selected);
     const add = document.createElement("button");
     add.className = "btn-pill btn-dark";
     add.textContent = "Add to Cart";
@@ -403,9 +440,24 @@ document.querySelectorAll("[data-info]").forEach(button => {
     notify(label + " · Preview only");
   });
 });
-document.getElementById("v3Subscribe")?.addEventListener("submit", event => {
+// Local preview only. Do not send or persist the visitor’s address.
+const subscribe = document.getElementById("v3Subscribe");
+const email = subscribe.elements.email;
+function setFeedback(state) {
+  subscribe.dataset.state = state;
+  email.setAttribute("aria-invalid", state === "error");
+  subscribe.querySelector(".email-feedback").textContent = {
+    error: email.validity.valueMissing ? "Enter your email address." : "Enter a valid email address.",
+    success: "Subscription successful · Preview only. No email was sent.",
+    idle: ""
+  }[state];
+}
+email.addEventListener("input", () => setFeedback("idle"));
+subscribe.addEventListener("submit", event => {
   event.preventDefault();
-  notify("Preview only · No email was submitted.");
+  const valid = email.validity.valid;
+  setFeedback(valid ? "success" : "error");
+  if (!valid) email.focus();
 });
 
 // Membership pages contain up to three vertically stacked cards.
@@ -454,18 +506,42 @@ groupCards.forEach(card => {
   card.addEventListener("click", () => showDetail("Group Discount", photo.alt, photo.src));
 });
 
-document.querySelectorAll(".v3l-review").forEach(review => {
+const reviews = Array.from(gallery.children);
+function showReview(review) {
+  const visible = reviews.filter(item => item.getClientRects().length);
+  const index = visible.indexOf(review);
+  openPanel(review.querySelector(".v3l-author").textContent.trim(), "review");
+  const content = document.getElementById("reviewPanel").content.cloneNode(true);
   const portrait = review.querySelector(".v3l-portrait");
-  const author = review.querySelector(".v3l-author").textContent.trim();
-  const copy = review.querySelector(".v3l-product > span:nth-child(2)");
-  const title = copy.firstChild.textContent;
-  const description = copy.lastChild.textContent;
-  review.querySelector(".v3l-story").addEventListener("click", () => {
-    showDetail(author, "★★★★★  ·  " + title, portrait.src);
+  const poster = content.querySelector("img");
+  poster.src = portrait.src;
+  poster.alt = portrait.alt;
+  // V3 ships stills. Only offer playback when the matching clip is present.
+  if (review.dataset.video) {
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.poster = portrait.src;
+    video.src = review.dataset.video;
+    poster.replaceWith(video);
+  }
+  content.querySelector("strong").append(review.querySelector(".v3l-product > span:nth-child(2)").cloneNode(true));
+  content.querySelector("output").textContent = (index + 1) + " / " + visible.length;
+  content.querySelectorAll("button").forEach((button, i) => {
+    button.addEventListener("click", () => {
+      showReview(visible[(index + (i ? 1 : -1) + visible.length) % visible.length]);
+      panelBody.querySelectorAll("button")[i].focus({ preventScroll: true });
+    });
   });
+  panelBody.append(content);
+}
+panel.addEventListener("close", () => panelBody.querySelector("video")?.pause());
+reviews.forEach(review => {
+  const copy = review.querySelector(".v3l-product > span:nth-child(2)");
+  review.querySelector(".v3l-story").addEventListener("click", () => showReview(review));
   review.querySelector(".v3l-product").addEventListener("click", () => {
     const product = review.querySelector(".v3l-machine img");
-    showDetail(title, description, product.src);
+    showDetail(copy.firstChild.textContent, copy.lastChild.textContent, product.src);
   });
 });
 
@@ -475,3 +551,23 @@ document.querySelectorAll(".v3l-guide").forEach(guide => {
     showDetail("Find the Right Equipment", "MERACH T12 Treadmill · Auto-Incline Cushioned Folding", photo.src);
   });
 });
+
+// A clipped neighbour hints at scrolling. Reveal its caption as the card
+// snaps into place, or immediately if a keyboard user focuses the card.
+if (!isSheet) {
+  document.querySelectorAll(".v3-rail, .v3l-groups").forEach(track => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("is-peek", entry.intersectionRatio < 0.85);
+      }
+    }, { root: track, threshold: 0.85 });
+    Array.from(track.children).forEach(card => observer.observe(card));
+  });
+}
+
+// Only load the handoff sheet on its explicit URL. The default page has no toolbar.
+if (isSheet) {
+  const sheet = document.createElement("script");
+  sheet.src = "./v3-states.js";
+  document.head.append(sheet);
+}
