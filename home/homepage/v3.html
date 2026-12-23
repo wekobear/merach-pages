@@ -6,8 +6,8 @@
   <title>MERACH — The Cross Training Series · Homepage V3</title>
   <link rel="preload" href="./assets/v3/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=28">
-  <link rel="stylesheet" href="./v3.css?v=home-states">
-  <script src="./v3.js?v=home-states" defer></script>
+  <link rel="stylesheet" href="./v3.css?v=feature-arrows">
+  <script src="./v3.js?v=feature-arrows" defer></script>
 </head>
 <body>
   <a class="states-entry" href="?view=states" lang="zh-CN">查看首页交互状态</a>
@@ -49,8 +49,8 @@
         <h1>The Cross Training Series</h1>
         <p>the next era of fitness is here.</p>
         <div class="hero-actions">
-          <a class="btn-pill hero-learn" href="#system">Learn More</a>
-          <a class="btn-pill hero-shop" href="#bundle">Shop Now</a>
+          <a class="btn-pill btn-dark hero-shop" href="#bundle">Shop Now</a>
+          <a class="btn-pill btn-outline-dark hero-learn" href="#system">Learn More</a>
         </div>
       </div>
       <div class="v3-dots" aria-label="Featured collections">
@@ -116,7 +116,7 @@
           <p>Dual independent swivel arms follow your natural joint path for safer, deeper muscle activation across 100+ exercises.</p>
         </div>
         <img src="./assets/v3/pulley.png" alt="P16 pulley arm">
-        <div class="feature-steps" role="group" aria-label="System features"></div>
+        <button class="feature-close" aria-label="Close feature details"></button>
       </div>
     </section>
 
@@ -153,14 +153,20 @@
               <span>Corner Gym</span><strong>$399</strong>
             </button>
           </div>
-          <details class="bundle-list">
-            <summary>P16 Smith Rack + S26 Aura Bike + Bench + Mat</summary>
-            <ul>
-              <li>P16 Smith Rack</li><li>S26 Aura Bike</li><li>Bench</li><li>Mat</li>
+          <details class="bundle-list" open>
+            <summary>Choose a bundle <span class="bundle-count">1 selected</span></summary>
+            <ul class="bundle-options" aria-label="Available bundles">
+              <li><label><input type="radio" name="bundle" checked><span>P16 Smith Rack<span class="kit-model"> + <strong>S26 Aura Bike</strong></span> + Bench + Mat</span></label></li>
+              <li><label><input type="radio" name="bundle"><span>P16 Smith Rack<span class="kit-model"> + <strong>NovaRow 950</strong></span> + Bench + Mat</span></label></li>
+              <li><label><input type="radio" name="bundle"><span>P16 Smith Rack<span class="kit-model"> + <strong>T12 Treadmill</strong></span> + Bench + Mat</span></label></li>
             </ul>
           </details>
+          <button type="button" class="bundle-trigger" aria-haspopup="dialog">
+            <span>Choose a bundle <span class="bundle-count">1 selected</span></span>
+            <span class="bundle-selection"></span>
+          </button>
           <div class="bundle-actions">
-            <div class="bundle-total"><strong>$399.00</strong><s>$498.00</s><span>Save $99</span></div>
+            <div class="bundle-total" aria-live="polite"><strong>$399.00</strong><s>$498.00</s><span>Save $99</span></div>
             <button class="btn-pill btn-white" data-open="bundle">Learn More</button>
             <button class="btn-pill btn-dark" data-add>Add to Cart</button>
           </div>
@@ -199,7 +205,7 @@
           </div>
         </article>
       </div>
-      <div class="space-controls">
+      <div class="space-controls v3-arrows">
         <div class="v3-dots" aria-label="Scene gallery"></div>
         <button aria-label="Previous scenes"><img src="./assets/v3/c60d0ba037b89a83.svg" alt=""></button>
         <button aria-label="Next scenes"><img src="./assets/v3/6f8ebc5466c3cb84.svg" alt=""></button>
@@ -430,7 +436,7 @@
           </span>
         </button>
       </div>
-      <div class="v3l-controls v3-wrap" role="group" aria-label="Group discount slides">
+      <div class="v3l-controls v3-arrows v3-wrap" role="group" aria-label="Group discount slides">
         <div class="v3l-bullets v3-dots">
           <button type="button" aria-label="Show students first" aria-pressed="false"></button>
           <button type="button" aria-label="Show military families first" aria-pressed="false"></button>
@@ -678,6 +684,17 @@
 </footer>
 
 
+  <template id="featurePanel">
+    <div class="feature-content" aria-live="polite">
+      <img alt="" draggable="false">
+      <small></small>
+      <p></p>
+    </div>
+    <div class="feature-controls v3-arrows" role="group" aria-label="System features">
+      <button type="button" data-step="-1" aria-label="Previous feature"><img src="./assets/v3/c60d0ba037b89a83.svg" alt=""></button>
+      <button type="button" data-step="1" aria-label="Next feature"><img src="./assets/v3/6f8ebc5466c3cb84.svg" alt=""></button>
+    </div>
+  </template>
   <template id="bagItem">
     <div class="bag-item">
       <img alt="">
@@ -696,7 +713,7 @@
       <button aria-label="Previous review">←</button><output></output><button aria-label="Next review">→</button>
     </div>
   </template>
-  <dialog class="v3-dialog" aria-labelledby="panelTitle">
+  <dialog id="v3-panel" class="v3-dialog" aria-labelledby="panelTitle">
     <button aria-label="Close" type="button" data-close>×</button>
     <h2 id="panelTitle"></h2>
     <div id="panelContent"></div>

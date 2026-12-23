@@ -46,6 +46,13 @@ body:has(.state-sheet) { background: #f1f4f7; }
 .sheet-controls .item-art { height: 128px; }
 .sheet-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sheet-scenes .sheet-stage { display: block; overflow: clip; }
+.sheet-scenes .v3-dialog[data-kind="feature"] {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  max-height: none;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 50%);
+}
 .sheet-categories { grid-template-columns: 1fr; }
 .sheet-categories .sheet-stage { container-type: inline-size; padding: 20px; background: var(--ice); justify-items: start; }
 .sheet-categories .v3-items { margin: 0; width: 100%; }

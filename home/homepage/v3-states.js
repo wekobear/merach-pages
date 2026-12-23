@@ -5,7 +5,7 @@
 (() => {
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "./v3-states.css";
+  style.href = "./v3-states.css?v=feature-sheet";
   document.head.append(style);
 
   const sheet = document.createElement("main");
@@ -73,17 +73,27 @@
     categorySamples(button.textContent, copy(".category-heading .v3-switch"), copy(".v3-items"));
   });
 
-  const scenes = section("One System · 展开与收起", "sheet-scenes");
-  for (const index of [2, -1, 0, 1]) {
-    selectFeature(index);
-    const label = index < 0 ? "收起" : (index === 2 ? "默认 · " : "") + features[index][1];
-    scenes(label, copy(".fitness-scene"));
-  }
+  const scenes = section(phoneView.matches ? "One System · 热点与底部弹窗" : "One System · 展开与收起", "sheet-scenes");
+  scenes("默认 · 热点标签", copy(".fitness-scene"));
+  features.forEach(([, title], index) => {
+    if (phoneView.matches) {
+      openFeaturePanel(index);
+      const scene = copy(".fitness-scene");
+      scene.append(dialogSample());
+      scenes(title, scene);
+    } else {
+      selectFeature(index);
+      scenes(title, copy(".fitness-scene"));
+    }
+  });
 
-  const options = section("Corner Gym · 三档选配", "sheet-options");
+  const options = section("Corner Gym · 档位与套餐单选", "sheet-options");
   tiers.forEach((tier, index) => {
     tier.click();
-    options(optionName(index), copy(".bundle-config"));
+    bundleInputs[index].click();
+    const sample = copy(".bundle-config");
+    sample.querySelectorAll(".bundle-options input").forEach(input => { input.name = "bundle-sample-" + index; });
+    options(optionName(index), sample);
   });
 
   const rooms = section("运动空间 · 分段切换", "sheet-rooms");
@@ -95,11 +105,15 @@
     rooms(button.textContent, sample);
   });
 
-  const panels = section("套装详情与购物袋", "sheet-panels");
+  const panels = section("套餐、详情与购物袋", "sheet-panels");
   function dialogSample() {
     const dialog = panel.cloneNode(true);
     dialog.removeAttribute("open");
     return dialog;
+  }
+  if (phoneView.matches) {
+    openBundlePicker();
+    panels("套餐单选 · 底部弹窗", dialogSample());
   }
   tiers[1].click();
   actions.bundle();

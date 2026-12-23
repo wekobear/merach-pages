@@ -9,6 +9,38 @@ const phoneView = window.matchMedia("(max-width: 767px)");
 const toast = document.querySelector(".toast");
 let toastTimer;
 
+if (!isSheet) {
+  const header = document.querySelector(".v3-nav");
+  const sale = document.querySelector(".v3-sale");
+  let previousY = window.scrollY;
+  let hideTimer;
+
+  function hideWhenIdle() {
+    clearTimeout(hideTimer);
+    if (header.classList.contains("is-floating")) {
+      hideTimer = setTimeout(() => header.classList.add("is-hidden"), 850);
+    }
+  }
+
+  function updateHeader() {
+    const y = Math.max(0, window.scrollY);
+    const floating = y > sale.offsetHeight;
+    header.classList.toggle("is-floating", floating);
+    header.classList.toggle("is-hidden", floating && y >= previousY);
+    if (floating && y < previousY) hideWhenIdle();
+    else clearTimeout(hideTimer);
+    previousY = y;
+  }
+
+  // Let a mouse user explore the bar without pinning it after a touch.
+  header.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse") clearTimeout(hideTimer);
+  });
+  header.addEventListener("pointerleave", hideWhenIdle);
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+}
+
 function notify(message) {
   clearTimeout(toastTimer);
   toast.textContent = message;
@@ -139,13 +171,6 @@ function setupRail(track, dots, onWideSelect) {
 
 const hero = document.querySelector(".v3-hero");
 const heroPhoto = hero.querySelector(".hero-art");
-// Keep visual order and keyboard order in sync with each layout.
-function orderHeroActions() {
-  const primary = phoneView.matches ? ".hero-shop" : ".hero-learn";
-  hero.querySelector(".hero-actions").prepend(hero.querySelector(primary));
-}
-orderHeroActions();
-phoneView.addEventListener("change", orderHeroActions);
 const heroSlides = [
   [hero.querySelector("h1").textContent, hero.querySelector("p").textContent, heroPhoto.getAttribute("src"), heroPhoto.alt],
   ["Home Strength", "One system. Room to grow stronger.", "./assets/v3/home-gym.png", "Home strength training"]
@@ -192,102 +217,219 @@ items.forEach((item, i) => {
 
 const feature = document.getElementById("feature-detail");
 const featurePhoto = feature.querySelector("img");
+const pins = document.querySelectorAll(".feature-pin");
 const features = [
-  ["<42 dB Glide", "Gym-Grade Fluidity", "Aluminum pulleys and sealed bearings keep each repetition smooth and quiet.", "./assets/p16-spot-fluidity.jpg", "P16 bearings"],
-  ["180° Dual Arc", "Natural Biomechanics", "Independent swivel arms follow the path of each movement.", "./assets/p16-spot-biomechanics.jpg", "P16 cable arm"],
-  [feature.querySelector("small").textContent, feature.querySelector("h3").textContent,
+  ["<42 dB Glide", pins[0].ariaLabel, "Aluminum pulleys and sealed bearings keep each repetition smooth and quiet.", "./assets/p16-spot-fluidity.jpg", "P16 bearings"],
+  ["180° Dual Arc", pins[1].ariaLabel, "Independent swivel arms follow the path of each movement.", "./assets/p16-spot-biomechanics.jpg", "P16 cable arm"],
+  [feature.querySelector("small").textContent, pins[2].ariaLabel,
     feature.querySelector("p").textContent, featurePhoto.getAttribute("src"), featurePhoto.alt]
 ];
-const pins = document.querySelectorAll(".feature-pin");
-const featureSteps = features.map(([, title], index) => {
-  const step = document.createElement("button");
-  step.textContent = index + 1;
-  step.setAttribute("aria-label", title);
-  feature.querySelector(".feature-steps").append(step);
-  return step;
-});
-bindChoices(featureSteps, selectFeature);
+function renderFeature(index, content, heading) {
+  const [metric, title, copy, image, alt] = features[index];
+  heading.textContent = title;
+  content.querySelector("small").textContent = metric;
+  content.querySelector("p").textContent = copy;
+  const photo = content.querySelector("img");
+  photo.src = image;
+  photo.alt = alt;
+}
+
+function bindFeatureNavigation(move) {
+  panelBody.querySelectorAll(".feature-controls [data-step]").forEach(button => {
+    button.addEventListener("click", () => move(Number(button.dataset.step)));
+  });
+
+  // The dialog is shared with other panels. Only listen during this opening.
+  const controller = new AbortController();
+  const { signal } = controller;
+  panel.addEventListener("close", () => controller.abort(), { once: true });
+  panel.addEventListener("keydown", event => {
+    if (event.defaultPrevented || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  }, { signal });
+
+  let start;
+  panel.addEventListener("pointerdown", event => {
+    start = null;
+    if (!event.isPrimary || event.button !== 0 || !event.target.closest(".feature-content, h2")) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    panel.setPointerCapture(event.pointerId);
+  }, { signal });
+  panel.addEventListener("pointercancel", () => { start = null; }, { signal });
+  panel.addEventListener("pointerup", event => {
+    if (start?.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    // Allow a tap or a mostly vertical drag without changing features.
+    if (Math.abs(dx) >= Math.max(40, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+  }, { signal });
+}
+
+function openFeaturePanel(index) {
+  openPanel(features[index][1], "feature");
+  panelBody.append(document.getElementById("featurePanel").content.cloneNode(true));
+  const content = panelBody.querySelector(".feature-content");
+  const heading = panel.querySelector("h2");
+  renderFeature(index, content, heading);
+  if (!isSheet) bindFeatureNavigation(delta => {
+    index = (index + delta + features.length) % features.length;
+    renderFeature(index, content, heading);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      content.animate([
+        { transform: `translateX(${delta * 16}px)`, opacity: .65 },
+        { transform: "translateX(0)", opacity: 1 }
+      ], { duration: 180, easing: "ease-out" });
+    }
+  });
+  pins[0].setAttribute("aria-expanded", "true");
+}
+
 function selectFeature(index = -1) {
   feature.hidden = index < 0;
-  // The phone crop has one visible pin that controls the entire detail panel.
-  pins.forEach((pin, i) => pin.setAttribute("aria-expanded", !feature.hidden && (phoneView.matches ? i === 2 : index === i)));
-  press(featureSteps, index);
+  pins.forEach((pin, i) => pin.setAttribute("aria-expanded", i === index));
   if (feature.hidden) return;
   feature.dataset.pin = index;
-  const [metric, title, copy, image, alt] = features[index];
-  feature.querySelector("small").textContent = metric;
-  feature.querySelector("h3").textContent = title;
-  feature.querySelector("p").textContent = copy;
-  featurePhoto.src = image;
-  featurePhoto.alt = alt;
+  renderFeature(index, feature, feature.querySelector("h3"));
 }
 pins.forEach((pin, index) => {
-  pin.addEventListener("click", () => selectFeature(pin.getAttribute("aria-expanded") === "true" ? -1 : index));
+  const label = document.createElement("span");
+  label.className = "feature-label";
+  label.textContent = pin.ariaLabel;
+  pin.append(label);
+  pin.addEventListener("click", () => {
+    if (phoneView.matches) openFeaturePanel(index);
+    else selectFeature(pin.getAttribute("aria-expanded") === "true" ? -1 : index);
+  });
 });
-// Start with the bench annotation open. Other page controls must not dismiss it offscreen.
-selectFeature(2);
+function closeFeature() {
+  if (feature.contains(document.activeElement)) {
+    pins[phoneView.matches ? 0 : Number(feature.dataset.pin)].focus({ preventScroll: true });
+  }
+  selectFeature();
+}
+feature.querySelector(".feature-close").addEventListener("click", closeFeature);
 document.getElementById("system").addEventListener("click", event => {
   if (!feature.hidden && !event.target.closest(".feature-pin, #feature-detail")) selectFeature();
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !panel.open && !feature.hidden) {
-    if (feature.contains(document.activeElement)) pins[2].focus();
-    selectFeature();
+  if (event.key === "Escape" && !panel.open && !feature.hidden) closeFeature();
+});
+panel.addEventListener("close", () => {
+  if (!panel.open && panel.dataset.kind === "feature" && feature.hidden) {
+    pins[0].setAttribute("aria-expanded", "false");
   }
 });
-phoneView.addEventListener("change", () => {
-  if (!feature.hidden) selectFeature(Number(feature.dataset.pin));
-});
+function syncFeatureLayout() {
+  if (panel.open && panel.dataset.kind === "feature") panel.close();
+  if (!feature.hidden) closeFeature();
+  pins[0].setAttribute("aria-controls", phoneView.matches ? panel.id : feature.id);
+  if (phoneView.matches) pins[0].setAttribute("aria-haspopup", "dialog");
+  else pins[0].removeAttribute("aria-haspopup");
+}
+syncFeatureLayout();
+phoneView.addEventListener("change", syncFeatureLayout);
 
-// Preserve the three V3 options, including the repeated Standard name and shared price.
+// Each V3 tier remembers its own selection. All three kits use the V3 preview price.
 const tiers = document.querySelectorAll(".bundle-tiers button");
 const badge = document.querySelector(".v3-count");
 const bundleTitle = document.getElementById("bundle-title").textContent;
 const bundleImage = document.querySelector(".bundle-art img");
+const bundleOptions = document.querySelector(".bundle-options");
+const bundleInputs = bundleOptions.querySelectorAll("input");
+const bundleTrigger = document.querySelector(".bundle-trigger");
+const bundleTotal = document.querySelector(".bundle-total");
+const unitPrice = Number(bundleTotal.querySelector("strong").textContent.slice(1));
+const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const tierKits = Array.from(tiers, (_, tier) => Array.from(bundleInputs, input => ({
+  tier,
+  name: input.parentElement.textContent,
+  model: input.parentElement.querySelector("strong").textContent,
+  quantity: 0
+})));
 let chosenTier = 1;
-const bag = [0, 1, 0];
-const bundlePrice = document.querySelector(".bundle-total strong").textContent;
+const selectedByTier = Array.from(tiers, () => 0);
+const bag = tierKits.flat();
+tierKits[chosenTier][0].quantity = 1;
+
 function optionName(index) {
   return tiers[index].querySelector("span").textContent + " · Option " + (index + 1);
 }
-bindChoices(tiers, index => { chosenTier = index; });
-const bundleList = document.querySelector(".bundle-list");
-function setBundleLayout() {
-  bundleList.open = !phoneView.matches;
+function selectedKit() {
+  return tierKits[chosenTier][selectedByTier[chosenTier]];
 }
-setBundleLayout();
-phoneView.addEventListener("change", setBundleLayout);
+function selectKit(index) {
+  selectedByTier[chosenTier] = index;
+  bundleInputs[index].checked = true;
+  bundleTrigger.querySelector(".bundle-selection").textContent = selectedKit().name;
+}
+bindChoices(tiers, index => {
+  chosenTier = index;
+  selectKit(selectedByTier[chosenTier]);
+});
+bundleInputs.forEach((input, index) => input.addEventListener("change", () => selectKit(index)));
+selectKit(selectedByTier[chosenTier]);
+
+function openBundlePicker() {
+  openPanel("Choose a bundle", "bundles");
+  // Keep the draft in its own radio group until the user confirms.
+  const draft = bundleOptions.cloneNode(true);
+  const draftInputs = Array.from(draft.querySelectorAll("input"));
+  draftInputs.forEach(input => { input.name = "bundle-draft"; });
+  // Lead with the distinguishing model and price above the shared equipment.
+  draft.querySelectorAll(".kit-model").forEach(model => {
+    const description = model.parentElement;
+    const price = document.createElement("strong");
+    price.textContent = "$" + unitPrice;
+    description.before(model.querySelector("strong"), price);
+    model.remove();
+  });
+  const confirm = document.createElement("button");
+  confirm.className = "btn-pill btn-dark";
+  confirm.textContent = "Confirm selection";
+  confirm.addEventListener("click", () => {
+    selectKit(draftInputs.findIndex(input => input.checked));
+    panel.close();
+  });
+  panelBody.append(draft, confirm);
+}
+bundleTrigger.addEventListener("click", openBundlePicker);
+phoneView.addEventListener("change", () => {
+  if (panel.open && panel.dataset.kind === "bundles") panel.close();
+});
 
 function syncCount() {
-  const quantity = bag.reduce((total, count) => total + count, 0);
+  const quantity = bag.reduce((total, kit) => total + kit.quantity, 0);
   badge.textContent = quantity;
   badge.classList.add("updated");
   badge.hidden = quantity === 0;
   badge.parentElement.setAttribute("aria-label", "Shopping bag, " + quantity + " items");
 }
 function addBundle() {
-  bag[chosenTier]++;
+  selectedKit().quantity++;
   syncCount();
   showBag();
 }
 document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", addBundle));
 
-function showBag(quantities = bag) {
+function showBag(kits = bag) {
   openPanel("Shopping Bag", "bag");
   let total = 0;
-  quantities.forEach((quantity, index) => {
+  kits.forEach((kit, index) => {
+    const { quantity, tier, name } = kit;
     if (!quantity) return;
-    total += quantity * Number(bundlePrice.slice(1));
+    total += quantity * unitPrice;
     const row = document.getElementById("bagItem").content.firstElementChild.cloneNode(true);
     row.dataset.option = index;
     row.querySelector("img").src = bundleImage.src;
-    row.querySelector("small").textContent = optionName(index);
-    row.querySelector("strong").textContent = bundlePrice;
+    row.querySelector("small").textContent = optionName(tier) + " · " + name;
+    row.querySelector("strong").textContent = dollars.format(unitPrice);
     row.querySelector(".cart-quantity span").textContent = quantity;
-    row.querySelector(".cart-quantity").setAttribute("aria-label", optionName(index));
+    row.querySelector(".cart-quantity").setAttribute("aria-label", optionName(tier) + " · " + kit.model);
     row.querySelectorAll("button").forEach((button, position) => {
       button.addEventListener("click", () => {
-        bag[index] += position === 0 ? -1 : 1;
+        kit.quantity += position === 0 ? -1 : 1;
         syncCount();
         showBag();
         const currentRow = panelBody.querySelector('[data-option="' + index + '"]');
@@ -301,7 +443,7 @@ function showBag(quantities = bag) {
   const summary = document.createElement("p");
   summary.className = "bag-summary";
   summary.setAttribute("role", "status");
-  summary.textContent = total ? "Subtotal · $" + total.toFixed(2) : "Your bag is empty.";
+  summary.textContent = total ? "Subtotal · " + dollars.format(total) : "Your bag is empty.";
   panelBody.append(summary);
   panelBody.insertAdjacentHTML("beforeend", '<a class="btn-pill btn-dark" href="#bundle">Continue shopping</a>');
 }
@@ -412,9 +554,9 @@ const actions = {
     panelBody.insertAdjacentHTML("beforeend", '<a href="#smart-connectivity" class="btn-pill btn-dark">Explore Our App</a>');
   },
   bundle: () => {
-    showDetail(bundleTitle, document.querySelector(".bundle-list summary").textContent, bundleImage.src);
+    showDetail(bundleTitle, selectedKit().name, bundleImage.src);
     const selected = document.createElement("p");
-    selected.textContent = optionName(chosenTier) + " · " + bundlePrice;
+    selected.textContent = optionName(chosenTier) + " · " + dollars.format(unitPrice);
     panelBody.append(selected);
     const add = document.createElement("button");
     add.className = "btn-pill btn-dark";
@@ -568,6 +710,6 @@ if (!isSheet) {
 // Only load the handoff sheet on its explicit URL. The default page has no toolbar.
 if (isSheet) {
   const sheet = document.createElement("script");
-  sheet.src = "./v3-states.js";
+  sheet.src = "./v3-states.js?v=feature-sheet";
   document.head.append(sheet);
 }
