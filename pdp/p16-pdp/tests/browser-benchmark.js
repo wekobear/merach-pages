@@ -58,17 +58,18 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
     const switcher = () => document.querySelector('[aria-label="Design plan switcher"]');
     const plan2Nodes = document.querySelectorAll('#root *').length;
     metrics.commits.length = 0;
-    textButton(document.querySelector('#p2-buy'), /MERACH P16 ELITE/).click();
+    const chooseElite = root => (root.querySelector('input[type=radio][value=elite]') ?? textButton(root, /P16 ELITE/)).click();
+    chooseElite(document.querySelector('#p2-buy'));
     await frame();
     await frame();
     const plan2Update = metrics.commits.slice();
-    textButton(switcher(), /^方案 1$/).click();
+    textButton(switcher(), /^(?:Plan|方案) 1$/).click();
     for (let i = 0; !document.querySelector('#buy') && i < 180; i++) await frame();
     await frame();
     await frame();
     const plan1Nodes = document.querySelectorAll('#root *').length;
     metrics.commits.length = 0;
-    textButton(document.querySelector('#buy'), /P16 ELITE/).click();
+    chooseElite(document.querySelector('#buy'));
     await frame();
     await frame();
     const plan1Update = metrics.commits.slice();
@@ -83,7 +84,7 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       await frame();
     }
     await frame();
-    const sticky = () => Boolean(document.querySelector('[data-sticky-bar="plan1"], .fixed.bottom-5.opacity-100'));
+    const sticky = () => Boolean(document.querySelector('[data-sticky-bar="plan1"]:not([inert]), .fixed.bottom-5.opacity-100'));
     const stickyPast = sticky();
     const pastGeometry = [scrollY, target.getBoundingClientRect().bottom, innerWidth, innerHeight];
     const scroll = metrics.scroll.slice(calls);
@@ -111,7 +112,7 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       if (getComputedStyle(plan1Bar).backgroundColor !== 'rgb(247, 247, 247)') throw new Error('Unexpected Plan 1 purchase bar background');
       const orderPrice = () => document.querySelector('.p1-order .p1-price strong').textContent;
       const checkQuote = (expected) => {
-        if (orderPrice() !== expected || document.querySelector('.p1-sticky .p1-price strong')?.textContent !== expected) {
+        if (orderPrice() !== expected || document.querySelector('.p1-sticky .purchase-price strong')?.textContent !== expected) {
           throw new Error('Inconsistent order and fixed-bar price. Expected ' + expected);
         }
       };
@@ -128,7 +129,7 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       document.querySelectorAll('.p1-addon-check input:checked').forEach(input => input.click());
       await frame();
       checkQuote('$2,899.99');
-      textButton(switcher(), /^方案 2$/).click();
+      textButton(switcher(), /^(?:Plan|方案) 2$/).click();
       await frame();
       await frame();
       const plan2 = document.querySelector('#p2-buy');
@@ -144,7 +145,7 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       textButton(plan2, /^Add to cart$/i).click();
       await frame();
       if (!document.body.textContent.includes('Cart (1)')) throw new Error('Cart did not increment');
-      textButton(Array.from(document.querySelectorAll('[aria-label="Design plan switcher"]')).at(-1), /^方案 1$/).click();
+      textButton(Array.from(document.querySelectorAll('[aria-label="Design plan switcher"]')).at(-1), /^(?:Plan|方案) 1$/).click();
       await frame();
       await frame();
       if (document.querySelector('#buy .p1-order .p1-price strong')?.textContent !== '$2,899.99') throw new Error('Plan 1 variant state was lost');

@@ -4,8 +4,8 @@ import { GALLERY, VARIANTS } from './data';
 import { formatMoney } from './pricing';
 
 const views = [
-  { key: 'cards', label: '型号卡' }, { key: 'load', label: '阻力差异' },
-  { key: 'guide', label: '选购向导' }, { key: 'table', label: '原对比表' },
+  { key: 'cards', label: 'Models' }, { key: 'load', label: 'Resistance' },
+  { key: 'guide', label: 'Fit guide' }, { key: 'table', label: 'Table' },
 ] as const;
 const models = ['pro', 'elite'] as const;
 const facts = {
@@ -27,7 +27,7 @@ function ModelCards() {
         <div className="grid grid-cols-2 gap-4 border-y border-[#E5E5EA] px-4 py-4 sm:px-6">
           <div><p className="text-xs text-[#5F646A]">Resistance per side</p>
             <p className="mt-1 text-xl font-semibold text-black">{item.plate + item.stack} lb</p></div>
-          <div><p className="text-xs text-[#5F646A]">Pay now</p>
+          <div><p className="text-xs text-[#5F646A]">Machine only</p>
             <p className="mt-1 text-xl font-semibold text-black">{formatMoney(VARIANTS[model].price)}</p></div>
         </div>
         <p className="px-4 py-4 text-sm leading-relaxed text-[#42464A] sm:px-6">{VARIANTS[model].subSpec} · {item.boxes} shipping boxes</p>
@@ -92,7 +92,7 @@ function FitGuide() {
         <p className="text-xs font-semibold text-[#0077A8]">Your match</p>
         <h3 className="mt-1 text-2xl font-semibold tracking-tight">{VARIANTS[model].name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#42464A]">{choice.reason}</p>
-        <p className="mt-3 text-sm font-semibold">{formatMoney(VARIANTS[model].price)} · pay now</p>
+        <p className="mt-3 text-sm font-semibold">{formatMoney(VARIANTS[model].price)} · machine only</p>
       </div>
     </article>
   </div>;
@@ -101,7 +101,7 @@ function FitGuide() {
 export default function ComparisonExplorer({ children }: { children: ReactNode }) {
   const [view, setView] = useState<(typeof views)[number]['key']>('cards');
   return <>
-    <div role="group" aria-label="型号对比展示方式" className="mx-auto mb-5 grid w-fit max-w-full grid-cols-4 gap-0.5 rounded-[4px] border border-[#D9D9D6] bg-white p-1">
+    <div role="group" aria-label="Model comparison views" className="mx-auto mb-5 grid w-fit max-w-full grid-cols-2 gap-1 sm:grid-cols-4 rounded-[4px] border border-[#D9D9D6] bg-white p-1">
       {views.map(item => <button key={item.key} type="button" aria-pressed={view === item.key}
         onClick={() => setView(item.key)} className={`min-h-11 cursor-pointer rounded-[4px] px-2 text-xs font-semibold sm:px-5 ${view === item.key ? 'bg-[#0077A8] text-white' : 'text-[#5F646A] hover:text-black'}`}>
         {item.label}

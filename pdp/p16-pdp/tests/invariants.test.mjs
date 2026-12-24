@@ -108,23 +108,26 @@ test('Tailwind scans the design system and emits declarations for relied-on util
 });
 
 test('both plans expose two nonshrinking actions on their opaque purchase bar', () => {
-  const one = read('../src/PlanOne.tsx');
-  const css = read('../src/plan-one.css');
-  const two = read('../src/PlanTwoMammotion.tsx');
-  const sticky = two.slice(two.indexOf('data-sticky-bar="plan2"'), two.indexOf('<Dialog'));
-  assert.match(sticky, /\bbg-white(?=\s|")/);
-  assert.doesNotMatch(sticky, /bg-transparent|bg-white\//);
-  assert.match(one, /data-sticky-bar="plan1"[\s\S]*?\{actions\}/);
-  assert.match(one, /ref=\{atcRef\}>\{actions\}/);
-  assert.match(css, /--p1-panel: #f7f7f7;/);
-  assert.match(css, /\.p1-sticky \{[^}]*background: var\(--p1-panel\)/);
-  for (const source of [one.slice(one.indexOf('const actions ='), one.indexOf('return <div className="p16-one"')), sticky]) {
-    const buttons = [...source.matchAll(/<Button\b[\s\S]*?<\/Button>/g)];
-    assert.equal(buttons.length, 2);
-    assert.match(buttons[0][0], /Add to cart/i);
-    assert.match(buttons[1][0], /Buy now/i);
-    for (const [button] of buttons) assert.match(button, /className="[^"]*\bshrink-0\b/);
+  const shared = read('../src/PurchaseActions.tsx');
+  const css = read('../src/purchase.css');
+  for (const [name, plan] of [['PlanOne', 'plan1'], ['PlanTwoMammotion', 'plan2']]) {
+    const source = read(`../src/${name}.tsx`);
+    assert.match(source, /const actions = <PurchaseActions /);
+    assert.match(source, /ref=\{atcRef\}>\{actions\}/);
+    assert.ok(source.includes(`<PurchaseBar plan="${plan}" sticky={sticky}`));
+    assert.match(source, /<PurchaseBar[^>]+>\s*\{actions\}\s*<\/PurchaseBar>/);
   }
+  assert.match(shared, /data-sticky-bar=\{plan\}.*'p1-sticky' : 'bg-white'/);
+  assert.match(read('../src/plan-one.css'), /--p1-panel: #f7f7f7;[\s\S]*\.p1-sticky \{ background: var\(--p1-panel\)/);
+  assert.match(shared, /Subtotal · Before coupon/);
+  const buttons = [...shared.matchAll(/<Button\b[\s\S]*?<\/Button>/g)];
+  assert.equal(buttons.length, 2);
+  assert.match(buttons[0][0], /variant="outline".*>Add to cart/);
+  assert.match(buttons[1][0], /variant="primary".*>Buy now/);
+  for (const [button] of buttons) assert.match(button, /className="shrink-0"/);
+  assert.match(css, /\.purchase-actions button:first-child \{ background: #fff; color: #1a1a1a;/);
+  assert.match(css, /\.purchase-actions button:last-child \{ background: #000; color: #fff;/);
+  assert.match(css, /\.purchase-actions button \{[^}]*min-height: 48px;[^}]*border-color: #1a1a1a;/);
 });
 
 test('Plan 1 artwork is local and ships intact under the Pages base path', () => {
@@ -171,11 +174,19 @@ test('Pages resolves built assets and the logo at arbitrary nested prefixes', ()
   }
 });
 
-test('Plan 1 observes inline actions and counts configured products once per line', () => {
+test('Each plan observes complete inline actions and counts configured products once per line', () => {
   assert.equal(cartQuantity(1, { bench: { quantity: 2 }, plates: { quantity: 4 }, floor: undefined }), 3);
   const source = read('../src/purchase.ts');
   assert.match(source, /new IntersectionObserver/);
-  assert.match(source, /setShowSticky\(!entry.isIntersecting\)/);
+  assert.match(source, /entry\.isIntersecting && entry\.intersectionRatio === 1/);
+  assert.match(source, /threshold: 1, rootMargin: `-\$\{headerHeight\}px 0px -\$\{bottom\}px 0px`/);
+  assert.match(source, /inert: fullyVisible && !barFocused/);
+  assert.match(source, /new ResizeObserver/);
+  const css = read('../src/purchase.css');
+  assert.equal((css.match(/safe-area-inset-bottom/g) ?? []).length, 1);
+  assert.match(css, /scroll-padding-bottom: var\(--purchase-height/);
+  assert.match(css, /\[data-sticky-bar\]\[inert\] \{ visibility: hidden/);
+  assert.match(css, /bottom: calc\(var\(--purchase-height\) \+ 12px\)/);
   assert.match(source, /observer\.disconnect\(\)/);
   assert.doesNotMatch(source, /getBoundingClientRect\(|addEventListener\(\s*['"]scroll/);
 });
@@ -195,7 +206,83 @@ test('PDP text pairs meet AA, including the brightest permitted photo overlay', 
     assert.ok((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, `#${fg} on #${bg}`);
   }
   const planTwo = read('../src/PlanTwoMammotion.tsx');
-  for (const [, gradient] of planTwo.matchAll(/bg-gradient-to-t ([^"]+)/g)) {
-    assert.match(gradient, /from-black\/85 via-black\/75 to-black\/75/);
+  const cards = [...planTwo.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
+    .map(match => match[1]).filter(markup => markup.includes('p16-bento-bg'));
+  assert.equal(cards.length, 4, 'expected all four photo cards');
+  for (const card of cards) assert.match(card, /p16-bento-bg[\s\S]*p16-bento-scrim[\s\S]*p16-bento-content/);
+  const css = read('../src/pdp.css');
+  const gradient = css.match(/\.p16-bento-scrim\s*\{[^}]*background:\s*linear-gradient\(([^;]+)\);/)?.[1];
+  assert.ok(gradient, 'missing image scrim');
+  const stops = [...gradient.matchAll(/rgba\(0, 0, 0, ([.\d]+)\)/g)];
+  assert.equal(stops.length, 3);
+  assert.doesNotMatch(gradient.replace(/rgba\(0, 0, 0, [.\d]+\)/g, ''), /#|rgb|transparent/);
+  for (const [, alpha] of stops) {
+    assert.ok(+alpha >= .75 && +alpha <= 1);
+    const worst = Math.round(255 * (1 - alpha));
+    for (const [color, opacity] of [['14c3ff', 1], ['ffffff', 1], ['ffffff', .82], ['ffffff', .78]]) {
+      const hex = n => Math.round(n).toString(16).padStart(2, '0').repeat(3);
+      const fg = opacity === 1 ? color : hex(255 * opacity + worst * (1 - opacity));
+      assert.ok((luminance(fg) + .05) / (luminance(hex(worst)) + .05) >= 4.5, fg);
+    }
+  }
+});
+
+test('production coupon, price, link and focus styles use readable foregrounds and opaque surfaces', () => {
+  const css = ['purchase', 'plan-one', 'plan-one-addons'].map(file => read('../src/' + file + '.css')).join('\n');
+  const rule = selector => {
+    const start = css.indexOf(selector + ' {');
+    assert.notEqual(start, -1, selector);
+    return css.slice(start + selector.length + 2, css.indexOf('}', start)).toLowerCase();
+  };
+  const lum = hex => hex.slice(1).replace(/^(.)(.)(.)$/, '$1$1$2$2$3$3').match(/../g)
+    .map(x => parseInt(x, 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
+    .reduce((n, x, i) => n + x * [.2126, .7152, .0722][i], 0);
+  for (const [selector, foreground, surface] of [
+    ['.p1-code', '#fff', '#00486a'], ['.p1-coupon .p1-copy', '#fff', '#0077a8'],
+    ['.p1-event .p1-copy', '#0077a8', '#fff'], ['.purchase-saving', '#b93812', '#fff4f0'],
+    ['.p1-tools b', '#000', 'var(--merach-primary)'],
+    ['.p1-new', '#0077a8'], ['.p1-terms a', '#0077a8'], ['.p1-addon-more', '#0077a8'],
+    ['.purchase-actions button:last-child', '#fff', '#000'],
+    ['.purchase-actions button:first-child', '#1a1a1a', '#fff'],
+  ]) {
+    const declarations = rule(selector);
+    assert.ok(declarations.includes('color: ' + foreground + ';'), selector);
+    if (surface) assert.ok(declarations.includes('background: ' + surface + ';'), selector);
+    const bg = surface === 'var(--merach-primary)' ? '#14c3ff' : surface ?? '#fff';
+    const [light, dark] = [lum(foreground), lum(bg)].sort((a, b) => b - a);
+    assert.ok((light + .05) / (dark + .05) >= 4.5, selector);
+  }
+  assert.ok(rule('.p1-coupon .p1-copy').includes('opacity: 1'));
+  assert.equal((css.match(/background(?:-image)?: [^;]*url\('\/assets\/plan-one\/(?:deaedee136690bb2|100da4d0d7b43736|66d023a4c489b23c|dc59b2dbed0dd07a)\.png'\)/g) ?? []).length, 4);
+  const link = read('../../../design-system/src/components/merach-ui/Link.tsx');
+  assert.match(link, /hover:text-\[#006B99\]/);
+  assert.doesNotMatch(link, /hover:opacity-/);
+  assert.match(css, /input\[type=checkbox\]:focus-visible \+ span,[^{}]*\{\s*outline: 2px solid #006b99;/);
+  assert.match(css, /@media \(forced-colors: active\)[\s\S]+outline: 2px solid Highlight/);
+  for (const surface of ['#fff', '#f6f6f6', '#f7f7f7']) {
+    for (const ink of ['#006b99', '#757575']) assert.ok((lum(surface) + .05) / (lum(ink) + .05) >= 3);
+  }
+});
+
+test('one persistent subtotal announcement, model radios, linked panels and reduced motion', () => {
+  const sources = tsx.map(file => read('../src/' + file)).join('\n');
+  assert.equal((sources.match(/aria-live="polite" aria-atomic="true" data-subtotal/g) ?? []).length, 1);
+  assert.equal((sources.match(/type="radio" name="p[12]-model"/g) ?? []).length, 2);
+  assert.equal((sources.match(/content: item.key === view \? panel : null/g) ?? []).length, 2);
+  assert.doesNotMatch(sources, /behavior:\s*['"]smooth|aria-label="[^"]*\p{Script=Han}/u);
+  assert.match(read('../src/purchase.css'), /prefers-reduced-motion: reduce[\s\S]+scroll-behavior: auto[\s\S]+transition: none[\s\S]+animation: none/);
+  assert.doesNotMatch(read('../src/pdp.css'), /font-weight: 800|0\.6s|600ms/);
+});
+
+test('both W60 Plus colors retain the exact official sequence and fallback to the default SKU', () => {
+  const item = ADDON_CATALOG.find(item => item.id === '46968350310575');
+  assert.ok(item);
+  assert.equal(accessoryOption(item, 'unavailable'), item);
+  for (const files of [
+    ['46968350310575', 'walking-remote', 'walking-storage'],
+    ['46968350277807', 'walking-workout', 'walking-home'],
+  ]) {
+    assert.deepEqual(addonGallery(item, accessoryOption(item, files[0])).map(x => x.src),
+      files.map(file => './assets/plan-one/addons/' + file + '.webp'));
   }
 });

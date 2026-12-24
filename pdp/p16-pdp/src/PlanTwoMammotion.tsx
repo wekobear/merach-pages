@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import {
   CreditCard,
   DraftingCompass,
@@ -34,7 +34,8 @@ import { GALLERY, GIFTS, VARIANTS } from './data.ts';
 import type { Accessory, VariantKey } from './data.ts';
 import { PRODUCT_TITLE, REVIEW_SUMMARY } from './productData';
 import { formatMoney, openOfferForm, quote } from './pricing.ts';
-import { useAccessorySelection, usePurchaseFeedback, type PlanProps } from './purchase';
+import { useAccessorySelection, usePurchaseFeedback, useStickyCTA, type PlanProps } from './purchase';
+import { PurchaseActions, PurchaseBar } from './PurchaseActions';
 
 const productHighlights = [
   { icon: DraftingCompass, text: 'Quick-Tilt™ switches between vertical and 7° Smith bar paths without tools.' },
@@ -43,24 +44,30 @@ const productHighlights = [
   { icon: Scaling, text: 'Seven workout stations share a 38 sq ft footprint.' },
 ];
 
-export default function PlanTwo({ planSwitcher }: PlanProps) {
+export default function PlanTwo({ planSwitcher, onSubtotal, onReady }: PlanProps) {
   const [variant, setVariant] = useState<VariantKey>('pro');
   const { selectedAcc, selectedItems, selectAccessories, configureAccessory } = useAccessorySelection();
-  const [activeAnchor, setActiveAnchor] = useState<string>('overview');
+  const { atcRef, sticky, activeAnchor } = useStickyCTA(onReady);
   const [cartCount, setCartCount] = useState<number>(0);
   const [accModal, setAccModal] = useState<Accessory | null>(null);
   const { toast, triggerToast, closeToast } = usePurchaseFeedback();
   const activeVariant = VARIANTS[variant];
   const { price: grandTotal, accessories: accessoriesTotal, discount, threshold } = quote(variant, selectedItems);
-  const { monthly } = quote(variant, []);
+  const { monthly, discount: baseDiscount } = quote(variant, []);
+  const model = 'MERACH ' + activeVariant.name;
+  useEffect(() => {
+    onSubtotal(`${model} · Configured subtotal ${formatMoney(grandTotal)} · Before coupon`);
+  }, [model, grandTotal, onSubtotal]);
 
   const handleAddToCart = (mode: 'cart' | 'buy') => {
     setCartCount((c) => c + 1);
     triggerToast(
       mode === 'buy' ? 'Your P16 setup' : `MERACH ${activeVariant.name} added to cart`,
-      `${formatMoney(grandTotal)} before bundle savings · ${activeVariant.packages}`
+      `${formatMoney(grandTotal)} before coupon · ${activeVariant.packages}`
     );
   };
+
+  const actions = <PurchaseActions onCart={() => handleAddToCart('cart')} onBuy={() => handleAddToCart('buy')} />;
 
   const policyCollapse: MerachCollapseItem[] = [
     {
@@ -99,11 +106,12 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
 
   const handleSelectFromCompare = useCallback((next: VariantKey) => {
     setVariant(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelector<HTMLElement>('#p2-top h1')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] pb-24">
+    <div data-pdp="plan2" className="relative min-h-screen bg-white text-[#18181B] tabular-nums">
 
       <div className="bg-[#040507] px-4 py-2 text-xs text-white">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 md:px-6">
@@ -116,62 +124,63 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
         </div>
       </div>
 
-      <PlanHeader planSwitcher={planSwitcher} cartCount={cartCount}
+      <PlanHeader activeAnchor={activeAnchor} planSwitcher={planSwitcher} cartCount={cartCount}
         onCart={() => triggerToast('Shopping cart', `${cartCount} item(s) in cart.`)} />
 
       <main id="p2-top" className="mx-auto max-w-[1360px] px-4 md:px-9">
-        <section id="p2-buy" className="grid grid-cols-1 items-start gap-10 py-8 lg:grid-cols-12 lg:gap-14 lg:py-12">
+        <section data-anchor id="p2-buy" className="grid grid-cols-1 items-start gap-10 pt-8 lg:grid-cols-12 lg:gap-14 lg:pt-12">
 
           <ProductMedia key={variant} variant={variant} />
 
           <div className="space-y-7 lg:col-span-5">
 
             <div>
-              <div className="mb-1.5 text-xs font-semibold tracking-[0.08em] text-[#D32F2F]">New release · Christmas special</div>
-              <h1 className="text-3xl font-semibold tracking-[-0.02em] text-black sm:text-[40px] sm:leading-[1.1]">{PRODUCT_TITLE}</h1>
+              <div className="mb-2 text-xs font-semibold tracking-[0.08em] text-[#0077A8]">New release · Christmas special</div>
+              <h1 tabIndex={-1} className="text-3xl font-semibold tracking-[-0.02em] text-black sm:text-[40px] sm:leading-[1.1]">{PRODUCT_TITLE}</h1>
               <p className="mt-1 text-base text-[#5F646A]">Switch between vertical and 7° Smith bar paths with one pull.</p>
 
               <div className="mt-3 flex items-center gap-2 text-xs text-[#5F646A]">
-                <Rate value={REVIEW_SUMMARY.rating} allowHalf readOnly size="sm" ariaLabel={`${REVIEW_SUMMARY.rating} out of 5 stars`} />
+                <Rate value={REVIEW_SUMMARY.rating} allowHalf readOnly size="sm" ratingLabel={`${REVIEW_SUMMARY.rating} out of 5 stars`} />
                 <span className="font-semibold text-black">{REVIEW_SUMMARY.rating.toFixed(1)}</span>
                 <Link href="#p2-reviews" variant="default" className="text-xs">{REVIEW_SUMMARY.count} reviews</Link>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="purchase-label mt-5">{activeVariant.name} · Machine only</div>
+              <div className="flex flex-wrap items-center gap-3">
                 <Price
                   price={activeVariant.price}
                   symbol="$"
                   size="xl"
                   tone="default"
                 />
-                <span className="rounded-[4px] bg-[#D32F2F] px-2.5 py-1 text-xs font-semibold text-white">Save ${discount} with code</span>
+                <span className="purchase-saving">Save ${baseDiscount} with code</span>
               </div>
               <div className="mt-2 flex items-center gap-2 text-xs text-[#5F646A]">
                 <CreditCard className="h-4 w-4 shrink-0"/>
-                <span>Pay over time · <strong className="font-semibold text-black">{formatMoney(monthly)} today</strong> (25%) · <Link href="https://merachfit.com/pages/flex-hsa-fsa" variant="brand" className="text-xs">HSA/FSA eligible</Link></span>
+                <span>25% down on machine · <strong className="font-semibold text-black">{formatMoney(monthly)}</strong> · <Link href="https://merachfit.com/pages/flex-hsa-fsa" variant="brand" className="text-xs">HSA/FSA eligible</Link></span>
               </div>
             </div>
 
             <div aria-label="Bundle savings coupon" className="flex overflow-hidden rounded-[6px] bg-[#18181B] text-white">
-              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 max-[359px]:flex-nowrap sm:gap-x-3 sm:gap-y-1.5 sm:px-4 sm:py-3.5">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#D32F2F] max-[359px]:hidden sm:size-8"><TicketPercent aria-hidden="true" className="size-3.5 sm:size-[18px]"/></span>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:gap-x-3 sm:gap-y-2 sm:px-4 sm:py-4">
+                <div className="flex items-center gap-2 sm:gap-2">
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#0077A8] max-[359px]:hidden sm:size-8"><TicketPercent aria-hidden="true" className="size-3.5 sm:size-[18px]"/></span>
                   <strong className="whitespace-nowrap text-lg leading-none font-bold tracking-tight sm:text-[clamp(1.4rem,2.2vw,2.125rem)]">${discount} off</strong>
                 </div>
-                <div className="text-[11px] leading-tight sm:text-xs">
-                  <div className="font-semibold">Bundle &amp; save more</div>
-                  <div className="mt-0.5 text-white/80 sm:mt-1">Spend ${threshold.toLocaleString('en-US')}+</div>
+                <div className="text-xs leading-tight sm:text-xs">
+                  <div className="font-semibold">Your configuration</div>
+                  <div className="mt-1 text-white/80 sm:mt-1">Spend ${threshold.toLocaleString('en-US')}+</div>
                 </div>
               </div>
               <button type="button" onClick={() => openOfferForm(variant)} aria-label="Get your bundle offer by email"
-                className="p16-ticket-action relative flex min-h-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 border-l border-dashed border-white/70 bg-[#D32F2F] px-2.5 text-white hover:bg-[#B62424] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:min-h-14 sm:px-4">
+                className="p16-ticket-action relative flex min-h-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 border-l border-dashed border-white/70 bg-[#0077A8] px-3 text-white hover:bg-[#006B99] focus-visible:outline-2 focus-visible:-outline-offset-4 sm:min-h-14 sm:px-4">
                 <span className="text-[13px] leading-tight font-bold sm:text-sm">Get code</span>
-                <span className="text-[11px] font-medium">Email offer</span>
+                <span className="text-xs font-medium">Email offer</span>
               </button>
             </div>
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
-              <ul aria-label="Product highlights" className="space-y-2.5 text-xs leading-5 text-[#18181B]">
+              <ul aria-label="Product highlights" className="space-y-3 text-xs leading-5 text-[#18181B]">
                 {productHighlights.map(({ icon: Icon, text }) => (
                   <li key={text} className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-2">
                     <span aria-hidden="true" className="grid size-6 place-items-center text-[#0077A8]">
@@ -187,36 +196,31 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             </div>
 
             <div>
-              <h2 className="mb-3 text-sm font-semibold text-black">Model</h2>
-              <div className="space-y-3">
+              <h2 id="p2-choose" className="mb-3 text-sm font-semibold text-black">Model</h2>
+              <div className="space-y-3" role="radiogroup" aria-labelledby="p2-choose">
                 {(['pro', 'elite'] as VariantKey[]).map((key) => {
                   const item = VARIANTS[key];
                   const selected = variant === key;
                   return (
-                    <button
-                      key={key}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setVariant(key)}
-                      className={`merach-card-hover-shadow w-full cursor-pointer rounded-[6px] border p-4 text-left transition-all ${
-                        selected
-                          ? 'border-2 border-[#0077A8] bg-[#14C3FF]/[0.04]'
-                          : 'border-[#E5E5EA] bg-white hover:border-[#0077A8]'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
-                        <div>
-                          <div className="text-sm font-semibold text-black">MERACH {item.name}</div>
-                          <div className="mt-1 flex items-baseline gap-2">
+                    <label key={key} className={`merach-card-hover-shadow relative block w-full cursor-pointer rounded-[6px] border p-4 text-left transition-colors ${
+                      selected
+                        ? 'border-[#0077A8] bg-[#14C3FF]/[0.04] inset-ring-1 inset-ring-[#0077A8]'
+                        : 'border-[#858585] bg-white hover:border-[#0077A8]'
+                    }`}>
+                      <input type="radio" name="p2-model" value={key} checked={selected} onChange={() => setVariant(key)} />
+                      <span className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                        <span>
+                          <span className="block text-sm font-semibold text-black">MERACH {item.name}</span>
+                          <span className="mt-1 flex items-baseline gap-2">
                             <span className="text-sm font-semibold text-black tabular-nums">
                               ${item.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                             </span>
-                          </div>
-                        </div>
-                        <span className="shrink-0 rounded-[4px] bg-[#B93812]/10 px-2 py-0.5 text-[11px] font-semibold text-[#B93812]">{key === 'elite' ? 'Dual 145 lb stacks' : 'Plate-loaded'}</span>
-                      </div>
-                      <div className="mt-2 text-xs text-[#5F646A]">{item.shortSpec} · {item.subSpec}</div>
-                    </button>
+                          </span>
+                        </span>
+                        <span className="shrink-0 rounded-[4px] bg-[#B93812]/10 px-2 py-0.5 text-xs font-semibold text-[#B93812]">{key === 'elite' ? 'Dual 145 lb stacks' : 'Plate-loaded'}</span>
+                      </span>
+                      <span className="mt-2 block text-xs text-[#5F646A]">{item.shortSpec} · {item.subSpec}</span>
+                    </label>
                   );
                 })}
               </div>
@@ -227,13 +231,13 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
                 <h2 className="text-sm font-semibold text-black">Free gifts · $129.98 value</h2>
                 <span className="text-xs text-[#066A50] font-medium">Both included</span>
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {GIFTS.map(gift => (
-                  <div key={gift.id} className="flex w-full items-center gap-3.5 rounded-[6px] border border-[#E5E5EA] bg-white p-3.5 text-left">
+                  <div key={gift.id} className="flex w-full items-center gap-4 rounded-[6px] border border-[#E5E5EA] bg-white p-4 text-left">
                     <GiftImage gift={gift} className="h-12 w-12 shrink-0 rounded-[4px] bg-[#F6F6F6] object-contain p-1" />
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-black">{gift.name}</div>
-                      <div className="mt-0.5 text-xs text-[#5F646A]">{gift.desc}</div>
+                      <div className="mt-1 text-xs text-[#5F646A]">{gift.desc}</div>
                     </div>
                     <span className="text-xs font-semibold text-[#066A50]">Free</span>
                   </div>
@@ -244,15 +248,15 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             <PackageBuilder selected={selectedAcc} onDetail={setAccModal} onChange={selectAccessories} onConfigure={configureAccessory} />
 
             <div className="rounded-[6px] bg-[#F6F6F6] p-5">
-              <div className="flex items-center gap-3.5 border-b border-[#E5E5EA] pb-4">
+              <div className="flex items-center gap-4 border-b border-[#E5E5EA] pb-4">
                 <img loading="lazy" decoding="async"
                   src={GALLERY[variant === 'pro' ? 0 : 1].thumb}
                   alt="Selected P16"
                   className="h-12 w-12 rounded-[4px] bg-white object-contain p-1"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold text-black">MERACH {activeVariant.name}</div>
-                  <div className="mt-0.5 text-xs text-[#5F646A]">
+                  <div className="text-sm font-semibold text-black">MERACH {activeVariant.name}</div>
+                  <div className="mt-1 text-xs text-[#5F646A]">
                     {accessoriesTotal > 0
                       ? `Selected accessories · ${formatMoney(accessoriesTotal)}`
                       : 'Includes both free gifts'}
@@ -261,46 +265,34 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
               </div>
 
               <div className="pt-4">
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="purchase-label">Configured subtotal · Before coupon</div>
+                <div className="flex flex-wrap items-center gap-2">
                   <Price price={grandTotal} symbol="$" size="lg" tone="default" />
-                  <span className="rounded-[4px] bg-[#D32F2F] px-2 py-0.5 text-[11px] font-semibold text-white">Save ${discount} with code</span>
+                  <span className="purchase-saving">Save ${discount} with code</span>
                 </div>
-                <p className="mt-1.5 text-xs text-[#5F646A]">
+                <p className="mt-2 text-xs text-[#5F646A]">
                   Curbside delivery · <strong className="font-medium text-black">Contiguous U.S.</strong> ·{' '}
                   {activeVariant.packages.split(' (')[0]}
                 </p>
 
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    block
-                    onClick={() => handleAddToCart('cart')}
-                    className="bg-white"
-                  >
-                    Add to cart
-                  </Button>
-                  <Button variant="primary" size="lg" block onClick={() => handleAddToCart('buy')}>
-                    Buy now
-                  </Button>
-                </div>
+                <div className="mt-4" ref={atcRef}>{actions}</div>
               </div>
             </div>
 
             <div className="space-y-4 pt-1">
               <Collapse className="p16-policies" items={policyCollapse} accordion />
-              <div className="flex items-center gap-2.5 border-b border-[#E5E5EA] pb-4 text-sm font-medium text-black">
+              <div className="flex items-center gap-2 border-b border-[#E5E5EA] pb-4 text-sm font-medium text-black">
                 <Headphones className="h-4 w-4 text-[#5F646A]" />
                 <a href="https://merachfit.com/pages/merach-smith-assembly" className="hover:underline">Professional assembly available</a>
               </div>
               <div className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-x-2 gap-y-2.5">
                 <CreditCard aria-hidden="true" className="size-4 text-[#5F646A]" />
                 <h3 className="text-xs font-semibold text-black">Payment methods</h3>
-                <div className="col-start-2 flex flex-wrap gap-1.5">
+                <div className="col-start-2 flex flex-wrap gap-2">
                   {['Klarna', 'HSA / FSA', 'Visa', 'Mastercard', 'PayPal', 'Apple Pay'].map((m) => (
                     <span
                       key={m}
-                      className="rounded-[4px] border border-[#E5E5EA] bg-[#F6F6F6] px-2.5 py-1 text-[11px] font-medium text-[#5F646A]"
+                      className="rounded-[4px] border border-[#E5E5EA] bg-[#F6F6F6] px-3 py-1 text-xs font-medium text-[#5F646A]"
                     >
                       {m}
                     </span>
@@ -312,7 +304,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
         </section>
       </main>
 
-      <div className="sticky top-16 z-30 border-y border-[#E5E5EA] bg-white">
+      <nav data-section-nav aria-label="Product sections" className="sticky z-30 border-y border-[#E5E5EA] bg-white">
         <div className="mx-auto flex max-w-[1360px] items-center justify-start gap-8 overflow-x-auto sm:justify-center px-4">
           {[
             { id: 'overview', label: 'Overview', href: '#p2-overview' },
@@ -321,13 +313,13 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             { id: 'specs', label: 'Specs & FAQ', href: '#p2-specs' },
             { id: 'reviews', label: 'Reviews', href: '#p2-reviews' },
           ].map((tab) => {
-            const active = activeAnchor === tab.id;
+            const active = activeAnchor === tab.href.slice(1);
             return (
               <a
                 key={tab.id}
                 href={tab.href}
-                onClick={() => setActiveAnchor(tab.id)}
-                className={`whitespace-nowrap border-b-2 py-3.5 text-sm font-medium transition-colors ${
+                aria-current={active ? 'location' : undefined}
+                className={`whitespace-nowrap border-b-2 py-4 text-sm font-medium transition-colors ${
                   active
                     ? 'border-[#0077A8] text-[#0077A8]'
                     : 'border-transparent text-[#5F646A] hover:text-black'
@@ -338,37 +330,14 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
             );
           })}
         </div>
-      </div>
+      </nav>
 
       <PlanTwoDetails onSelectVariant={handleSelectFromCompare} />
 
-      <div data-sticky-bar="plan2" className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#D9D9D6] bg-white shadow-[0_-4px_16px_0_rgba(156,164,172,0.18)]">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3.5 md:px-9">
-          <div className="min-w-0">
-            <div className="truncate text-sm font-semibold text-black">MERACH {activeVariant.name}</div>
-            <div className="hidden text-xs text-[#5F646A] sm:block">Curbside delivery · {activeVariant.packages}</div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-4 sm:gap-5">
-            <div className="hidden text-right md:block">
-              <div className="flex items-center justify-end gap-2">
-                <span className="text-lg font-semibold text-black tabular-nums">${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
-                <span className="rounded-[4px] bg-[#D32F2F] px-2 py-0.5 text-[11px] font-semibold text-white">Save ${discount} with code</span>
-              </div>
-              <div className="text-[11px] text-[#5F646A]">Before coupon · free shipping on eligible orders</div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2.5">
-              <Button variant="outline" size="md" onClick={() => handleAddToCart('cart')} className="shrink-0 bg-white">
-                Add to cart
-              </Button>
-              <Button variant="primary" size="md" className="shrink-0" onClick={() => handleAddToCart('buy')}>
-                Buy now
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PurchaseBar plan="plan2" sticky={sticky} model={model} description={`Curbside delivery · ${activeVariant.packages}`}
+        price={grandTotal} discount={discount}>
+        {actions}
+      </PurchaseBar>
 
       <Dialog
         open={accModal !== null}
@@ -392,7 +361,8 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
         )}
       </Dialog>
 
-      <Toast
+      <span data-page-end className="absolute bottom-0 size-px" aria-hidden />
+      <Toast closeLabel="Dismiss notification" className="purchase-toast"
         open={toast.open}
         onClose={closeToast}
         intent="success"
@@ -405,8 +375,8 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
 
 const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSelectVariant: (variant: VariantKey) => void }) {
   return (
-    <>
-      <section id="p2-overview" className="p16-bento-section scroll-mt-32">
+    <div className="pdp-sections">
+      <section data-anchor data-space="large" id="p2-overview" className="p16-bento-section">
         <div className="p16-bento-container">
           <div className="p16-bento-header">
             <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0077A8]">Angled Smith machine</div>
@@ -524,7 +494,7 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
             <article className="p16-bento-card p16-bento-card--stat">
               <div className="p16-bento-big-number">31</div>
               <h3 className="p16-bento-card-title mt-3">Height positions</h3>
-              <p className="p16-bento-card-desc mt-1.5 text-center">
+              <p className="p16-bento-card-desc mt-2 text-center">
                 1 in holes · 2 in spacing · Up to 365 lb per side
               </p>
             </article>
@@ -541,7 +511,7 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
               <div aria-hidden="true" className="p16-bento-scrim" />
               <div className="p16-bento-content p16-bento-content--bottom">
                 <span className="p16-bento-pill-badge">14-gauge steel</span>
-                <h3 className="p16-bento-card-title mt-2.5">3×3 power rack uprights</h3>
+                <h3 className="p16-bento-card-title mt-3">3×3 power rack uprights</h3>
               </div>
             </article>
           </div>
@@ -571,7 +541,7 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
         </div>
       </section>
 
-      <section id="p2-compare" className="scroll-mt-32 bg-[#F6F6F6] py-16">
+      <section data-anchor data-space="large" id="p2-compare" className="bg-[#F6F6F6]">
         <div className="mx-auto max-w-[1360px] px-4 md:px-9">
           <div className="mb-8 text-center">
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black sm:text-4xl">P16 PRO vs. ELITE</h2>
@@ -581,11 +551,11 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
         </div>
       </section>
 
-      <section id="p2-box" className="mx-auto max-w-[1360px] px-4 py-16 md:px-9">
+      <section data-anchor id="p2-box" className="mx-auto max-w-[1360px] px-4 md:px-9">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black">In the box</h2>
-            <p className="mt-1.5 text-sm text-[#5F646A]">Included attachments, safety hardware and storage accessories.</p>
+            <p className="mt-2 text-sm text-[#5F646A]">Included attachments, safety hardware and storage accessories.</p>
           </div>
           <Tag intent="brand" variant="solid">
             Included with P16
@@ -596,19 +566,19 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
 
       <FullComparison onSelectVariant={onSelectVariant} />
 
-      <section id="p2-specs" className="bg-[#F6F6F6] py-16">
+      <section data-anchor id="p2-specs" className="bg-[#F6F6F6]">
         <div className="mx-auto max-w-[1360px] px-4 md:px-9">
           <h2 className="mb-8 text-3xl font-semibold tracking-[-0.03em] text-black">Specs &amp; FAQ</h2>
           <SpecsAndFAQ compact />
         </div>
       </section>
 
-      <section id="p2-reviews" className="mx-auto max-w-[1360px] px-4 py-16 md:px-9">
+      <section data-anchor id="p2-reviews" className="mx-auto max-w-[1360px] px-4 md:px-9">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black">Customer reviews</h2>
             <div className="mt-2 flex items-center gap-2 text-sm text-[#5F646A]">
-              <Rate value={REVIEW_SUMMARY.rating} allowHalf readOnly size="sm" ariaLabel={`${REVIEW_SUMMARY.rating} out of 5 stars`} />
+              <Rate value={REVIEW_SUMMARY.rating} allowHalf readOnly size="sm" ratingLabel={`${REVIEW_SUMMARY.rating} out of 5 stars`} />
               <span className="font-semibold text-black">{REVIEW_SUMMARY.rating.toFixed(1)} / 5</span>
               <span>based on {REVIEW_SUMMARY.count} P16 reviews</span>
             </div>
@@ -617,6 +587,6 @@ const PlanTwoDetails = memo(function PlanTwoDetails({ onSelectVariant }: { onSel
         <ReviewCards compact />
       </section>
 
-    </>
+    </div>
   );
 });

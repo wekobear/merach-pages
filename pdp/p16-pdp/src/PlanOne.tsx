@@ -1,5 +1,5 @@
-import { memo, useEffect, useState } from 'react';
-import { Button, Toast } from '@/components/merach-ui';
+import { memo, useEffect, useRef, useState } from 'react';
+import { Toast } from '@/components/merach-ui';
 import { VARIANTS, type VariantKey } from './data';
 import { cartQuantity, formatMoney, quote } from './pricing';
 import { type PlanProps, useAccessorySelection, usePurchaseFeedback, useStickyCTA } from './purchase';
@@ -8,6 +8,7 @@ import PlanOneGallery from './PlanOneGallery';
 import PlanOneAddons from './PlanOneAddons';
 import { addonName } from './addonGallery';
 import { art, Icon, ProductOffer, Support } from './PlanOneOffer';
+import { PurchaseActions, PurchaseBar } from './PurchaseActions';
 import './plan-one.css';
 
 const navigation = [
@@ -17,9 +18,14 @@ const models = ['pro', 'elite'] as const;
 const photos = { pro: art + 'e0fcefbed13b18a5.png', elite: art + 'c334cd7a5968ec58.png' };
 const system = { pro: 'Plate-loaded', elite: 'Dual 145 lb stacks' };
 
-function Header({ planSwitcher, count, onCart }: PlanProps & { count: number; onCart: () => void }) {
+function Header({ planSwitcher, count, onCart, activeAnchor }: Pick<PlanProps, 'planSwitcher'> & { activeAnchor: string; count: number; onCart: () => void }) {
   const [expanded, setExpanded] = useState(false);
-  return <header className="p1-header" onKeyDown={event => { if (event.key === 'Escape') setExpanded(false); }}>
+  const menu = useRef<HTMLButtonElement>(null);
+  function closeMenu() {
+    if (expanded) menu.current?.focus({ preventScroll: true });
+    setExpanded(false);
+  }
+  return <header className="p1-header" onKeyDown={event => { if (event.key === 'Escape') closeMenu(); }}>
     <div className="p1-announcement">
       <div className="p1-width">
         <a href="#offer">Christmas special · save up to $200 on your P16 setup</a>
@@ -28,13 +34,13 @@ function Header({ planSwitcher, count, onCart }: PlanProps & { count: number; on
       <a href="#offer">🎄The Christmas sale is here! Save on gifts they'll love.💗 |<br />Shop Now &gt;&gt;</a>
     </div>
     <div className="p1-navbar p1-width">
-      <button className="p1-menu" aria-label="Menu and design plans" aria-controls="p1-nav" aria-expanded={expanded}
+      <button ref={menu} className="p1-menu" aria-label="Menu and design plans" aria-controls="p1-nav" aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}><img src={art + '579f126e6ddab28d.svg'} alt="" /></button>
       <a className="p1-logo" href="https://wekobear.github.io/merach-pages/" aria-label="MERACH preview hub">
         <Icon mobile="e12c853fae79ca06.svg" desktop="0c189eb434c8873b.svg" alt="MERACH" />
       </a>
-      <nav id="p1-nav" aria-label="P16 navigation" data-open={expanded} onClick={() => setExpanded(false)}>
-        {navigation.map(([id, label]) => <a href={'#' + id} key={id}>{label}</a>)}
+      <nav id="p1-nav" aria-label="P16 navigation" data-open={expanded} onClick={closeMenu}>
+        {navigation.map(([id, label]) => <a href={'#' + id} key={id} aria-current={activeAnchor === id ? 'location' : undefined}>{label}</a>)}
         {planSwitcher}
       </nav>
       <div className="p1-tools">
@@ -43,7 +49,7 @@ function Header({ planSwitcher, count, onCart }: PlanProps & { count: number; on
         </a>
         <button onClick={onCart} aria-label={`Cart (${count})`}>
           <Icon mobile="2426a884a215e6a5.svg" desktop="9b98d5a2c5fb6ee8.svg" />
-          <span>Cart ({count})</span><b>{count}</b>
+          <span>Cart ({count})</span>{count > 0 && <b>{count}</b>}
         </button>
         <a aria-label="MERACH account" href="https://merachfit.com/account" target="_blank" rel="noreferrer">
           <img src={art + '159e612c19709411.svg'} alt="" />
@@ -55,12 +61,13 @@ function Header({ planSwitcher, count, onCart }: PlanProps & { count: number; on
 
 function ModelPicker({ variant, onSelect }: { variant: VariantKey; onSelect: (key: VariantKey) => void }) {
   return <div className="p1-models">
-    <section aria-labelledby="p1-choose">
+    <section role="radiogroup" aria-labelledby="p1-choose">
       <h2 id="p1-choose">Choose your model.</h2>
       {models.map(key => {
         const model = VARIANTS[key];
         const selected = key === variant;
-        return <button type="button" className="p1-model" key={key} aria-pressed={selected} onClick={() => onSelect(key)}>
+        return <label className="p1-model" key={key}>
+          <input type="radio" name="p1-model" value={key} checked={selected} onChange={() => onSelect(key)} />
           <span className="p1-system">{system[key]}</span>
           <span className="p1-configuration">
             <img src={photos[key]} alt="" />
@@ -68,7 +75,7 @@ function ModelPicker({ variant, onSelect }: { variant: VariantKey; onSelect: (ke
             {selected ? <Icon mobile="d56f59ae58efa577.svg" desktop="808447945e61a045.svg" /> : <span className="p1-unchecked" />}
           </span>
           <span className="p1-spec"><span>{model.shortSpec.split(' · ')[0]}</span>{model.subSpec}</span>
-        </button>;
+        </label>;
       })}
     </section>
     <section>
@@ -83,44 +90,36 @@ function ModelPicker({ variant, onSelect }: { variant: VariantKey; onSelect: (ke
 }
 
 const Specifications = memo(function Specifications() {
-  return <div className="p1-information">
-    <section id="overview"><h2>P16 overview</h2><Comparison /></section>
-    <section id="box"><h2>In the box</h2><BoxGrid /></section>
-    <section id="specs"><h2>Specs &amp; FAQ</h2><SpecsAndFAQ /></section>
+  return <div className="p1-information pdp-sections">
+    <section data-space="large" data-anchor id="overview"><h2>P16 overview</h2><Comparison /></section>
+    <section data-anchor id="box"><h2>In the box</h2><BoxGrid /></section>
+    <section data-anchor id="specs"><h2>Specs &amp; FAQ</h2><SpecsAndFAQ /></section>
     <section id="reviews"><h2>Reviews</h2><ReviewCards /></section>
   </div>;
 });
 
-export default function PlanOne({ planSwitcher }: PlanProps) {
+export default function PlanOne({ planSwitcher, onReady, onSubtotal }: PlanProps) {
   const [variant, setVariant] = useState<VariantKey>('pro');
   const [machineCount, setMachineCount] = useState(0);
   const { selectedAcc, selectedItems, selectAccessories, configureAccessory } = useAccessorySelection();
-  const { atcRef, showSticky } = useStickyCTA();
+  const { atcRef, sticky, activeAnchor } = useStickyCTA(onReady);
   const { toast, triggerToast, closeToast } = usePurchaseFeedback();
-  // The browser can process a fragment before the lazy purchase page has mounted.
-  useEffect(() => {
-    const id = location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-  }, []);
   const model = VARIANTS[variant];
   const { price, discount, threshold } = quote(variant, selectedItems);
   const count = cartQuantity(machineCount, selectedAcc);
   const name = 'MERACH ' + model.name;
   const description = model.shortSpec + ' · ' + model.subSpec;
   const feedback = `${formatMoney(price)} before coupon · ${model.packages} · Curbside delivery`;
-  const total = <div className="p1-price" aria-live="polite">
-    <strong>{formatMoney(price)}</strong><span className="p1-saving">Save ${discount}</span>
-  </div>;
-  const actions = <div className="p1-actions">
-    <Button variant="white" className="shrink-0" onClick={() => {
-      setMachineCount(previous => previous + 1);
-      triggerToast(name + ' added to cart', feedback);
-    }}>Add to cart</Button>
-    <Button variant="brand" className="shrink-0" onClick={() => triggerToast(name + ' · Checkout preview', feedback)}>Buy now</Button>
-  </div>;
+  useEffect(() => {
+    onSubtotal(`${name} · Configured subtotal ${formatMoney(price)} · Before coupon`);
+  }, [name, price, onSubtotal]);
+  const actions = <PurchaseActions onCart={() => {
+    setMachineCount(previous => previous + 1);
+    triggerToast(name + ' added to cart', feedback);
+  }} onBuy={() => triggerToast(name + ' · Checkout preview', feedback)} />;
 
-  return <div className="p16-one">
-    <Header planSwitcher={planSwitcher} count={count} onCart={() => triggerToast('Shopping cart', `${count} item(s) in cart.`)} />
+  return <div data-pdp="plan1" className="p16-one tabular-nums">
+    <Header activeAnchor={activeAnchor} planSwitcher={planSwitcher} count={count} onCart={() => triggerToast('Shopping cart', `${count} item(s) in cart.`)} />
     <main className="p1-width">
       <div id="buy">
         <div className="p1-media"><PlanOneGallery key={variant} variant={variant} /></div>
@@ -141,7 +140,11 @@ export default function PlanOne({ planSwitcher }: PlanProps) {
                   <span>{formatMoney(price * quantity)}</span>
                 </li>)}
               </ul>}
-              {total}
+              <div className="purchase-label">Configured subtotal · Before coupon</div>
+              <div className="p1-price">
+                <strong>{formatMoney(price)}</strong>
+                <span className="purchase-saving">Save ${discount} with code</span>
+              </div>
               <div className="p1-shipping">
                 <Icon mobile="6c3c7fe8c7a4ab92.svg" desktop="65ca64c5b96ef390.svg" />
                 Curbside delivery · Contiguous U.S. · {model.packages}
@@ -154,16 +157,9 @@ export default function PlanOne({ planSwitcher }: PlanProps) {
       </div>
       <Specifications />
     </main>
-    {showSticky && <div data-sticky-bar="plan1" className="p1-sticky">
-      <div className="p1-width">
-        <div className="p1-sticky-model"><strong>{name}</strong>{description}</div>
-        <div className="p1-sticky-total">{total}
-          <span>Before coupon · free shipping on eligible orders</span>
-          <span>{description}</span>
-        </div>
-        {actions}
-      </div>
-    </div>}
-    <Toast open={toast.open} onClose={closeToast} title={toast.title} description={toast.desc} />
+    <PurchaseBar plan="plan1" sticky={sticky} model={name} description={description} price={price} discount={discount}>
+      {actions}
+    </PurchaseBar>
+    <Toast closeLabel="Dismiss notification" className="purchase-toast" open={toast.open} onClose={closeToast} title={toast.title} description={toast.desc} />
   </div>;
 }

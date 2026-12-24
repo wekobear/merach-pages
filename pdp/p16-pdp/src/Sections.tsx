@@ -143,7 +143,7 @@ export const ReviewCards = memo(function ReviewCards({ compact = false }: { comp
     <div className={`grid grid-cols-1 gap-4 md:grid-cols-3 ${compact ? '' : 'mt-6'}`}>
       {REVIEWS.map(({ author, rating, date, body, verified, url }) => (
         <Card key={author} surface="white" hoverable className="border-[#D9D9D6]">
-          <Comment author={author} rating={rating} badge={verified ? verifiedBadge : undefined} datetime={date}
+          <Comment author={author} rating={rating} ratingLabel={`${rating} out of 5 stars`} badge={verified ? verifiedBadge : undefined} datetime={date}
             content={<a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Read the full review by ${author}`} className="hover:underline">{body}</a>} />
         </Card>
       ))}
@@ -153,7 +153,8 @@ export const ReviewCards = memo(function ReviewCards({ compact = false }: { comp
 
 const NAV = [['p2-buy', 'Christmas special'], ['p2-overview', 'P16 overview'], ['p2-box', 'In the box'], ['p2-specs', 'Specs']];
 
-export function PlanHeader({ planSwitcher, cartCount, onCart }: {
+export function PlanHeader({ planSwitcher, cartCount, onCart, activeAnchor }: {
+  activeAnchor: string;
   planSwitcher: ReactNode;
   cartCount: number;
   onCart: () => void;
@@ -161,7 +162,7 @@ export function PlanHeader({ planSwitcher, cartCount, onCart }: {
   const nav = (
     <nav className="hidden items-center gap-6 text-sm font-medium text-[#18181B] lg:flex">
       {NAV.map(([target, label], index) => (
-        <a key={target} href={`#${target}`} className={index ? 'hover:text-[#0077A8]' : 'text-[#B93812] hover:opacity-75'}>{label}</a>
+        <a key={target} href={`#${target}`} aria-current={target === activeAnchor ? 'location' : undefined} className={index ? 'hover:text-[#0077A8]' : 'text-[#B93812] hover:underline'}>{label}</a>
       ))}
     </nav>
   );
@@ -171,11 +172,11 @@ export function PlanHeader({ planSwitcher, cartCount, onCart }: {
     </a>
   );
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D9D9D6] bg-white">
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 md:px-9">
+    <header data-sticky-header className="sticky top-0 z-40 border-b border-[#D9D9D6] bg-white">
+      <div className="mx-auto flex min-h-16 max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 md:px-9">
         <div className="flex items-center gap-8">{logo}{nav}</div>
-        <div className="flex items-center justify-end gap-3 sm:gap-4">
-          <button type="button" onClick={onCart} className="hidden cursor-pointer text-sm font-medium text-[#18181B] hover:text-[#0077A8] sm:inline">
+        <div className="flex items-center justify-end gap-2 sm:gap-4">
+          <button type="button" onClick={onCart} className="cursor-pointer text-sm font-medium text-[#18181B] hover:text-[#0077A8]">
             Cart ({cartCount})
           </button>
           {planSwitcher}

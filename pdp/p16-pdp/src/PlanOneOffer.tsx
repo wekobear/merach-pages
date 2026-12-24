@@ -57,14 +57,16 @@ function Coupon() {
       setStatus('manual');
     }
   }
-  return <div id="offer" className={event ? 'p1-coupon p1-event' : 'p1-coupon'}>
+  return <div data-anchor id="offer" className={event ? 'p1-coupon p1-event' : 'p1-coupon'}>
     <div className="p1-coupon-art" aria-hidden="true">
       {event ? <Icon mobile="90c9367e5a86a2e5.svg" desktop="4453e9cd52ded45e.svg" />
         : <Icon mobile="ea43357a141f46f3.svg" desktop="37a56d008f9c42e0.svg" />}
       <span>%</span><span>%</span>
     </div>
-    <div className="p1-code">Save $60 with code:{!event && <br />}<span>{code}</span></div>
-    {event && <EventTimer />}
+    <div className="p1-code">
+      <div>Sample code · $60 off{event ? ' ' : <br />}<span>{code}</span></div>
+      {event && <EventTimer />}
+    </div>
     <Button className="p1-copy" onClick={copyCode} aria-live="polite">
       {status === 'copied' ? 'Copied' : status === 'manual' ? 'Select code' : 'Copy Code'}
     </Button>
@@ -88,13 +90,14 @@ export function ProductOffer({ variant }: { variant: VariantKey }) {
       </a>
     </div>
     <div>
+      <div className="purchase-label">{VARIANTS[variant].name} · Machine only</div>
       <div className="p1-price">
         <strong>{formatMoney(VARIANTS[variant].price)}</strong>
-        <button className="p1-saving" onClick={() => openOfferForm(variant)}>Save ${discount} with code</button>
+        <button className="purchase-saving" onClick={() => openOfferForm(variant)}>Save ${discount} with code</button>
       </div>
       <div className="p1-terms">
         <Icon mobile="c842d7c6848bf722.svg" desktop="166bb4fc8a93b0dd.svg" />
-        <span>Pay over time  ·  {formatMoney(monthly)} today (25%)  ·  <a href="https://merachfit.com/pages/flex-hsa-fsa" target="_blank" rel="noreferrer">HSA/FSA eligible</a></span>
+        <span>25% down on machine · {formatMoney(monthly)} · <a href="https://merachfit.com/pages/flex-hsa-fsa" target="_blank" rel="noreferrer">HSA/FSA eligible</a></span>
       </div>
     </div>
     <Coupon />

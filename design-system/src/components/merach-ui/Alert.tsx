@@ -85,6 +85,7 @@ export interface MerachToastProps extends MerachCommonProps {
    * @default 3000
    */
   duration?: number;
+  closeLabel?: string;
 }
 
 export const Toast: React.FC<MerachToastProps> = ({
@@ -94,6 +95,7 @@ export const Toast: React.FC<MerachToastProps> = ({
   title,
   description,
   duration = 3000,
+  closeLabel = '关闭通知',
   className,
   style,
 }) => {
@@ -143,7 +145,7 @@ export const Toast: React.FC<MerachToastProps> = ({
         </div>
         {open && <button
           type="button"
-          aria-label="关闭通知"
+          aria-label={closeLabel}
           onClick={onClose}
           className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]"
         >

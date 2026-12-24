@@ -34,6 +34,7 @@ export interface MerachCarouselProps extends MerachCommonProps {
   loop?: boolean;
   /** @default "轮播" */
   ariaLabel?: string;
+  locale?: 'zh' | 'en';
 }
 
 const DEFAULT_INTERVAL = 4000;
@@ -55,7 +56,8 @@ export const Carousel: React.FC<MerachCarouselProps> = ({
   loop = true,
   className,
   style,
-  ariaLabel = '轮播',
+  locale = 'zh',
+  ariaLabel = locale === 'en' ? 'Carousel' : '轮播',
 }) => {
   const count = items.length;
   const lastIndex = Math.max(0, count - 1);
@@ -94,7 +96,7 @@ export const Carousel: React.FC<MerachCarouselProps> = ({
   return (
     <div
       role="region"
-      aria-roledescription="轮播"
+      aria-roledescription={locale === 'en' ? 'carousel' : '轮播'}
       aria-label={ariaLabel}
       tabIndex={0}
       onKeyDown={(e) => {
@@ -128,7 +130,7 @@ export const Carousel: React.FC<MerachCarouselProps> = ({
             <div
               key={item.key}
               role="group"
-              aria-roledescription="幻灯片"
+              aria-roledescription={locale === 'en' ? 'slide' : '幻灯片'}
               aria-label={`${i + 1} / ${count}`}
               aria-hidden={!active}
               inert={!active}
@@ -153,7 +155,7 @@ export const Carousel: React.FC<MerachCarouselProps> = ({
         <>
           <button
             type="button"
-            aria-label="上一张"
+            aria-label={locale === 'en' ? 'Previous slide' : '上一张'}
             disabled={!loop && index === 0}
             onClick={() => step(-1)}
             className={cn(ARROW, 'left-3')}
@@ -162,7 +164,7 @@ export const Carousel: React.FC<MerachCarouselProps> = ({
           </button>
           <button
             type="button"
-            aria-label="下一张"
+            aria-label={locale === 'en' ? 'Next slide' : '下一张'}
             disabled={!loop && index === lastIndex}
             onClick={() => step(1)}
             className={cn(ARROW, 'right-3')}
@@ -179,7 +181,7 @@ export const Carousel: React.FC<MerachCarouselProps> = ({
               <button
                 key={item.key}
                 type="button"
-                aria-label={`第 ${i + 1} 张，共 ${count} 张`}
+                aria-label={locale === 'en' ? `Slide ${i + 1} of ${count}` : `第 ${i + 1} 张，共 ${count} 张`}
                 aria-current={active ? 'true' : undefined}
                 onClick={() => setIndex(i)}
                 className={cn('flex h-6 w-6 items-center justify-center', FOCUS)}

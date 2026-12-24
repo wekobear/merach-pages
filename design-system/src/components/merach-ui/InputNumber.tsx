@@ -81,6 +81,7 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
   });
   const value = normalize(finiteOr(storedValue, min));
   const format = (number: number) => formatFixed(number, Math.max(places, decimalPlaces(number)));
+  const inputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const draftRef = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -106,8 +107,12 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
 
   const draftValue = draft === null ? value : normalize(parseDecimal(draft) ?? value);
   const tick = Math.max(step, 10 ** -places);
-  const stepTo = (dir: 1 | -1) => {
+  const stepTo = (dir: 1 | -1, button?: HTMLButtonElement) => {
     if (disabled || readOnly) return;
+    // A keyboard step can disable its own button. Keep focus in the field at the limit.
+    if (button?.matches(':focus') && (dir < 0 ? draftValue - tick <= min : draftValue + tick >= max)) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
     const raw = draftRef.current;
     const parsed = raw === null ? undefined : parseDecimal(raw);
     updateDraft(null);
@@ -132,7 +137,7 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
         aria-label={decreaseLabel}
         disabled={minusDisabled}
         onMouseDown={(event) => event.preventDefault()}
-        onClick={() => stepTo(-1)}
+        onClick={event => stepTo(-1, event.currentTarget)}
         className={cn(
           'flex shrink-0 cursor-pointer items-center justify-center rounded-l-[3px] text-[var(--muted)] transition-colors hover:bg-[var(--default)] hover:text-[var(--foreground)]',
           'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14C3FF]',
@@ -145,6 +150,7 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
 
       <div className="flex h-full min-w-0 flex-1 items-center justify-center">
         <input
+          ref={inputRef}
           id={id}
           aria-label={ariaLabel ?? (id ? undefined : '数值')}
           role="spinbutton"
@@ -191,7 +197,7 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
         aria-label={increaseLabel}
         disabled={plusDisabled}
         onMouseDown={(event) => event.preventDefault()}
-        onClick={() => stepTo(1)}
+        onClick={event => stepTo(1, event.currentTarget)}
         className={cn(
           'flex shrink-0 cursor-pointer items-center justify-center rounded-r-[3px] text-[var(--muted)] transition-colors hover:bg-[var(--default)] hover:text-[var(--foreground)]',
           'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14C3FF]',

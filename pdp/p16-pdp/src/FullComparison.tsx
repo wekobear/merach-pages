@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { Button } from '@/components/merach-ui';
 import { GIFTS, PRODUCT_GALLERY, VARIANTS, type VariantKey } from './data';
@@ -52,24 +52,18 @@ function FeatureStatus({ included }: { included: boolean }) {
 
 export function FullComparison({ onSelectVariant }: { onSelectVariant: (model: VariantKey) => void }) {
   const [plan, setPlan] = useState<1 | 2>(2);
-  useEffect(() => {
-    if (window.location.hash === '#p2-full-compare') {
-      document.getElementById('p2-full-compare')?.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-  }, []);
-
   const light = plan === 2;
   const theme = light ? 'p16-light-compare' : 'p16-dark-compare';
 
   return (
     <section id="p2-full-compare" aria-labelledby="p2-full-compare-heading"
-      className={`p16-full-compare scroll-mt-32 ${theme}`}>
+      className={`p16-full-compare ${theme}`}>
       {!light && <div aria-hidden="true" className="p16-dark-compare__glow" />}
       <div className={`p16-full-compare__inner ${theme}__inner`}>
-        <div className="p16-compare-switch" role="group" aria-label="完整产品对比展示方案">
+        <div className="p16-compare-switch" role="group" aria-label="Full comparison layouts">
           {([1, 2] as const).map(number => (
             <button key={number} type="button" aria-pressed={plan === number}
-              onClick={() => setPlan(number)}>方案 {number}</button>
+              onClick={() => setPlan(number)}>Plan {number}</button>
           ))}
         </div>
         <header className={`${theme}__header`}>

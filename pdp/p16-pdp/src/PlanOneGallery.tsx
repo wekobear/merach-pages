@@ -7,7 +7,7 @@ import './plan-one-gallery.css';
 
 const assets = './assets/plan-one/';
 const photos = ['e0fcefbed13b18a5.png', 'c334cd7a5968ec58.png', '2f5d85dd5da6a1e3.png', '077009f173b109ea.png']
-  .map((file, index) => ({ src: assets + file, thumb: assets + file, alt: PRODUCT_GALLERY[index].alt }));
+  .map((file, index) => ({ src: assets + file, thumb: assets + file, alt: PRODUCT_GALLERY[index]?.alt ?? `P16 product photo ${index + 1}` }));
 
 function graphic(mobile: string, desktop: string) {
   return <picture>
@@ -50,10 +50,11 @@ export default memo(function PlanOneGallery({ variant }: { variant: VariantKey }
 
   const step = (direction: number) => select((index + direction + gallery.length) % gallery.length);
 
-  return (
-    <div className="p16-gallery">
+  const panel = (
+    <>
       <div className="p16-gallery-stage">
-        {isPhoto && <>
+        {isPhoto && !current && <span role="status">No photos available</span>}
+        {isPhoto && current && <>
           <div className="absolute inset-0 touch-pan-y touch-pinch-zoom"
             onPointerDown={event => {
               swiped.current = false;
@@ -94,15 +95,21 @@ export default memo(function PlanOneGallery({ variant }: { variant: VariantKey }
           preload="metadata" poster={P16_VIDEO_POSTER} src={P16_VIDEO} aria-label="MERACH P16 product video" />}
         {view === 'ar' && <Suspense fallback={<span role="status">Loading 3D preview…</span>}><RoomModel /></Suspense>}
       </div>
-      {isPhoto && <div className="p16-gallery-strip" key={view} ref={thumbs}>
+      {isPhoto && current && <div className="p16-gallery-strip" key={view} ref={thumbs}>
         {gallery.map(({ thumb, alt }, i) => (
           <button key={thumb} type="button" aria-label={`View ${alt}`} aria-pressed={i === index} onClick={() => select(i)}>
             <img src={thumb} loading="lazy" alt="" className={isProduct ? 'mix-blend-multiply' : undefined} />
           </button>
         ))}
       </div>}
-      <Tabs items={views} variant="pill" ariaLabel="Product media views" value={view} onChange={setView} className="p16-gallery-tabs" />
       {view === 'ar' && <p className="text-center text-xs text-[#515156]">Drag to rotate · Approximate model. Check specifications for dimensions.</p>}
+    </>
+  );
+  // Keep all four ARIA targets mounted, loading only the selected media.
+  const items = views.map(item => ({ ...item, content: item.key === view ? panel : null }));
+  return (
+    <div className="p16-gallery">
+      <Tabs items={items} variant="pill" ariaLabel="Product media views" value={view} onChange={setView} className="p16-gallery-tabs" />
     </div>
   );
 });

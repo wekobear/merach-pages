@@ -41,7 +41,7 @@ function AccessoryRow({ item, choice, onChange, onConfigure, onDetail }: {
         <div className="mt-2 flex flex-wrap items-end gap-x-3 gap-y-2 pb-1 ps-1 sm:ps-14">
           <div>
             <label htmlFor={id} className="mb-1 block text-xs font-medium text-[#5F646A]">Quantity</label>
-            <InputNumber id={id} size="lg" className="w-32" min={1} max={999} value={choice.quantity}
+            <InputNumber id={id} size="lg" className="purchase-quantity" min={1} max={999} value={choice.quantity}
               ariaLabel={`Quantity for ${item.name}`} decreaseLabel={`Decrease quantity for ${item.name}`}
               increaseLabel={`Increase quantity for ${item.name}`}
               onChange={quantity => onConfigure(item.id, { quantity })} />
@@ -73,7 +73,7 @@ export function PackageBuilder({ selected, onChange, onConfigure, onDetail }: Pr
   return <section aria-label="Build your home gym" className="space-y-3">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <h2 className="text-xl font-semibold tracking-tight text-black">Build your home gym</h2>
-      <span className="text-xs text-[#5F646A]" aria-live="polite">{selectedCount ? `${selectedCount} selected` : 'Optional add-ons'}</span>
+      <span className="text-xs text-[#5F646A]">{selectedCount ? `${selectedCount} selected` : 'Optional add-ons'}</span>
     </div>
     {PACKAGE_GROUPS.map(({ key, name, items, summary }) => {
       const expanded = open === key;
@@ -93,8 +93,8 @@ export function PackageBuilder({ selected, onChange, onConfigure, onDetail }: Pr
         </button>
         <div hidden={!expanded} id={`package-${key}`} className="px-3 pb-3 sm:px-4">
           {items.map(itemRow)}
-          <button type="button" disabled={complete} onClick={() => onChange(remaining.map(({ id }) => id), true)}
-            className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[#D9D9D6] px-3 text-sm font-semibold text-black hover:bg-[#F6F6F6] disabled:cursor-default disabled:text-[#066A50]">
+          <button type="button" aria-disabled={complete} onClick={() => { if (!complete) onChange(remaining.map(({ id }) => id), true); }}
+            className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[#D9D9D6] px-3 text-sm font-semibold text-black hover:bg-[#F6F6F6] aria-disabled:cursor-default aria-disabled:text-[#066A50]">
             {complete ? <Check size={15}/> : <Plus size={15}/>}
             {complete ? 'All items selected' : `${picked ? 'Add remaining' : 'Select all'} · ${formatMoney(remainingPrice)}`}
           </button>

@@ -61,7 +61,7 @@ function AddonOverview({ item, sku, onClose }: {
               touchStart.current = null;
               if (Math.abs(delta) > 40) step(delta < 0 ? 1 : -1);
             }}>
-            <Carousel items={slides} activeIndex={index} onChange={setIndex} ariaLabel={`${name} photos`}
+            <Carousel locale="en" items={slides} activeIndex={index} onChange={setIndex} ariaLabel={`${name} photos`}
               aspectRatio="510 / 512" showArrows={false} showDots={false} loop={false} className="p1-addon-carousel" />
           </div>
           {/* Keep focus on the arrow at either end so the opposite key still works. */}
@@ -93,7 +93,7 @@ function AddonRow({ item, sku, choice, onDetail, onCheck, onSku, onQuantity }: {
   const name = addonName(item);
   const price = formatMoney(sku.price);
   const thumb = sku.id === item.id ? artwork[item.id].photo : `addons/${sku.id}.webp`;
-  const showNote = sku.note && !(choice && item.alternatives);
+  const showNote = sku.note && !item.alternatives;
   return (
     <div className="p1-addon-row" data-product={artwork[item.id].kind} data-picked={!!choice}>
       <button type="button" className="p1-addon-photo" aria-label={`View ${name}`} aria-haspopup="dialog" onClick={onDetail}>
@@ -126,7 +126,7 @@ function AddonRow({ item, sku, choice, onDetail, onCheck, onSku, onQuantity }: {
       ) : <span className="p1-addon-spec">{sku.note}</span>}
       <span className="p1-addon-price">{price}</span>
       {choice && (
-        <InputNumber className="p1-addon-quantity" size="sm" min={1} max={999} value={choice.quantity}
+        <InputNumber className="p1-addon-quantity" size="lg" min={1} max={999} value={choice.quantity}
           ariaLabel={`Quantity for ${name}`} decreaseLabel={`Decrease quantity for ${name}`}
           increaseLabel={`Increase quantity for ${name}`} onChange={onQuantity} />
       )}
@@ -173,7 +173,7 @@ export default function PlanOneAddons({ selected, onChange, onConfigure }: Props
                 <strong>{name}</strong>
                 {summary && <span>{summary}</span>}
               </span>
-              {picked > 0 && <span className="p1-addon-count" aria-live="polite">
+              {picked > 0 && <span className="p1-addon-count">
                 {key === 'all' ? picked : `${picked}/${items.length}`}
               </span>}
             </button>
@@ -189,7 +189,7 @@ export default function PlanOneAddons({ selected, onChange, onConfigure }: Props
                     }}
                     onQuantity={quantity => onConfigure(item.id, { quantity })} />
                 ))}
-                <Button className="p1-addon-bulk" block disabled={complete} onClick={() => add(remaining)}>
+                <Button className="p1-addon-bulk" block aria-disabled={complete} onClick={() => { if (!complete) add(remaining); }}>
                   {complete ? 'All items selected' : `${picked ? 'Add remaining' : 'Select all'} · ${formatMoney(remainingCents / 100)}`}
                 </Button>
               </>}

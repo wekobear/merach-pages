@@ -29,7 +29,7 @@ const VARIANT_CLASSES = {
     'font-medium text-[var(--foreground)] decoration-current decoration-1 underline-offset-4 hover:decoration-[var(--foreground)]',
   // Brand link text meets AA on the white, warm and neutral homepage surfaces.
   brand:
-    'font-medium text-[#0077A8] decoration-current decoration-1 underline-offset-4 hover:opacity-80 dark:text-[#14C3FF] dark:hover:text-[#5ed4ff]',
+    'font-medium text-[#0077A8] decoration-current decoration-1 underline-offset-4 hover:text-[#006B99] dark:text-[#14C3FF] dark:hover:text-[#5ed4ff]',
   quiet:
     'font-medium text-[var(--merach-gray-7)] underline-offset-4 hover:text-[var(--foreground)]',
 } as const;

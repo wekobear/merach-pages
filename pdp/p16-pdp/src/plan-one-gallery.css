@@ -9,6 +9,13 @@
   min-width: 0;
 }
 
+.p16-gallery [role=tabpanel]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: inherit;
+}
 .p16-gallery-stage {
   position: relative;
   display: grid;
@@ -36,13 +43,13 @@
   left: var(--photo-inset);
   display: flex;
   align-items: center;
-  width: 138px;
-  height: 29px;
-  padding-inline: 10px;
-  gap: 6px;
-  font-size: 11px;
+  width: fit-content;
+  min-height: 32px;
+  padding-inline: 12px;
+  gap: 4px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 15px;
+  line-height: 16px;
   background: white;
   border-radius: var(--merach-radius-btn);
   pointer-events: none;
@@ -52,7 +59,7 @@
   position: absolute;
   display: grid;
   place-items: center;
-  width: 34px;
+  width: 44px;
   aspect-ratio: 1;
   background: #e4e4e7;
   border-radius: 50%;
@@ -69,7 +76,7 @@
   display: flex;
   max-width: 100%;
   overflow-x: auto;
-  gap: 9px;
+  gap: 8px;
   scrollbar-width: thin;
 }
 
@@ -81,7 +88,7 @@
   width: 50px;
   aspect-ratio: 1;
   background: var(--merach-gray-1);
-  border-radius: 3.45px;
+  border-radius: 4px;
   cursor: pointer;
   outline-offset: -2px;
 }
@@ -96,17 +103,18 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: min(100% - 1px, 488px);
   padding: 0;
-  gap: 7px;
+  gap: 8px;
   background: none;
 }
 
 .p16-gallery-tabs [role="tab"] {
   justify-content: center;
   padding: 0;
-  height: 36px;
+  min-height: 44px;
+  height: auto;
   gap: 4px;
-  font-size: 11px;
-  line-height: 15px;
+  font-size: 12px;
+  line-height: 16px;
   letter-spacing: normal;
   background: var(--merach-gray-1);
   color: #515156;
@@ -127,8 +135,8 @@
 }
 
 @media (max-width: 359px) {
-  .p16-gallery-tabs { gap: 4px; }
-  .p16-gallery-tabs [role="tab"] { gap: 3px; font-size: 10px; }
+  .p16-gallery-tabs { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .p16-gallery-tabs [role="tab"] { gap: 4px; }
 }
 
 @media (min-width: 960px) {
@@ -140,10 +148,10 @@
   }
   .p16-gallery-badge {
     width: auto;
-    height: 44.51px;
-    padding-inline: 17.31px;
-    gap: 8.65px;
-    font-size: 14.836px;
+    min-height: 44px;
+    padding-inline: 16px;
+    gap: 8px;
+    font-size: 14px;
     line-height: 21px;
     letter-spacing: -0.0025em;
   }
@@ -158,7 +166,6 @@
     padding: 4px;
   }
   .p16-gallery-tabs [role="tab"] {
-    height: 40px;
     gap: 8px;
     font-size: 12px;
     line-height: 16px;

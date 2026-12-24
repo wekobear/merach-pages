@@ -26,6 +26,8 @@ export interface MerachRateProps extends MerachCommonProps {
   size?: MerachRateSize;
   /** @default 评分 */
   ariaLabel?: string;
+  /** Complete localized accessible name for a read-only rating. */
+  ratingLabel?: string;
 }
 
 const STAR_SIZE = {
@@ -52,6 +54,7 @@ export const Rate: React.FC<MerachRateProps> = ({
   className,
   style,
   ariaLabel,
+  ratingLabel,
 }) => {
   const count = clamp(Math.trunc(finiteOr(countProp, 5)), 1, 100);
   const tick = allowHalf ? 0.5 : 1;
@@ -84,7 +87,7 @@ export const Rate: React.FC<MerachRateProps> = ({
   return (
     <div
       role={readOnly ? 'img' : 'slider'}
-      aria-label={readOnly ? `${label} ${valueText}` : label}
+      aria-label={readOnly ? ratingLabel ?? `${label} ${valueText}` : label}
       aria-valuemin={readOnly ? undefined : 0}
       aria-valuemax={readOnly ? undefined : count}
       aria-valuenow={readOnly ? undefined : value}

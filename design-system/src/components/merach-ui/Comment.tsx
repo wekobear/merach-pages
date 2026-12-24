@@ -16,6 +16,7 @@ export interface MerachCommentProps extends MerachCommonProps {
   content?: ReactNode;
   /** Star rating shown read-only (0–5). */
   rating?: number;
+  ratingLabel?: string;
   /** Verification label or a styled Tag. */
   badge?: ReactNode;
   likes?: number;
@@ -38,6 +39,7 @@ export const Comment: React.FC<MerachCommentProps> = ({
   datetime,
   content,
   rating,
+  ratingLabel,
   badge,
   likes,
   liked = false,
@@ -67,7 +69,7 @@ export const Comment: React.FC<MerachCommentProps> = ({
             <span className="ml-auto text-[12px] tabular-nums text-[var(--muted)]">{datetime}</span>
           )}
         </div>
-        {rating !== undefined && <Rate readOnly size="sm" value={rating} allowHalf className="mt-1" />}
+        {rating !== undefined && <Rate ratingLabel={ratingLabel} readOnly size="sm" value={rating} allowHalf className="mt-1" />}
         {content != null && (
           <div className="mt-2 text-[14px] leading-relaxed text-[var(--foreground)]">{content}</div>
         )}
