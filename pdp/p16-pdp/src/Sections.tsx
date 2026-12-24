@@ -151,35 +151,29 @@ export const ReviewCards = memo(function ReviewCards({ compact = false }: { comp
   );
 });
 
-const NAV = {
-  plan1: [['buy', 'Christmas special'], ['compare', 'PRO vs. ELITE'], ['box', 'In the box'], ['reviews', 'Reviews']],
-  plan2: [['p2-buy', 'Christmas special'], ['p2-overview', 'P16 overview'], ['p2-box', 'In the box'], ['p2-specs', 'Specs']],
-};
+const NAV = [['p2-buy', 'Christmas special'], ['p2-overview', 'P16 overview'], ['p2-box', 'In the box'], ['p2-specs', 'Specs']];
 
-export function PlanHeader({ compact = false, planSwitcher, cartCount, onCart }: {
-  compact?: boolean;
+export function PlanHeader({ planSwitcher, cartCount, onCart }: {
   planSwitcher: ReactNode;
   cartCount: number;
   onCart: () => void;
 }) {
   const nav = (
-    <nav className={`hidden items-center gap-6 text-sm font-medium text-[#18181B] ${compact ? 'lg:flex' : 'md:flex'}`}>
-      {NAV[compact ? 'plan2' : 'plan1'].map(([target, label], index) => (
+    <nav className="hidden items-center gap-6 text-sm font-medium text-[#18181B] lg:flex">
+      {NAV.map(([target, label], index) => (
         <a key={target} href={`#${target}`} className={index ? 'hover:text-[#0077A8]' : 'text-[#B93812] hover:opacity-75'}>{label}</a>
       ))}
     </nav>
   );
   const logo = (
-    <a href="https://wekobear.github.io/merach-pages/" aria-label="MERACH preview hub" className={`inline-flex items-center ${compact ? '' : 'md:justify-self-center'}`}>
-      <img src={LOGO} alt="MERACH" width={97} height={20} className={compact ? 'h-5 w-auto' : 'h-[22px] w-auto'} />
+    <a href="https://wekobear.github.io/merach-pages/" aria-label="MERACH preview hub" className="inline-flex items-center">
+      <img src={LOGO} alt="MERACH" width={97} height={20} className="h-5 w-auto" />
     </a>
   );
   return (
     <header className="sticky top-0 z-40 border-b border-[#D9D9D6] bg-white">
-      <div className={`mx-auto h-16 max-w-[1360px] items-center gap-4 px-4 md:px-9 ${
-        compact ? 'flex justify-between' : 'grid grid-cols-2 md:grid-cols-3'
-      }`}>
-        {compact ? <div className="flex items-center gap-8">{logo}{nav}</div> : <>{nav}{logo}</>}
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 md:px-9">
+        <div className="flex items-center gap-8">{logo}{nav}</div>
         <div className="flex items-center justify-end gap-3 sm:gap-4">
           <button type="button" onClick={onCart} className="hidden cursor-pointer text-sm font-medium text-[#18181B] hover:text-[#0077A8] sm:inline">
             Cart ({cartCount})
@@ -191,18 +185,15 @@ export function PlanHeader({ compact = false, planSwitcher, cartCount, onCart }:
   );
 }
 
-export function GalleryThumbnails({ compact = false, gallery, active, onSelect }: {
-  compact?: boolean;
+export function GalleryThumbnails({ gallery, active, onSelect }: {
   gallery: readonly { src: string; thumb: string; alt: string }[];
   active: number | null;
   onSelect: (index: number) => void;
 }) {
   return gallery.map(({ src, thumb, alt }, index) => (
     <button key={src} type="button" onClick={() => onSelect(index)}
-      aria-label={`${compact ? 'Select gallery image' : 'View image'} ${index + 1}`} aria-pressed={active === index}
-      className={`cursor-pointer overflow-hidden border p-1 transition-colors ${
-        compact ? 'h-14 w-14 rounded-[4px] bg-[#F6F6F6]' : 'h-16 w-20 rounded-[6px] bg-white'
-      } ${active === index ? 'border-2 border-[#0077A8]' : 'border-[#D9D9D6] hover:border-[#0077A8]'}`}>
+      aria-label={`Select gallery image ${index + 1}`} aria-pressed={active === index}
+      className={`cursor-pointer overflow-hidden border p-1 transition-colors h-14 w-14 rounded-[4px] bg-[#F6F6F6] ${active === index ? 'border-2 border-[#0077A8]' : 'border-[#D9D9D6] hover:border-[#0077A8]'}`}>
       <img loading="lazy" decoding="async" src={thumb} alt={alt} className="h-full w-full object-contain" />
     </button>
   ));

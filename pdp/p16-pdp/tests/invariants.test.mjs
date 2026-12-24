@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { accessoryOption, ADDONS, ADDON_CATALOG, GIFTS, GALLERY, PRODUCT_GALLERY, DETAIL_GALLERY, LOGO, VARIANTS } from '../src/data.ts';
-import { bundleOffer, cartQuantity, quote, stickyVisible } from '../src/pricing.ts';
+import { bundleOffer, cartQuantity, quote } from '../src/pricing.ts';
+import { addonGallery, artwork } from '../src/addonGallery.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const cents = (usd) => Math.round(usd * 100);
@@ -106,18 +107,52 @@ test('Tailwind scans the design system and emits declarations for relied-on util
   }
 });
 
-test('sticky surfaces and CTAs use opaque white and nonshrinking styles', () => {
-  for (const [name, plan, end] of [['PlanOne', 'plan1', '</div>}'], ['PlanTwoMammotion', 'plan2', '<Dialog']]) {
-    const source = read(`../src/${name}.tsx`);
-    const start = source.indexOf(`data-sticky-bar="${plan}"`);
-    assert.ok(start > 0);
-    const tail = source.slice(start);
-    const sticky = tail.slice(0, tail.indexOf(end));
-    assert.match(sticky, /\bbg-white(?=\s|")/);
-    assert.doesNotMatch(sticky, /bg-transparent|bg-white\//);
-    const ctas = [...sticky.matchAll(/<Button\b[\s\S]*?<\/Button>/g)];
-    assert.equal(ctas.length, plan === 'plan1' ? 1 : 2);
-    for (const [cta] of ctas) assert.match(cta, /className="[^"]*\bshrink-0\b/);
+test('both plans expose two nonshrinking actions on their opaque purchase bar', () => {
+  const one = read('../src/PlanOne.tsx');
+  const css = read('../src/plan-one.css');
+  const two = read('../src/PlanTwoMammotion.tsx');
+  const sticky = two.slice(two.indexOf('data-sticky-bar="plan2"'), two.indexOf('<Dialog'));
+  assert.match(sticky, /\bbg-white(?=\s|")/);
+  assert.doesNotMatch(sticky, /bg-transparent|bg-white\//);
+  assert.match(one, /data-sticky-bar="plan1"[\s\S]*?\{actions\}/);
+  assert.match(one, /ref=\{atcRef\}>\{actions\}/);
+  assert.match(css, /--p1-panel: #f7f7f7;/);
+  assert.match(css, /\.p1-sticky \{[^}]*background: var\(--p1-panel\)/);
+  for (const source of [one.slice(one.indexOf('const actions ='), one.indexOf('return <div className="p16-one"')), sticky]) {
+    const buttons = [...source.matchAll(/<Button\b[\s\S]*?<\/Button>/g)];
+    assert.equal(buttons.length, 2);
+    assert.match(buttons[0][0], /Add to cart/i);
+    assert.match(buttons[1][0], /Buy now/i);
+    for (const [button] of buttons) assert.match(button, /className="[^"]*\bshrink-0\b/);
+  }
+});
+
+test('Plan 1 artwork is local and ships intact under the Pages base path', () => {
+  const sources = readdirSync(new URL('../src/', import.meta.url))
+    .filter(name => /^(PlanOne.*\.tsx|plan-one.*\.css|addonGallery\.ts)$/.test(name))
+    .map(name => read('../src/' + name)).join('\n');
+  assert.doesNotMatch(sources, /figma\.com\/api\/mcp/);
+  const files = new Set(sources.match(/[a-f0-9]{16}\.(?:png|svg)/g));
+  const dir = new URL('../dist/assets/plan-one/', import.meta.url);
+  assert.ok(files.size > 0);
+  for (const file of files) assert.ok(statSync(new URL(file, dir)).size > 0, file);
+  const styles = cssFiles().map(name => read('../dist/assets/' + name)).join('\n');
+  assert.doesNotMatch(styles, /url\(["']?\/assets\/plan-one/);
+});
+
+test('Plan 1 overview starts with the current SKU and includes distinct local photos for each option', () => {
+  for (const item of ADDON_CATALOG) {
+    assert.ok(artwork[item.id]?.photo, item.name);
+    for (const sku of [item, ...item.alternatives ?? []]) {
+      const slides = addonGallery(item, sku);
+      assert.equal(slides[0].src, `./assets/plan-one/addons/${sku.id}.webp`);
+      assert.ok(slides.length > 1);
+      assert.equal(new Set(slides.map(slide => slide.src)).size, slides.length);
+      for (const { src, alt } of slides) {
+        assert.ok(alt);
+        assert.ok(statSync(new URL('../dist/' + src, import.meta.url)).size > 0, src);
+      }
+    }
   }
 });
 
@@ -136,14 +171,12 @@ test('Pages resolves built assets and the logo at arbitrary nested prefixes', ()
   }
 });
 
-test('Plan 1 visibility is true exactly when the CTA bottom lies above the viewport', () => {
-  for (const top of [-100, 0, 12.25, 500]) {
-    for (let offset = -2000; offset <= 2000; offset += 0.25) {
-      assert.equal(stickyVisible(top + offset, top), offset < 0);
-    }
-  }
+test('Plan 1 observes inline actions and counts configured products once per line', () => {
+  assert.equal(cartQuantity(1, { bench: { quantity: 2 }, plates: { quantity: 4 }, floor: undefined }), 3);
   const source = read('../src/purchase.ts');
   assert.match(source, /new IntersectionObserver/);
+  assert.match(source, /setShowSticky\(!entry.isIntersecting\)/);
+  assert.match(source, /observer\.disconnect\(\)/);
   assert.doesNotMatch(source, /getBoundingClientRect\(|addEventListener\(\s*['"]scroll/);
 });
 

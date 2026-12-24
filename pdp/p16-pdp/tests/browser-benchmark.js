@@ -101,14 +101,33 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       window.scrollTo({ top: 0, behavior: 'instant' });
       await frame();
       await frame();
-      if (sticky()) throw new Error('Sticky appeared before the CTA');
+      if (!sticky()) throw new Error('Missing first-screen purchase bar');
       window.scrollTo({ top: past, behavior: 'instant' });
       await frame();
       await frame();
       if (!sticky()) throw new Error('Sticky missed an instant jump');
       const plan1Bar = document.querySelector('[data-sticky-bar="plan1"]');
-      const stickyCard = plan1Bar.firstElementChild;
-      if (getComputedStyle(stickyCard).backgroundColor !== 'rgb(255, 255, 255)') throw new Error('Plan 1 sticky card is not opaque white');
+      if (plan1Bar.querySelectorAll('button').length !== 2) throw new Error('Missing purchase actions');
+      if (getComputedStyle(plan1Bar).backgroundColor !== 'rgb(247, 247, 247)') throw new Error('Unexpected Plan 1 purchase bar background');
+      const orderPrice = () => document.querySelector('.p1-order .p1-price strong').textContent;
+      const checkQuote = (expected) => {
+        if (orderPrice() !== expected || document.querySelector('.p1-sticky .p1-price strong')?.textContent !== expected) {
+          throw new Error('Inconsistent order and fixed-bar price. Expected ' + expected);
+        }
+      };
+      const bench = document.querySelector('[data-group=gym] .p1-addon-check input');
+      bench.click();
+      await frame();
+      checkQuote('$3,229.98');
+      document.querySelector('.p1-addon-quantity button:last-child').click();
+      await frame();
+      checkQuote('$3,559.97');
+      document.querySelector('.p1-addon-bulk').click();
+      await frame();
+      checkQuote('$4,539.94');
+      document.querySelectorAll('.p1-addon-check input:checked').forEach(input => input.click());
+      await frame();
+      checkQuote('$2,899.99');
       textButton(switcher(), /^方案 2$/).click();
       await frame();
       await frame();
@@ -128,7 +147,7 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       textButton(Array.from(document.querySelectorAll('[aria-label="Design plan switcher"]')).at(-1), /^方案 1$/).click();
       await frame();
       await frame();
-      if (!textButton(document.querySelector('#buy'), /^Add to cart/).textContent.includes('$2,899.99')) throw new Error('Plan 1 variant state was lost');
+      if (document.querySelector('#buy .p1-order .p1-price strong')?.textContent !== '$2,899.99') throw new Error('Plan 1 variant state was lost');
     }
     return { pastGeometry, plan2Nodes, plan1Nodes, plan1Update, plan2Update, stickyPast, stickyAtCTA, ...work };
   });

@@ -27,14 +27,14 @@ import type {
 import { BoxGrid, Comparison, PlanHeader, ReviewCards, SpecsAndFAQ } from './Sections';
 import ComparisonExplorer from './ComparisonExplorer';
 import { FullComparison } from './FullComparison';
-import { PackageBuilder, type AccessoryChoice, type AccessorySelection } from './PackageBuilder';
+import { PackageBuilder } from './PackageBuilder';
 import { GiftImage } from './GiftImage';
 import { ProductMedia } from './ProductMedia';
-import { accessoryOption, ADDON_CATALOG, GALLERY, GIFTS, VARIANTS } from './data.ts';
+import { GALLERY, GIFTS, VARIANTS } from './data.ts';
 import type { Accessory, VariantKey } from './data.ts';
 import { PRODUCT_TITLE, REVIEW_SUMMARY } from './productData';
 import { formatMoney, openOfferForm, quote } from './pricing.ts';
-import { usePurchaseFeedback, type PlanProps } from './purchase';
+import { useAccessorySelection, usePurchaseFeedback, type PlanProps } from './purchase';
 
 const productHighlights = [
   { icon: DraftingCompass, text: 'Quick-Tilt™ switches between vertical and 7° Smith bar paths without tools.' },
@@ -45,36 +45,14 @@ const productHighlights = [
 
 export default function PlanTwo({ planSwitcher }: PlanProps) {
   const [variant, setVariant] = useState<VariantKey>('pro');
-  const [selectedAcc, setSelectedAcc] = useState<AccessorySelection>({});
+  const { selectedAcc, selectedItems, selectAccessories, configureAccessory } = useAccessorySelection();
   const [activeAnchor, setActiveAnchor] = useState<string>('overview');
   const [cartCount, setCartCount] = useState<number>(0);
   const [accModal, setAccModal] = useState<Accessory | null>(null);
   const { toast, triggerToast, closeToast } = usePurchaseFeedback();
   const activeVariant = VARIANTS[variant];
-  const selectedItems = ADDON_CATALOG.flatMap(item => {
-    const choice = selectedAcc[item.id];
-    return choice ? [{ price: accessoryOption(item, choice.skuId).price, quantity: choice.quantity }] : [];
-  });
   const { price: grandTotal, accessories: accessoriesTotal, discount, threshold } = quote(variant, selectedItems);
   const { monthly } = quote(variant, []);
-
-  function selectAccessories(ids: string[], enabled: boolean) {
-    setSelectedAcc(previous => {
-      const next = { ...previous };
-      for (const id of ids) {
-        if (enabled) next[id] ??= { skuId: id, quantity: 1 };
-        else delete next[id];
-      }
-      return next;
-    });
-  }
-
-  function configureAccessory(id: string, change: Partial<AccessoryChoice>) {
-    setSelectedAcc(previous => {
-      const choice = previous[id];
-      return choice ? { ...previous, [id]: { ...choice, ...change } } : previous;
-    });
-  }
 
   const handleAddToCart = (mode: 'cart' | 'buy') => {
     setCartCount((c) => c + 1);
@@ -139,7 +117,7 @@ export default function PlanTwo({ planSwitcher }: PlanProps) {
       </div>
 
       <PlanHeader planSwitcher={planSwitcher} cartCount={cartCount}
-        compact onCart={() => triggerToast('Shopping cart', `${cartCount} item(s) in cart.`)} />
+        onCart={() => triggerToast('Shopping cart', `${cartCount} item(s) in cart.`)} />
 
       <main id="p2-top" className="mx-auto max-w-[1360px] px-4 md:px-9">
         <section id="p2-buy" className="grid grid-cols-1 items-start gap-10 py-8 lg:grid-cols-12 lg:gap-14 lg:py-12">

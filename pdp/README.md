@@ -8,7 +8,7 @@
 
 | 子目录 | 说明 | 技术栈 / 状态 |
 | --- | --- | --- |
-| `p16-pdp/` | MERACH P16 Angled Smith Machine 商详页（支持右上角「方案 1 极简层级」与「方案 2 Mammotion 风格」实时切换） | React 19 + TypeScript + Tailwind CSS v4 + Vite（含自动化不变量测试） |
+| `p16-pdp/` | MERACH P16 Angled Smith Machine 商详页（方案 1 为新版响应式购买区，方案 2 保留 Mammotion 风格） | React 19 + TypeScript + Tailwind CSS v4 + Vite（含自动化不变量测试） |
 | `p16-pdp-html/` | MERACH P16 商详页静态单文件 HTML 策划稿（Tonal 2 参考风格，支持评审标注切换） | 静态 HTML + CSS + JS |
 | `p19/` | MERACH P19 商详页预留目录 | 规划中（见 [`p19/README.md`](p19/README.md)） |
 
@@ -28,8 +28,12 @@
 ```bash
 cd pdp/p16-pdp
 npm ci
-npm run dev       # http://localhost:5188/
+npm run dev -- --host 127.0.0.1  # http://127.0.0.1:5188/
 ```
+
+[方案 1 · 新版购买区](http://127.0.0.1:5188/?plan=1) 依据 [桌面稿](https://www.figma.com/design/6csT1OpXRMYAZvlRFreE4x/?node-id=5854-912) 和 [390px 移动稿](https://www.figma.com/design/6csT1OpXRMYAZvlRFreE4x/?node-id=6125-6302) 实现。桌面端在页头切换方案，手机端从左上角菜单切换。根路径默认显示方案 2。
+
+[活动状态预览](http://127.0.0.1:5188/?plan=1&offer=event#offer) 显示设计稿中的示例倒计时。WDAERO 仅演示复制，订单金额按原型 SKU 和数量计算，未扣券。加购和立即购买只在本地演示。
 
 构建与不变量测试：
 

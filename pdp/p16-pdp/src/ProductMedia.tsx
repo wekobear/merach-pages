@@ -42,7 +42,7 @@ export const ProductMedia = memo(function ProductMedia({ variant }: { variant: V
         {view === 'ar' && <Suspense fallback={<span role="status" className="text-sm text-[#5F646A]">Loading 3D preview…</span>}><RoomModel/></Suspense>}
       </div>
       {isImage && <div className="mt-3 overflow-x-auto"><div className="mx-auto flex w-max gap-2 [&_button]:shrink-0">
-        <GalleryThumbnails compact gallery={gallery} active={current} onSelect={isProduct ? setProduct : setDetail}/>
+        <GalleryThumbnails gallery={gallery} active={current} onSelect={isProduct ? setProduct : setDetail}/>
       </div></div>}
       {view === 'ar' && <p className="mt-2 text-center text-xs text-[#5F646A]">Drag to rotate · Approximate preview model. Use the specifications to check fit.</p>}
       <Tabs variant="pill" ariaLabel="Product media views" value={view} onChange={setView} items={views}

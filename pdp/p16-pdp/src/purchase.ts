@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { stickyVisible } from './pricing.ts';
+import { accessoryOption, ADDON_CATALOG } from './data';
+import type { AccessoryChoice, AccessorySelection } from './PackageBuilder';
 
 export interface PlanProps {
   planSwitcher: ReactNode;
@@ -13,35 +14,48 @@ export function usePurchaseFeedback() {
   return { toast, triggerToast, closeToast };
 }
 
+export function useAccessorySelection() {
+  const [selectedAcc, setSelectedAcc] = useState<AccessorySelection>({});
+  const selectedItems = ADDON_CATALOG.flatMap(item => {
+    const choice = selectedAcc[item.id];
+    if (!choice) return [];
+    const { price, note } = accessoryOption(item, choice.skuId);
+    return [{ item, price, note, quantity: choice.quantity }];
+  });
+
+  function selectAccessories(ids: string[], enabled: boolean) {
+    setSelectedAcc(previous => {
+      const next = { ...previous };
+      for (const id of ids) {
+        if (enabled) next[id] ??= { skuId: id, quantity: 1 };
+        else delete next[id];
+      }
+      return next;
+    });
+  }
+
+  function configureAccessory(id: string, change: Partial<AccessoryChoice>) {
+    setSelectedAcc(previous => {
+      const choice = previous[id];
+      return choice ? { ...previous, [id]: { ...choice, ...change } } : previous;
+    });
+  }
+
+  return { selectedAcc, selectedItems, selectAccessories, configureAccessory };
+}
+
+// Keep purchase actions within reach, except when the inline pair is already visible.
 export function useStickyCTA() {
   const atcRef = useRef<HTMLDivElement>(null);
-  const [showSticky, setShowSticky] = useState(false);
-
+  const [showSticky, setShowSticky] = useState(true);
   useLayoutEffect(() => {
     const cta = atcRef.current;
     if (!cta) return;
-    setShowSticky(false);
-    let observer: IntersectionObserver | undefined;
-    const observe = () => {
-      observer?.disconnect();
-      // Keep any CTA below the fold inside the root, even across instant scroll jumps.
-      const bottomMargin = document.documentElement.scrollHeight;
-      const current = new IntersectionObserver(([entry]) => {
-        if (observer === current && entry.rootBounds) {
-          setShowSticky(stickyVisible(entry.boundingClientRect.bottom, entry.rootBounds.top));
-        }
-      }, { rootMargin: `0px 0px ${bottomMargin}px 0px` });
-      observer = current;
-      current.observe(cta);
-    };
-    const resize = new ResizeObserver(observe);
-    resize.observe(document.body);
-    return () => {
-      resize.disconnect();
-      observer?.disconnect();
-      observer = undefined;
-    };
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowSticky(!entry.isIntersecting);
+    });
+    observer.observe(cta);
+    return () => observer.disconnect();
   }, []);
-
   return { atcRef, showSticky };
 }

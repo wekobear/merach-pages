@@ -6,8 +6,10 @@ const plans = ['plan1', 'plan2'] as const;
 type Plan = (typeof plans)[number];
 
 export default function App() {
-  const [plan, setPlan] = useState<Plan>('plan2');
-  const [visitedOne, setVisitedOne] = useState(false);
+  const [plan, setPlan] = useState<Plan>(() =>
+    new URLSearchParams(location.search).get('plan') === '1' ? 'plan1' : 'plan2'
+  );
+  const [visitedOne, setVisitedOne] = useState(plan === 'plan1');
   const planSwitcher = (
     <div role="group" aria-label="Design plan switcher"
       className="inline-flex items-center rounded-[4px] border border-[#D9D9D6] bg-[#F6F6F6] p-0.5 text-xs font-medium">
@@ -18,6 +20,11 @@ export default function App() {
           }`}
           onClick={() => {
             if (id === 'plan1') setVisitedOne(true);
+            const url = new URL(location.href);
+            if (id === 'plan1') url.searchParams.set('plan', '1');
+            else url.searchParams.delete('plan');
+            url.hash = '';
+            history.replaceState(history.state, '', url);
             setPlan(id);
             window.scrollTo({ top: 0, behavior: 'instant' });
           }}>

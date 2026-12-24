@@ -33,10 +33,6 @@ export function openOfferForm(variant: VariantKey) {
   window.open(url.href, '_blank', 'noopener,noreferrer');
 }
 
-export function cartQuantity(machineCount: number, addOns: Readonly<Record<string, boolean>>) {
+export function cartQuantity(machineCount: number, addOns: Readonly<Record<string, boolean | { quantity: number } | undefined>>) {
   return machineCount + Object.values(addOns).filter(Boolean).length;
-}
-
-export function stickyVisible(ctaBottom: number, viewportTop: number) {
-  return ctaBottom < viewportTop;
 }
