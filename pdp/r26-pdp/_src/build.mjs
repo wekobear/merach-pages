@@ -18,11 +18,14 @@ const media = payload
       ),
       sounds: source.match(/data:audio\/wav;base64,[\w+/=]+/g),
     }
+// These old photos contain conflicting measurements. The page renders dimension charts in their slots.
+delete media.images[115]
+delete media.images[145]
 if (
-  Object.keys(media.images).join() !== '108,109,110,111,112,113,115,142,144,145,149,150,152,153,200' ||
+  Object.keys(media.images).join() !== '108,109,110,111,112,113,142,144,149,150,152,153,200' ||
   media.sounds?.length !== 3
 )
-  throw Error('Expected the 15 photos and 3 sound samples in R26-Merach.html')
+  throw Error('Expected the 13 photos and 3 sound samples in R26-Merach.html')
 
 const ds = resolve(
   process.env.MERACH_DS || join(homedir(), 'orca/workspaces/merach组件库/batch-1-core-components'),
@@ -36,7 +39,7 @@ try {
   // Use the DS toolchain and exact imports in an isolated build directory.
   symlinkSync(modules, join(stage, 'node_modules'), 'dir')
   symlinkSync(join(ds, 'src'), join(stage, 'library'), 'dir')
-  for (const file of ['app.tsx', 'content.tsx', 'experiences.tsx', 'page.css'])
+  for (const file of ['app.tsx', 'content.tsx', 'dimensions.ts', 'experiences.tsx', 'page.css'])
     copyFileSync(join(here, file), join(stage, file))
   writeFileSync(
     join(stage, 'tsconfig.json'),

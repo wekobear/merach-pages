@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Pause, Play, RotateCw, Volume2 } from 'lucide-react'
 import { Button, Card, Image, ImageHotspots, InputNumber, Select, Slider } from '@/components/merach-ui'
+import { clamp, decimalPlaces, parseDecimal } from '@/components/merach-ui/utils'
+import { capacityLb, dimensions, frame, mmPerFoot } from './dimensions'
 import { Choice, Heading, images, Section, sounds } from './content'
 
 function StrokeDiagram({ mode, playing }: { mode: number; playing: boolean }) {
@@ -170,15 +172,60 @@ export function Details() {
   )
 }
 
-const stepper = { min: 1, decreaseLabel: 'Decrease', increaseLabel: 'Increase' }
+// InputNumber defaults to whole steps. Match the draft precision before its
+// Enter/blur handler commits, while keeping +/- increments of one unit.
+function useMeasurement(ariaLabel: string, initial: number, max: number) {
+  const [value, setValue] = useState(initial)
+  const [draft, setDraft] = useState<number>()
+  const current = draft ?? value
+  const digits = Math.max(decimalPlaces(value), decimalPlaces(current))
+  const endEdit = () => setDraft(undefined)
+  const field = (
+    <div
+      onInput={({ target }) => {
+        if (!(target instanceof HTMLInputElement)) return
+        const n = parseDecimal(target.value)
+        setDraft(n === undefined ? undefined : clamp(n, 1, max))
+      }}
+      onBlur={endEdit}
+      onClick={({ target }) => {
+        // A step can return to the prior value, in which case onChange is skipped.
+        if (target instanceof Element && target.closest('button')) endEdit()
+      }}
+      onKeyDown={(event) => {
+        if (!event.nativeEvent.isComposing && ['Enter', 'Escape', 'ArrowUp', 'ArrowDown'].includes(event.key))
+          endEdit()
+      }}
+    >
+      <InputNumber
+        ariaLabel={ariaLabel}
+        decreaseLabel="Decrease"
+        increaseLabel="Increase"
+        min={1}
+        max={max}
+        value={value}
+        digits={digits}
+        style={String(current).length > 5 ? { width: Math.min(188, 96 + 9 * String(current).length) } : undefined}
+        onChange={(next) => {
+          setValue(next)
+          endEdit()
+        }}
+      />
+    </div>
+  )
+  return [current, field] as const
+}
+
 export function Room() {
-  const [width, setWidth] = useState(8)
-  const [length, setLength] = useState(10)
+  const [width, widthField] = useMeasurement('Room width in feet', 8, 40)
+  const [length, lengthField] = useMeasurement('Room length in feet', 10, 40)
   const [rotated, rotate] = useState(false)
   const [view, setView] = useState(0)
-  const fits = width * 304.8 >= (rotated ? 1540 : 750) && length * 304.8 >= (rotated ? 750 : 1540)
-  // Scale to the larger of the room and the illustrated machine, even in a tiny room.
-  const scale = Math.min(380 / Math.max(width, rotated ? 5.1 : 5), 288 / Math.max(length, 5.1))
+  const neededWidth = (rotated ? frame.length : frame.width) / mmPerFoot
+  const neededLength = (rotated ? frame.width : frame.length) / mmPerFoot
+  const fits = width >= neededWidth && length >= neededLength
+  // Include the full frame and the illustrative oar arcs even in a tiny room.
+  const scale = Math.min(380 / Math.max(width, neededWidth, 5), 288 / Math.max(length, neededLength, 5))
   const w = width * scale,
     h = length * scale
   return (
@@ -189,28 +236,16 @@ export function Room() {
           <div className="rs-row rs-dimensions">
             <div>
               Width (ft)
-              <InputNumber
-                {...stepper}
-                ariaLabel="Room width in feet"
-                max={40}
-                value={width}
-                onChange={setWidth}
-              />
+              {widthField}
             </div>
             <div>
               Length (ft)
-              <InputNumber
-                {...stepper}
-                ariaLabel="Room length in feet"
-                max={40}
-                value={length}
-                onChange={setLength}
-              />
+              {lengthField}
             </div>
           </div>
           <Choice name="Layout" labels={['Frame', 'Rowing', 'Folded']} value={view} onChange={setView} />
           <div className="rs-result">
-            <strong>60.6 × 29.5 × {view === 2 ? '12.4' : '28.4'} in</strong>
+            <strong>{dimensions(view === 2)}</strong>
             <p className="rs-copy" aria-live="polite">
               {fits
                 ? 'The frame fits. ' +
@@ -241,12 +276,12 @@ export function Room() {
               <text y={-h / 2 - 16}>{width} ft</text>
               <text transform={'translate(' + (-w / 2 - 16) + ' 0) rotate(-90)'}>{length} ft</text>
             </g>
-            <g transform={'rotate(' + (rotated ? 90 : 0) + ') scale(' + scale / 304.8 + ')'}>
+            <g transform={'rotate(' + (rotated ? 90 : 0) + ') scale(' + scale / mmPerFoot + ')'}>
               <rect
-                x="-375"
-                y="-770"
-                width="750"
-                height="1540"
+                x={-frame.width / 2}
+                y={-frame.length / 2}
+                width={frame.width}
+                height={frame.length}
                 fill={fits ? '#d4f3ff' : '#ffd9cb'}
                 stroke={fits ? '#0077a8' : '#b93812'}
                 strokeWidth="10"
@@ -279,7 +314,7 @@ export function Room() {
 
 export function Fit() {
   const [height, setHeight] = useState(69)
-  const [weight, setWeight] = useState(165)
+  const [weight, weightField] = useMeasurement('Weight in pounds', 165, 700)
   const outside = height < 59 || height > 79
   return (
     <Section id="fit">
@@ -304,22 +339,16 @@ export function Fit() {
           <Slider ariaLabel="Height in inches" min={54} max={84} value={height} onChange={setHeight} />
           <div className="rs-row rs-spread">
             Weight (lb)
-            <InputNumber
-              {...stepper}
-              ariaLabel="Weight in pounds"
-              max={700}
-              value={weight}
-              onChange={setWeight}
-            />
+            {weightField}
           </div>
           <div className="rs-result">
-            <strong aria-live="polite" className={outside || weight > 350 ? 'rs-warning' : 'rs-ok'}>
-              {!outside && weight <= 350
+            <strong aria-live="polite" className={outside || weight > capacityLb ? 'rs-warning' : 'rs-ok'}>
+              {!outside && weight <= capacityLb
                 ? 'Within the published range.'
                 : (outside ? 'Outside the recommended height range. ' : '') +
-                  (weight > 350 ? 'Over the weight limit.' : '')}
+                  (weight > capacityLb ? 'Over the weight limit.' : '')}
             </strong>
-            <p className="rs-copy">4′11″–6′7″ · Up to 350 lb</p>
+            <p className="rs-copy">4′11″–6′7″ · Up to {capacityLb} lb</p>
             <p className="rs-copy">Leg length and reach can affect comfort.</p>
           </div>
         </div>

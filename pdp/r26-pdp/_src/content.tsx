@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { Card, Collapse, Descriptions, Image, Link, Price, Tabs, Tag } from '@/components/merach-ui'
+import { capacityLb, dimensions, floorPlan, frame, inches, storageChart } from './dimensions'
 
-export const {
-  images,
+const {
+  images: photos,
   sounds,
   logo,
 }: {
@@ -10,7 +11,10 @@ export const {
   sounds: string[]
   logo: string
 } = JSON.parse(document.getElementById('rs3-media')!.textContent!)
+export { sounds, logo }
+export const images: Record<number, string> = { ...photos, 115: floorPlan, 145: storageChart }
 export const cents = 35999
+export const originalCents = 52999
 export const sections = [
   [
     'shop',
@@ -25,12 +29,12 @@ export const sections = [
   ['room', '创新组件', '02 空间与收纳', 'Space', 'folded size room dimensions storage'],
   ['fit', '创新组件', '03 身体适配', 'Personal fit', 'height weight capacity'],
   ['res', '创新组件', '04 阻力与声音体验', 'Resistance', 'sound magnetic air water tempo'],
-  ['original', '原页内容', '原版动作与折叠素材', 'Training and storage', 'folding exercises'],
+  ['original', '原页内容', '原版动作与收纳尺寸', 'Training and storage', 'folding exercises'],
   ['display', '创新组件', '05 屏幕体验与兼容性', 'Connectivity', 'screen tablet app bluetooth lcd kinomap'],
   ['setup', '标准模块', '安装与训练 · 图文卡', 'Assembly', 'setup first session'],
   ['compare', '创新组件', '06 选型与差价', 'Compare', 'R7 Aura budget video'],
   ['reviews', '标准模块', '评价摘要 · 分段切换', 'Reviews', 'owner feedback'],
-  ['spec', '原页内容', '原页规格参数', 'Specifications', 'size frame dimensions weight'],
+  ['spec', '原页内容', 'MR-R26 规格参数', 'Specifications', 'size frame dimensions weight'],
   ['faq', '标准模块', 'FAQ · 折叠面板', 'Support', 'FAQ help'],
 ] as const
 export type SectionID = (typeof sections)[number][0]
@@ -97,7 +101,7 @@ export function Setup() {
       </div>
       <div className="rs-setup">
         {[
-          { photo: 150, title: 'Unpack', copy: 'Arrives 80% assembled. Check the left and right pedals.' },
+          { photo: 150, title: 'Unpack', copy: 'Check the left and right pedal labels before assembly.' },
           { photo: 153, title: 'Adjust your straps', copy: 'Secure each foot before you start.' },
           { photo: 149, title: 'Start rowing', copy: 'Try slow synchronized strokes at a comfortable level.' },
         ].map(({ photo, title, copy }, i) => (
@@ -186,7 +190,7 @@ export function Reviews() {
       <div className="rs-columns rs-feedback">
         <Image
           src={images[[111, 115, 153][topic]]}
-          alt={['RS3 training modes', 'RS3 frame and assembly', 'Foot straps'][topic]}
+          alt={['RS3 training modes', `RS3 frame: ${dimensions()}`, 'Foot straps'][topic]}
           aspectRatio="1"
           fit="contain"
           radius="md"
@@ -212,20 +216,32 @@ export function Reviews() {
   )
 }
 
-const specifications = [
+function frameSize(folded: boolean) {
+  return (
+    <>
+      {dimensions(folded)}
+      <br />
+      {dimensions(folded, 'mm')}
+    </>
+  )
+}
+const specifications: [string, ReactNode][] = [
   ['Resistance', '16 manual levels · 36 kg peak'],
   ['Frame', 'Steel, ABS and aluminum · 1,160 mm rail · 26.5 kg'],
-  ['Open', '1540 × 750 × 721 mm'],
-  ['Folded', '1540 × 750 × 315 mm'],
+  ['Open', frameSize(false)],
+  ['Folded', frameSize(true)],
   ['LCD', 'Time, pace, distance, calories, SPM, watts and strokes'],
   ['Connectivity', 'Bluetooth · MERACH and Kinomap'],
 ]
 const questions = [
   ['Is RS3 the R26?', 'Yes. R26 is the model name in the assembly guide.'],
-  ['Who fits the RS3?', 'Recommended height 4′11″–6′7″. Maximum weight 350 lb.'],
+  ['Who fits the RS3?', `Recommended height 4′11″–6′7″. Maximum weight ${capacityLb} lb.`],
   ['What distance unit is used?', 'The display shows kilometers.'],
   ['How long does setup take?', 'MERACH estimates 20 minutes. Allow additional unpacking time.'],
-  ['Does folding reduce floor area?', 'Length and width stay the same when flat. Height drops to 12.4 inches.'],
+  [
+    'Does folding reduce floor area?',
+    `Length and width stay the same when flat. Height drops to ${inches(frame.foldedHeight)} inches.`,
+  ],
 ]
 export function Support() {
   return (

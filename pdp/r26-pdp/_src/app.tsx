@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import {
@@ -25,7 +25,20 @@ import {
   StoreHeader,
   Tag,
 } from '@/components/merach-ui'
-import { cents, Compare, images, logo, Marker, Reviews, Section, sections, Setup, Support } from './content'
+import { capacityLb, dimensions } from './dimensions'
+import {
+  cents,
+  originalCents,
+  Compare,
+  images,
+  logo,
+  Marker,
+  Reviews,
+  Section,
+  sections,
+  Setup,
+  Support,
+} from './content'
 import { Details, Display, Fit, Resistance, Room, Stroke } from './experiences'
 import './page.css'
 
@@ -37,13 +50,27 @@ const labels = [
   'Rowing modes',
   'Resistance levels',
   'MERACH app',
-  'Frame dimensions',
+  `Frame dimensions: ${dimensions()}`,
 ]
 function Gallery() {
   const [active, setActive] = useState(0)
   const [expanded, expand] = useState(false)
   const start = useRef<{ x: number; y: number } | null>(null)
   const thumbs = useRef<HTMLDivElement>(null)
+  const gallery = useRef<HTMLDivElement>(null)
+  const restore = useRef<'slide' | 'expand' | null>(null)
+  // Carousel makes the outgoing slide inert. Return focus to the new slide
+  // when navigating by keyboard or closing a preview opened from a photo.
+  useLayoutEffect(() => {
+    if (expanded || !restore.current) return
+    const target = restore.current === 'slide' ? '.rs-slides [aria-hidden="false"] [role="button"]' : '.rs-expand'
+    gallery.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: true })
+    restore.current = null
+  }, [active, expanded])
+  function changeSlide(next: number) {
+    if (!expanded && document.activeElement?.matches('.rs-slides [role="button"]')) restore.current = 'slide'
+    setActive(next)
+  }
   useEffect(() => {
     const row = thumbs.current
     if (!row || row.scrollWidth <= row.clientWidth) return
@@ -53,7 +80,7 @@ function Gallery() {
       row.scrollLeft += delta - (row.clientWidth - item.offsetWidth) / 2
   }, [active])
   return (
-    <div className="rs-gallery">
+    <div className="rs-gallery" ref={gallery}>
       <div className="rs-stage">
         <div
           className="rs-swipe"
@@ -72,13 +99,13 @@ function Gallery() {
             const dx = event.changedTouches[0].clientX - origin.x
             const dy = event.changedTouches[0].clientY - origin.y
             if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4)
-              setActive((i) => (i + photos.length + (dx < 0 ? 1 : -1)) % photos.length)
+              changeSlide((active + photos.length + (dx < 0 ? 1 : -1)) % photos.length)
           }}
         >
           <Carousel
             ariaLabel="RS3 photos"
             activeIndex={active}
-            onChange={setActive}
+            onChange={changeSlide}
             className="rs-slides"
             showArrows={false}
             showDots={false}
@@ -95,7 +122,10 @@ function Gallery() {
                   lazy={false}
                   previewable
                   open={active === i && expanded}
-                  onOpenChange={expand}
+                  onOpenChange={(open) => {
+                    if (open) restore.current = 'slide'
+                    expand(open)
+                  }}
                 />
               ),
             }))}
@@ -106,14 +136,17 @@ function Gallery() {
           className="rs-expand"
           aria-label="Enlarge product image"
           aria-haspopup="dialog"
-          onClick={() => expand(true)}
+          onClick={() => {
+            restore.current = 'expand'
+            expand(true)
+          }}
         >
           <Maximize2 />
         </Button>
         <CarouselControls
           count={photos.length}
           activeIndex={active}
-          onChange={setActive}
+          onChange={changeSlide}
           ariaLabel="Product image controls"
           labels={labels}
           previousLabel="Previous photo"
@@ -161,8 +194,8 @@ function Purchase({ qty, setQty, add }: OrderProps & { setQty: (value: number) =
             preset="pdp"
             symbol="$"
             price={cents / 100}
-            originalPrice={529.99}
-            tag={<Tag preset="savings">Save $170</Tag>}
+            originalPrice={originalCents / 100}
+            tag={<Tag preset="savings">Save ${(originalCents - cents) / 100}</Tag>}
           />
           <p className="rs-copy rs-summary">
             Pull together, alternate sides or row one arm at a time with two independent handles.
@@ -171,7 +204,7 @@ function Purchase({ qty, setQty, add }: OrderProps & { setQty: (value: number) =
             {[
               ['Arm sweep', '120°'],
               ['Levels', '16'],
-              ['Capacity', '350 lb'],
+              ['Capacity', capacityLb + ' lb'],
             ].map(([name, value]) => (
               <div key={name}>
                 <dt>{name}</dt>
@@ -182,6 +215,7 @@ function Purchase({ qty, setQty, add }: OrderProps & { setQty: (value: number) =
           <div className="rs-row rs-actions">
             <InputNumber
               preset="bag"
+              id="quantity"
               ariaLabel="Quantity"
               decreaseLabel="Decrease"
               increaseLabel="Increase"
@@ -217,20 +251,38 @@ function Purchase({ qty, setQty, add }: OrderProps & { setQty: (value: number) =
 function StickyOrder({ qty, add }: OrderProps) {
   const [past, setPast] = useState(false)
   useEffect(() => {
-    // An anchor jump can skip the button entirely on a short phone. Watch
-    // the whole purchase section too, which is visible even above the CTA.
+    // A single scroll can skip over the entire CTA without changing its
+    // intersection state. Read its actual position after jumps and reflows.
     const actions = document.querySelector('#shop .rs-actions')!
-    const observer = new IntersectionObserver(() => setPast(actions.getBoundingClientRect().bottom <= 0))
-    observer.observe(actions)
+    const toolbar = document.querySelector('.rs-tools')
+    const sync = () => setPast(actions.getBoundingClientRect().bottom <= (toolbar?.clientHeight ?? 0))
+    const observer = new ResizeObserver(sync)
     observer.observe(document.getElementById('shop')!)
-    return () => observer.disconnect()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    sync()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+    }
   }, [])
   return past ? (
     <aside aria-label="Quick purchase" className="rs-dock">
       <div className="mv3-wrap rs-row">
         <img src={images[108]} alt="" />
         <div className="rs-total">
-          <a href="#shop" aria-label={'Change quantity, ' + qty + ' selected'}>
+          <a
+            href="#quantity"
+            aria-label={'Change quantity, ' + qty + ' selected'}
+            onClick={(event) => {
+              const field = document.getElementById('quantity')
+              if (!field) return
+              event.preventDefault()
+              field.scrollIntoView({ block: 'center', behavior: 'instant' })
+              field.focus({ preventScroll: true })
+            }}
+          >
             NovaRow RS3{qty > 1 ? ' × ' + qty : ''}
           </a>
           <Price preset="sticky" price={(cents * qty) / 100} symbol="$" aria-live="polite" />
@@ -256,11 +308,19 @@ function Bag({ count, clear, close }: { count: number; clear: () => void; close:
       </div>
       <p>Preview only. No purchase will be made.</p>
       <div className="rs-bag-actions">
-        <Button preset="dialog" block onClick={close}>
+        <Button id="continue-browsing" preset="dialog" block onClick={close}>
           Continue browsing
         </Button>
         {!!count && (
-          <Button preset="dialog" block variant="outline" onClick={clear}>
+          <Button
+            preset="dialog"
+            block
+            variant="outline"
+            onClick={() => {
+              document.getElementById('continue-browsing')?.focus({ preventScroll: true })
+              clear()
+            }}
+          >
             Clear bag
           </Button>
         )}
@@ -374,7 +434,7 @@ function Page() {
             />
             <Image
               src={images[145]}
-              alt="Folding and frame"
+              alt={`Folding and frame. Open: ${dimensions()}. Folded: ${dimensions(true)}.`}
               aspectRatio="1"
               fit="contain"
               radius="md"

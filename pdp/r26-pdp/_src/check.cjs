@@ -47,6 +47,7 @@ async function run(browser, width) {
     await dialog.waitFor({ state: 'hidden' })
   }
   const text = async (root, re) => assert.match(await root.innerText(), re)
+  const focused = async (el) => assert(await el.evaluate((node) => node === document.activeElement), String(el))
   const selected = async (b) =>
     assert.equal(
       await b.evaluate((el) => el.getAttribute('aria-pressed') ?? el.getAttribute('aria-selected')),
@@ -60,11 +61,14 @@ async function run(browser, width) {
     await b.click()
     await selected(b)
   }
-  const fill = async (root, name, v) => {
+  const fill = async (root, name, v, commit = 'Enter') => {
     const s = root.getByRole('spinbutton', { name })
     await s.fill('' + v)
-    await s.press('Enter')
-    assert.equal(await s.inputValue(), '' + v)
+    await s.press(commit)
+    // Permit fixed decimal places, but never a rounded value or a stale draft.
+    assert.equal(Number(await s.inputValue()), v)
+    assert.equal(await s.getAttribute('aria-valuenow'), String(v))
+    if (commit === 'Tab') assert(!(await s.evaluate((el) => document.activeElement === el)))
   }
   const slider = async (root, name, key, n) => {
     const s = root.getByRole('slider', { name })
@@ -185,6 +189,58 @@ async function run(browser, width) {
         await selected(thumbs.first())
       }
     })
+    await check('keyboard focus follows the photo in the gallery and after preview', async () => {
+      const current = page.locator('.rs-slides [role=group][aria-hidden=false] [role=button]')
+      const marks = page.locator('#shop .mv3-page:visible')
+      await current.focus()
+      for (const preview of [true, false]) {
+        for (const [key, index] of [
+          ['ArrowRight', 1],
+          ['ArrowLeft', 0],
+        ]) {
+          if (preview) {
+            await page.keyboard.press('Enter')
+            await dialog.waitFor()
+          }
+          await page.keyboard.press(key)
+          await selected(marks.nth(index))
+          if (preview) {
+            assert(
+              await current
+                .locator('img')
+                .evaluate((img) => img.src === document.querySelector('dialog[open] img')?.src),
+            )
+            await close()
+          }
+          await focused(current)
+        }
+      }
+    })
+    await check('full-size dimension drawings match specifications; superseded assets removed', async () => {
+      const open = ['60.6 × 29.5 × 28.3 in', '1540 × 750 × 720 mm']
+      const both = [...open, '60.6 × 29.5 × 12.4 in', '1540 × 750 × 315 mm']
+      const spec = (await section('spec').innerText()).replace(/\s+/g, ' ')
+      for (const size of both) assert(spec.includes(size), size)
+      const keys = await page
+        .locator('#rs3-media')
+        .evaluate((el) => Object.keys(JSON.parse(el.textContent).images))
+      for (const key of ['115', '145']) assert(!keys.includes(key), 'Stale media ' + key)
+      const drawing = async (trigger, sizes) => {
+        await trigger.click()
+        const src = await dialog.locator('img').evaluate(async (img) => {
+          await img.decode()
+          return img.src
+        })
+        assert(/^data:image\/svg\+xml(?:;[^,]*)?,/.test(src))
+        const svg = decodeURIComponent(src.slice(src.indexOf(',') + 1))
+        assert(svg.includes('<svg'))
+        for (const size of sizes) assert(svg.includes(size), size)
+        await close()
+      }
+      await page.locator('#shop .mv3-page:visible').nth(6).click()
+      await drawing(btn(section('shop'), 'Enlarge product image'), open)
+      await drawing(section('original').locator('[role=button][aria-haspopup=dialog]').nth(1), both)
+    })
     await check('quantity + add twice + bag total + reset', async () => {
       const s = section('shop'),
         add = btn(s, /add to (cart|bag)/i),
@@ -206,9 +262,11 @@ async function run(browser, width) {
       await open.click()
       await dialog.waitFor()
       assert.match(reprice(await dialog.innerText()), /\$1079\.97/)
-      await btn(dialog, /clear bag/i).click()
+      await btn(dialog, /clear bag/i).press('Enter')
       await text(dialog, /empty/i)
+      await focused(btn(dialog, /continue browsing/i))
       await close()
+      await focused(open)
     })
     await check('price and quantity in the sticky bar', async () => {
       await section('shop').evaluate((el) => el.scrollIntoView())
@@ -267,10 +325,38 @@ async function run(browser, width) {
       await text(s, /outside the room/i)
       await btn(s, /rotate/i).click()
       await choose(s, 'Rowing')
-      await text(s, /28\.4/)
+      await text(s, /28\.3/)
       await choose(s, 'Folded')
       await text(s, /12\.4/)
       await text(s, /height only/i)
+    })
+    await check('02 room length and rotated width straddle 1540 mm without rounding', async () => {
+      const s = section('room')
+      await choose(s, 'Frame')
+      await fill(s, /room width/i, 8)
+      for (const commit of ['Enter', 'Tab']) {
+        for (const length of [5, 5.3, 6, 5.05, 5.06]) {
+          await fill(s, /room length/i, length, commit)
+          await text(s, length * 304.8 < 1540 ? /outside the room/i : /frame fits/i)
+        }
+      }
+      await fill(s, /room length/i, 5)
+      await btn(s, /rotate/i).click()
+      await text(s, /frame fits/i)
+      await fill(s, /room width/i, 5.05, 'Tab')
+      await text(s, /outside the room/i)
+      await fill(s, /room width/i, 5.06)
+      await text(s, /frame fits/i)
+    })
+    await check('03 weight limit on Enter and blur', async () => {
+      const s = section('fit')
+      for (const commit of ['Enter', 'Tab']) {
+        for (const weight of [350, 350.4, 350.5, 351, 350.01]) {
+          await fill(s, /weight/i, weight, commit)
+          await text(s, weight > 350 ? /over the weight limit/i : /within the published range/i)
+        }
+      }
+      await fill(s, /weight/i, 165)
     })
     await check('03 personal fit boundaries', async () => {
       const s = section('fit')
@@ -366,6 +452,36 @@ async function run(browser, width) {
       await faq.last().click()
       await faq.first().click()
     })
+    if (phone)
+      await check('390×568 single scroll skips CTA; dock and Change quantity remain usable', async () => {
+        await page.setViewportSize({ width, height: 568 })
+        await page.goto(pathToFileURL(input).href + '?viewport=390x568')
+        await page.evaluate(() => document.fonts.ready)
+        const dock = page.locator('.rs-dock')
+        const actions = page.locator('#shop .rs-actions')
+        assert((await actions.boundingBox()).y > 568)
+        assert.equal(await page.evaluate(() => scrollY), 0)
+        assert(!(await dock.isVisible()))
+        await page.evaluate(() => scrollTo({ top: 776, behavior: 'instant' }))
+        await dock.waitFor()
+        assert.equal(await page.evaluate(() => scrollY), 776)
+        await btn(dock, 'Add to cart').click()
+        await dialog.waitFor()
+        assert(reprice(await dialog.innerText()).includes('$359.99'))
+        await close()
+        await dock.locator('[aria-label^="Change quantity"]').click()
+        await dock.waitFor({ state: 'hidden' })
+        const quantity = section('shop').getByRole('spinbutton', { name: 'Quantity' })
+        await focused(quantity)
+        const box = await quantity.boundingBox()
+        assert(box.y >= 0 && box.y + box.height <= 568)
+        assert(
+          await quantity.evaluate((el) => {
+            const r = el.getBoundingClientRect()
+            return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el
+          }),
+        )
+      })
     await check('no client errors, external traffic, or media playback', async () => {
       assert.deepEqual(jsErrors, [])
       assert.deepEqual(blocked, [])
