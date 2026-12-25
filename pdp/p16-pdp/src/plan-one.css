@@ -157,7 +157,7 @@
 
 /* Model cards and the included gift set */
 .p1-models { display: grid; gap: var(--p1-gap); }
-.p1-models h2, .p1-selection h2 { font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: -.0225em; margin-bottom: 16px; }
+.p1-models > section > h2, .p1-selection h2 { font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: -.0225em; margin-bottom: 16px; }
 .p1-model, .p1-gifts { width: 100%; border: 1px solid var(--p1-ink); border-radius: 4px; background: white; padding: 11px; text-align: left; }
 .p1-model { position: relative; display: block; overflow: hidden; padding-top: 23px; }
 .p1-model + .p1-model { margin-top: 12px; }
@@ -269,7 +269,7 @@
   .p1-highlights ul { gap: 8px; }
   .p1-highlights a { margin-top: 8px; font-size: 12px; line-height: 16px; letter-spacing: -.0085em; }
   .p1-models { gap: 32px; }
-  .p1-models h2, .p1-selection h2 { font-size: 18px; line-height: 20px; margin-bottom: 16px; }
+  .p1-models > section > h2, .p1-selection h2 { font-size: 18px; line-height: 20px; margin-bottom: 16px; }
   .p1-model { padding: 11px 23px 16px; border-radius: 6px; }
   .p1-system { font-size: 12px; line-height: 16px; padding: 4px 10px; text-transform: capitalize; }
   .p1-configuration { gap: 24px; font-size: 12px; line-height: 16px; letter-spacing: -.0145em; }

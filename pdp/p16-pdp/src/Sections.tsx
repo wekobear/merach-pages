@@ -1,8 +1,7 @@
 import { memo } from 'react';
-import type { ReactNode } from 'react';
 import { Card, Collapse, Comment, Descriptions, Table, Tag } from '@/components/merach-ui';
 import type { MerachCollapseItem, MerachDescriptionItem, MerachTableColumn } from '@/components/merach-ui';
-import { BOX_ITEMS, LOGO, VARIANTS } from './data.ts';
+import { BOX_ITEMS, VARIANTS } from './data.ts';
 import { REVIEWS } from './productData';
 import { formatMoney } from './pricing.ts';
 
@@ -95,15 +94,10 @@ const compareColumns: Array<MerachTableColumn<CompareRow>> = [
 ];
 
 
-const shortRows = COMPARE_ROWS.filter(({ id }) => id !== '6');
-const shortSpecs = SPEC_ITEMS.filter(({ key }) => key !== 'usr' && key !== 'pkg');
-const shortColumns = compareColumns.map((column, index) => ({ ...column, width: index === 0 ? '28%' : '36%' }));
-
-export const Comparison = memo(function Comparison({ compact = false, children }: { compact?: boolean; children?: ReactNode }) {
+export const Comparison = memo(function Comparison() {
   return (
-    <Card surface="white" padded={false} className={`overflow-hidden border-[#D9D9D6] ${compact ? '' : 'mt-10'}`}>
-      <Table columns={compact ? shortColumns : compareColumns} dataSource={compact ? shortRows : COMPARE_ROWS} rowKey="id" striped />
-      {children}
+    <Card surface="white" padded={false} className="mt-10 overflow-hidden border-[#D9D9D6]">
+      <Table columns={compareColumns} dataSource={COMPARE_ROWS} rowKey="id" striped />
     </Card>
   );
 });
@@ -125,11 +119,11 @@ export const BoxGrid = memo(function BoxGrid() {
 });
 
 const firstFaq = ['q1'];
-export const SpecsAndFAQ = memo(function SpecsAndFAQ({ compact = false }: { compact?: boolean }) {
+export const SpecsAndFAQ = memo(function SpecsAndFAQ() {
   return (
-    <div className={`grid grid-cols-1 gap-8 lg:grid-cols-2 ${compact ? '' : 'mt-8'}`}>
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 mt-8">
       <Card surface="white" className="self-start border-[#D9D9D6]">
-        <Descriptions className="p16-spec-table" title="Technical specifications" items={compact ? shortSpecs : SPEC_ITEMS} columns={1} bordered />
+        <Descriptions className="p16-spec-table" title="Technical specifications" items={SPEC_ITEMS} columns={1} bordered />
       </Card>
       <Collapse items={FAQ_ITEMS} defaultActiveKeys={firstFaq} accordion />
     </div>
@@ -138,9 +132,9 @@ export const SpecsAndFAQ = memo(function SpecsAndFAQ({ compact = false }: { comp
 
 const verifiedBadge = <Tag intent="success" size="sm">Verified</Tag>;
 
-export const ReviewCards = memo(function ReviewCards({ compact = false }: { compact?: boolean }) {
+export const ReviewCards = memo(function ReviewCards() {
   return (
-    <div className={`grid grid-cols-1 gap-4 md:grid-cols-3 ${compact ? '' : 'mt-6'}`}>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-3 mt-6">
       {REVIEWS.map(({ author, rating, date, body, verified, url }) => (
         <Card key={author} surface="white" hoverable className="border-[#D9D9D6]">
           <Comment author={author} rating={rating} ratingLabel={`${rating} out of 5 stars`} badge={verified ? verifiedBadge : undefined} datetime={date}
@@ -150,52 +144,3 @@ export const ReviewCards = memo(function ReviewCards({ compact = false }: { comp
     </div>
   );
 });
-
-const NAV = [['p2-buy', 'Christmas special'], ['p2-overview', 'P16 overview'], ['p2-box', 'In the box'], ['p2-specs', 'Specs']];
-
-export function PlanHeader({ planSwitcher, cartCount, onCart, activeAnchor }: {
-  activeAnchor: string;
-  planSwitcher: ReactNode;
-  cartCount: number;
-  onCart: () => void;
-}) {
-  const nav = (
-    <nav className="hidden items-center gap-6 text-sm font-medium text-[#18181B] lg:flex">
-      {NAV.map(([target, label], index) => (
-        <a key={target} href={`#${target}`} aria-current={target === activeAnchor ? 'location' : undefined} className={index ? 'hover:text-[#0077A8]' : 'text-[#B93812] hover:underline'}>{label}</a>
-      ))}
-    </nav>
-  );
-  const logo = (
-    <a href="https://wekobear.github.io/merach-pages/" aria-label="MERACH preview hub" className="inline-flex items-center">
-      <img src={LOGO} alt="MERACH" width={97} height={20} className="h-5 w-auto" />
-    </a>
-  );
-  return (
-    <header data-sticky-header className="sticky top-0 z-40 border-b border-[#D9D9D6] bg-white">
-      <div className="mx-auto flex min-h-16 max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 md:px-9">
-        <div className="flex items-center gap-8">{logo}{nav}</div>
-        <div className="flex items-center justify-end gap-2 sm:gap-4">
-          <button type="button" onClick={onCart} className="cursor-pointer text-sm font-medium text-[#18181B] hover:text-[#0077A8]">
-            Cart ({cartCount})
-          </button>
-          {planSwitcher}
-        </div>
-      </div>
-    </header>
-  );
-}
-
-export function GalleryThumbnails({ gallery, active, onSelect }: {
-  gallery: readonly { src: string; thumb: string; alt: string }[];
-  active: number | null;
-  onSelect: (index: number) => void;
-}) {
-  return gallery.map(({ src, thumb, alt }, index) => (
-    <button key={src} type="button" onClick={() => onSelect(index)}
-      aria-label={`Select gallery image ${index + 1}`} aria-pressed={active === index}
-      className={`cursor-pointer overflow-hidden border p-1 transition-colors h-14 w-14 rounded-[4px] bg-[#F6F6F6] ${active === index ? 'border-2 border-[#0077A8]' : 'border-[#D9D9D6] hover:border-[#0077A8]'}`}>
-      <img loading="lazy" decoding="async" src={thumb} alt={alt} className="h-full w-full object-contain" />
-    </button>
-  ));
-}

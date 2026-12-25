@@ -2,10 +2,12 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { Toast } from '@/components/merach-ui';
 import { VARIANTS, type VariantKey } from './data';
 import { cartQuantity, formatMoney, quote } from './pricing';
-import { type PlanProps, useAccessorySelection, usePurchaseFeedback, useStickyCTA } from './purchase';
+import { type PlanProps, type useSetup, usePurchaseFeedback, useStickyCTA } from './purchase';
 import { BoxGrid, Comparison, ReviewCards, SpecsAndFAQ } from './Sections';
 import PlanOneGallery from './PlanOneGallery';
 import PlanOneAddons from './PlanOneAddons';
+import PackageBuilder from './PackageBuilder';
+import { addOnLabel, selectedAccessories, type AccessorySelection } from './accessories';
 import { addonName } from './addonGallery';
 import { art, Icon, ProductOffer, Support } from './PlanOneOffer';
 import { PurchaseActions, PurchaseBar } from './PurchaseActions';
@@ -60,33 +62,34 @@ function Header({ planSwitcher, count, onCart, activeAnchor }: Pick<PlanProps, '
 }
 
 function ModelPicker({ variant, onSelect }: { variant: VariantKey; onSelect: (key: VariantKey) => void }) {
-  return <div className="p1-models">
-    <section role="radiogroup" aria-labelledby="p1-choose">
-      <h2 id="p1-choose">Choose your model.</h2>
-      {models.map(key => {
-        const model = VARIANTS[key];
-        const selected = key === variant;
-        return <label className="p1-model" key={key}>
-          <input type="radio" name="p1-model" value={key} checked={selected} onChange={() => onSelect(key)} />
-          <span className="p1-system">{system[key]}</span>
-          <span className="p1-configuration">
-            <img src={photos[key]} alt="" />
-            <span><strong>MERACH {model.name}</strong>USD {formatMoney(model.price)}</span>
-            {selected ? <Icon mobile="d56f59ae58efa577.svg" desktop="808447945e61a045.svg" /> : <span className="p1-unchecked" />}
-          </span>
-          <span className="p1-spec"><span>{model.shortSpec.split(' · ')[0]}</span>{model.subSpec}</span>
-        </label>;
-      })}
-    </section>
-    <section>
-      <h2>Free gifts · $129.98 value</h2>
-      <div className="p1-gifts">
-        <img src={art + 'fb8314b1668adad7.png'} alt="" loading="lazy" />
-        <div><strong>Two free gifts</strong>Hip abduction seat and barbell collars<span>Included with the P16</span></div>
-        <Icon mobile="d56f59ae58efa577.svg" desktop="e256da35ec80551a.svg" />
-      </div>
-    </section>
-  </div>;
+  return <section role="radiogroup" aria-labelledby="p1-choose">
+    <h2 id="p1-choose">Choose your model.</h2>
+    {models.map(key => {
+      const model = VARIANTS[key];
+      const selected = key === variant;
+      return <label className="p1-model" key={key}>
+        <input type="radio" name="p1-model" value={key} checked={selected} onChange={() => onSelect(key)} />
+        <span className="p1-system">{system[key]}</span>
+        <span className="p1-configuration">
+          <img src={photos[key]} alt="" />
+          <span><strong>MERACH {model.name}</strong>USD {formatMoney(model.price)}</span>
+          {selected ? <Icon mobile="d56f59ae58efa577.svg" desktop="808447945e61a045.svg" /> : <span className="p1-unchecked" />}
+        </span>
+        <span className="p1-spec"><span>{model.shortSpec.split(' · ')[0]}</span>{model.subSpec}</span>
+      </label>;
+    })}
+  </section>;
+}
+
+function FreeGifts() {
+  return <section>
+    <h2>Free gifts · $129.98 value</h2>
+    <div className="p1-gifts">
+      <img src={art + 'fb8314b1668adad7.png'} alt="" loading="lazy" />
+      <div><strong>Two free gifts</strong>Hip abduction seat and barbell collars<span>Included with the P16</span></div>
+      <Icon mobile="d56f59ae58efa577.svg" desktop="e256da35ec80551a.svg" />
+    </div>
+  </section>;
 }
 
 const Specifications = memo(function Specifications() {
@@ -98,35 +101,52 @@ const Specifications = memo(function Specifications() {
   </div>;
 });
 
-export default function PlanOne({ planSwitcher, onReady, onSubtotal }: PlanProps) {
-  const [variant, setVariant] = useState<VariantKey>('pro');
-  const [machineCount, setMachineCount] = useState(0);
-  const { selectedAcc, selectedItems, selectAccessories, configureAccessory } = useAccessorySelection();
+export default function ProductPage({ plan, setup, planSwitcher, onReady, onSubtotal }: PlanProps & {
+  plan: 'plan1' | 'plan2';
+  setup: ReturnType<typeof useSetup>;
+}) {
+  const { variant, setVariant, machineCount, setMachineCount, selectedAcc, setSelectedAcc,
+    selectedItems, selectAccessories, configureAccessory } = setup;
   const { atcRef, sticky, activeAnchor } = useStickyCTA(onReady);
   const { toast, triggerToast, closeToast } = usePurchaseFeedback();
   const model = VARIANTS[variant];
   const { price, discount, threshold } = quote(variant, selectedItems);
-  const count = cartQuantity(machineCount, selectedAcc);
+  const count = plan === 'plan1' ? cartQuantity(machineCount, selectedAcc) : machineCount;
   const name = 'MERACH ' + model.name;
-  const description = model.shortSpec + ' · ' + model.subSpec;
-  const feedback = `${formatMoney(price)} before coupon · ${model.packages} · Curbside delivery`;
+  const hasPackage = plan === 'plan2' && selectedItems.length > 0;
+  const extras = addOnLabel(selectedItems);
+  const description = hasPackage ? `${extras} · Includes both free gifts` : model.shortSpec + ' · ' + model.subSpec;
   useEffect(() => {
     onSubtotal(`${name} · Configured subtotal ${formatMoney(price)} · Before coupon`);
   }, [name, price, onSubtotal]);
-  const actions = <PurchaseActions onCart={() => {
-    setMachineCount(previous => previous + 1);
-    triggerToast(name + ' added to cart', feedback);
-  }} onBuy={() => triggerToast(name + ' · Checkout preview', feedback)} />;
 
-  return <div data-pdp="plan1" className="p16-one tabular-nums">
+  function feedback(items = selectedItems) {
+    const summary = plan === 'plan2' && items.length ? addOnLabel(items) : model.packages;
+    return `${formatMoney(quote(variant, items).price)} before coupon · ${summary} · Curbside delivery`;
+  }
+  function addToCart(draft?: AccessorySelection) {
+    if (draft) setSelectedAcc(draft);
+    setMachineCount(previous => previous + 1);
+    triggerToast(name + ' added to cart', feedback(draft ? selectedAccessories(draft) : selectedItems));
+  }
+  const actions = <PurchaseActions onCart={() => addToCart()}
+    onBuy={() => triggerToast(name + ' · Checkout preview', feedback())} />;
+
+  return <div data-pdp={plan} className="p16-one tabular-nums">
     <Header activeAnchor={activeAnchor} planSwitcher={planSwitcher} count={count} onCart={() => triggerToast('Shopping cart', `${count} item(s) in cart.`)} />
     <main className="p1-width">
       <div id="buy">
         <div className="p1-media"><PlanOneGallery key={variant} variant={variant} /></div>
         <div className="p1-configure">
-          <ProductOffer variant={variant} />
-          <ModelPicker variant={variant} onSelect={setVariant} />
-          <PlanOneAddons selected={selectedAcc} onChange={selectAccessories} onConfigure={configureAccessory} />
+          <ProductOffer variant={variant} showPackages={plan === 'plan2'} />
+          <div className="p1-models">
+            <ModelPicker variant={variant} onSelect={setVariant} />
+            {plan === 'plan2' && <PackageBuilder variant={variant} photo={photos[variant]}
+              selected={selectedAcc} onAddToCart={addToCart} />}
+            <FreeGifts />
+          </div>
+          {plan === 'plan1' && <PlanOneAddons selected={selectedAcc}
+            onChange={selectAccessories} onConfigure={configureAccessory} />}
           <section className="p1-selection">
             <h2>Your selection.</h2>
             <div className="p1-order">
@@ -147,7 +167,7 @@ export default function PlanOne({ planSwitcher, onReady, onSubtotal }: PlanProps
               </div>
               <div className="p1-shipping">
                 <Icon mobile="6c3c7fe8c7a4ab92.svg" desktop="65ca64c5b96ef390.svg" />
-                Curbside delivery · Contiguous U.S. · {model.packages}
+                Curbside delivery · Contiguous U.S. · {hasPackage && 'Machine in '}{model.packages}
               </div>
               <div ref={atcRef}>{actions}</div>
             </div>
@@ -157,7 +177,7 @@ export default function PlanOne({ planSwitcher, onReady, onSubtotal }: PlanProps
       </div>
       <Specifications />
     </main>
-    <PurchaseBar plan="plan1" sticky={sticky} model={name} description={description} price={price} discount={discount}>
+    <PurchaseBar plan={plan} sticky={sticky} model={name} description={description} price={price} discount={discount}>
       {actions}
     </PurchaseBar>
     <Toast closeLabel="Dismiss notification" className="purchase-toast" open={toast.open} onClose={closeToast} title={toast.title} description={toast.desc} />

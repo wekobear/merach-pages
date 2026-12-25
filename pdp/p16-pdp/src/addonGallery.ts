@@ -5,6 +5,7 @@ type Artwork = {
   kind: string;
   photo: string;
   name?: string;
+  shortName?: string;
   description?: string;
   views: [View, View];
 };
@@ -12,7 +13,7 @@ type Artwork = {
 // Figma thumbnails for the rows, with two extra views from each MERACH product gallery.
 export const artwork: Record<string, Artwork> = {
   '50794492887215': {
-    kind: 'bench', photo: '97f8d5522ad251f3.png',
+    kind: 'bench', shortName: 'P18 Adjustable Weight Bench', photo: '97f8d5522ad251f3.png',
     views: [['bench-workout', 'Chest-supported dumbbell row'], ['bench-adjustment', 'Backrest adjustment pin']],
   },
   '50803502842031': {
@@ -20,7 +21,7 @@ export const artwork: Record<string, Artwork> = {
     views: [['plates-thickness', 'Plate thickness by weight'], ['plates-sizing', 'Plate sizes and weights']],
   },
   '50811797799087': {
-    kind: 'floor', photo: 'f9e0eb4ea21d76c6.png',
+    kind: 'floor', shortName: 'Interlocking Gym Floor Tiles', photo: 'f9e0eb4ea21d76c6.png',
     views: [['floor-assembly', 'Tile and ramp layout'], ['floor-seam', 'Interlocking tile seams']],
   },
   '50802837520559': {
@@ -33,11 +34,11 @@ export const artwork: Record<string, Artwork> = {
     views: [['walking-remote', 'Magnetic remote control'], ['walking-storage', 'Moving the walking pad for storage']],
   },
   '44061212115119': {
-    kind: 'rower', photo: '7f6def6b7677c439.png',
+    kind: 'rower', shortName: 'NovaRow R50 Pro Air Rower', photo: '7f6def6b7677c439.png',
     views: [['rower-workout', 'Air rower in use'], ['rower-storage', 'Upright storage position']],
   },
   '45777037197487': {
-    kind: 'bike', photo: '45cedb376c5ed2a8.png',
+    kind: 'bike', shortName: 'S29 Eco Exercise Bike', photo: '45cedb376c5ed2a8.png',
     views: [['bike-details', 'Adjustable saddle and bottle holders'], ['bike-workout', 'Indoor cycling workout']],
   },
 };
@@ -51,7 +52,7 @@ export function addonGallery(item: Accessory, sku: AccessoryOption) {
   const images: View[] = [[sku.id, [addonName(item), sku.note].filter(Boolean).join(', ')]];
   if (sku.id === '46968350277807') {
     images.push(['walking-workout', 'Walking pad in use'], ['walking-home', 'Inclined deck in a home gym']);
-  } else if (kind === 'plates' && sku.note?.startsWith('Black /')) {
+  } else if (kind === 'plates' && sku.attributes?.Color === 'Black') {
     images.push(...views.map(([file, alt]): View => ['black-' + file, alt]));
   } else {
     images.push(...views);

@@ -1,7 +1,12 @@
-import { Activity, lazy, Suspense, useCallback, useRef, useState } from 'react';
-import PlanTwo from './PlanTwoMammotion';
+import { useCallback, useRef, useState } from 'react';
+import ProductPage from './ProductPage';
+import { useSetup, type PlanProps } from './purchase';
 
-const PlanOne = lazy(() => import('./PlanOne'));
+function PlanTwo(props: PlanProps) {
+  const setup = useSetup();
+  return <ProductPage {...props} plan="plan2" setup={setup} />;
+}
+
 const plans = ['plan1', 'plan2'] as const;
 type Plan = (typeof plans)[number];
 
@@ -9,9 +14,9 @@ export default function App() {
   const [plan, setPlan] = useState<Plan>(() =>
     new URLSearchParams(location.search).get('plan') === '1' ? 'plan1' : 'plan2'
   );
-  const [visitedOne, setVisitedOne] = useState(plan === 'plan1');
+  // Keep Plan 1's order across switches without mounting a second set of anchors and radios.
+  const planOne = useSetup();
   const subtotal = useRef<HTMLDivElement>(null);
-  // Updating this dedicated live region must not rerender both plans or announce a duplicate total.
   const announceSubtotal = useCallback((text: string) => {
     if (subtotal.current && subtotal.current.textContent !== text) subtotal.current.textContent = text;
   }, []);
@@ -33,7 +38,6 @@ export default function App() {
           }`}
           onClick={() => {
             restoreFocus.current = id !== plan;
-            if (id === 'plan1') setVisitedOne(true);
             const url = new URL(location.href);
             if (id === 'plan1') url.searchParams.set('plan', '1');
             else url.searchParams.delete('plan');
@@ -48,17 +52,13 @@ export default function App() {
     </div>
   );
 
+  const props = { planSwitcher, onSubtotal: announceSubtotal, onReady };
   return (
     <>
       <div className="sr-only tabular-nums" aria-live="polite" aria-atomic="true" data-subtotal ref={subtotal} />
-      {visitedOne && (
-        <Activity mode={plan === 'plan1' ? 'visible' : 'hidden'}>
-          <Suspense fallback={<div className="flex justify-end p-4">{planSwitcher}<span role="status" className="sr-only">Loading plan</span></div>}>
-            <PlanOne planSwitcher={planSwitcher} onSubtotal={announceSubtotal} onReady={onReady} />
-          </Suspense>
-        </Activity>
-      )}
-      {plan === 'plan2' && <PlanTwo planSwitcher={planSwitcher} onSubtotal={announceSubtotal} onReady={onReady} />}
+      {plan === 'plan1'
+        ? <ProductPage {...props} plan="plan1" setup={planOne} />
+        : <PlanTwo {...props} />}
     </>
   );
 }

@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { accessoryOption, ADDONS, ADDON_CATALOG, GIFTS, GALLERY, PRODUCT_GALLERY, DETAIL_GALLERY, LOGO, VARIANTS } from '../src/data.ts';
 import { bundleOffer, cartQuantity, quote } from '../src/pricing.ts';
+import { accessoryGroups, addOnLabel, selectedAccessories } from '../src/accessories.ts';
 import { addonGallery, artwork } from '../src/addonGallery.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -28,6 +29,63 @@ test('both plans quote each variant and every accessory subset at the published 
       assert.equal(result.monthly, result.price / 4);
       assert.deepEqual(quote(variant, [...selected].reverse()), result);
     }
+  }
+});
+
+test('an empty or cleared package has no paid add-ons and keeps the selected model price', () => {
+  const lines = selectedAccessories({});
+  assert.deepEqual(lines, []);
+  for (const [key, model] of Object.entries(VARIANTS)) {
+    assert.equal(quote(key, lines).price, model.price);
+  }
+});
+
+test('the designer totals only the selected variants and quantities for either model', () => {
+  const bench = ADDONS.bench.items[0];
+  const plates = ADDONS.weights.items[0];
+  const pad = ADDONS.cardio.items[0];
+  const lines = selectedAccessories({
+    [bench.id]: { skuId: bench.id, quantity: 1 },
+    [plates.id]: { skuId: '50803502874799', quantity: 2 },
+    [pad.id]: { skuId: '46968350277807', quantity: 1 },
+  });
+  assert.deepEqual(lines.map(({ sku }) => sku.id), ['50794492887215', '50803502874799', '46968350277807']);
+  assert.equal(addOnLabel(lines), '4 add-ons');
+  assert.equal(addOnLabel(lines.slice(0, 1)), '1 add-on');
+  assert.equal(quote('pro', lines).price, 3099.95);
+  assert.equal(quote('elite', lines).price, 3699.95);
+});
+
+test('every plate color and weight change preserves the other attribute and resolves to a single SKU', () => {
+  const plates = ADDONS.weights.items[0];
+  const variants = [plates, ...plates.alternatives];
+  const weights = ['10 lb', '15 lb', '25 lb', '35 lb', '45 lb', '100 lb', '260 lb'];
+  assert.equal(new Set(variants.map(sku => sku.id)).size, 14);
+  for (const sku of variants) {
+    const groups = accessoryGroups(plates, sku);
+    assert.deepEqual(groups.map(group => group.name), ['Color', 'Weight']);
+    assert.deepEqual(groups[0].choices.map(choice => choice.label), ['Multicolor', 'Black']);
+    assert.deepEqual(groups[1].choices.map(choice => choice.label), weights);
+    assert.ok(sku.note.startsWith(sku.attributes.Color + ' / ' + sku.attributes.Weight));
+    for (const { name, choices } of groups) {
+      assert.equal(choices.filter(choice => choice.id === sku.id).length, 1);
+      for (const { id, label } of choices) {
+        const next = accessoryOption(plates, id);
+        assert.equal(next.id, id);
+        assert.deepEqual(next.attributes, { ...sku.attributes, [name]: label });
+      }
+    }
+  }
+});
+
+test('sets and walking pad colors use their own SKU labels and single-variant items omit controls', () => {
+  for (const item of ADDON_CATALOG.filter(item => !item.attributes)) {
+    const groups = accessoryGroups(item, item);
+    if (!item.alternatives) assert.deepEqual(groups, []);
+    else assert.deepEqual(groups, [{
+      name: item.optionLabel,
+      choices: [item, ...item.alternatives].map(({ id, note }) => ({ id, label: note })),
+    }]);
   }
 });
 
@@ -110,13 +168,12 @@ test('Tailwind scans the design system and emits declarations for relied-on util
 test('both plans expose two nonshrinking actions on their opaque purchase bar', () => {
   const shared = read('../src/PurchaseActions.tsx');
   const css = read('../src/purchase.css');
-  for (const [name, plan] of [['PlanOne', 'plan1'], ['PlanTwoMammotion', 'plan2']]) {
-    const source = read(`../src/${name}.tsx`);
-    assert.match(source, /const actions = <PurchaseActions /);
-    assert.match(source, /ref=\{atcRef\}>\{actions\}/);
-    assert.ok(source.includes(`<PurchaseBar plan="${plan}" sticky={sticky}`));
-    assert.match(source, /<PurchaseBar[^>]+>\s*\{actions\}\s*<\/PurchaseBar>/);
-  }
+  const source = read('../src/ProductPage.tsx');
+  const app = read('../src/App.tsx');
+  for (const plan of ['plan1', 'plan2']) assert.ok(app.includes(`<ProductPage {...props} plan="${plan}"`));
+  assert.match(source, /const actions = <PurchaseActions /);
+  assert.match(source, /ref=\{atcRef\}>\{actions\}/);
+  assert.match(source, /<PurchaseBar plan=\{plan\} sticky=\{sticky\}[^>]+>\s*\{actions\}\s*<\/PurchaseBar>/);
   assert.match(shared, /data-sticky-bar=\{plan\}.*'p1-sticky' : 'bg-white'/);
   assert.match(read('../src/plan-one.css'), /--p1-panel: #f7f7f7;[\s\S]*\.p1-sticky \{ background: var\(--p1-panel\)/);
   assert.match(shared, /Subtotal · Before coupon/);
@@ -132,7 +189,7 @@ test('both plans expose two nonshrinking actions on their opaque purchase bar', 
 
 test('Plan 1 artwork is local and ships intact under the Pages base path', () => {
   const sources = readdirSync(new URL('../src/', import.meta.url))
-    .filter(name => /^(PlanOne.*\.tsx|plan-one.*\.css|addonGallery\.ts)$/.test(name))
+    .filter(name => /^(PlanOne.*\.tsx|ProductPage\.tsx|PackageBuilder\.tsx|plan-one.*\.css|addonGallery\.ts)$/.test(name))
     .map(name => read('../src/' + name)).join('\n');
   assert.doesNotMatch(sources, /figma\.com\/api\/mcp/);
   const files = new Set(sources.match(/[a-f0-9]{16}\.(?:png|svg)/g));
@@ -166,7 +223,7 @@ test('Pages resolves built assets and the logo at arbitrary nested prefixes', ()
   assert.ok(assets.some((asset) => asset.endsWith('.js')));
   assert.ok(assets.some((asset) => asset.endsWith('.css')));
   for (const prefix of ['/repo/', '/org/repo/', '/%E6%B5%8B%E8%AF%95/app/']) {
-    for (const asset of [...assets, LOGO]) {
+    for (const asset of [...assets, LOGO, './assets/merach-icon.svg']) {
       const resolved = new URL(asset, `https://example.test${prefix}`);
       assert.ok(resolved.pathname.startsWith(`${prefix}assets/`), asset);
       assert.ok(existsSync(new URL(`../dist/${asset}`, import.meta.url)), asset);
@@ -179,7 +236,7 @@ test('Each plan observes complete inline actions and counts configured products 
   const source = read('../src/purchase.ts');
   assert.match(source, /new IntersectionObserver/);
   assert.match(source, /entry\.isIntersecting && entry\.intersectionRatio === 1/);
-  assert.match(source, /threshold: 1, rootMargin: `-\$\{headerHeight\}px 0px -\$\{bottom\}px 0px`/);
+  assert.match(source, /threshold: 1, rootMargin: `0px 0px -\$\{bottom\}px 0px`/);
   assert.match(source, /inert: fullyVisible && !barFocused/);
   assert.match(source, /new ResizeObserver/);
   const css = read('../src/purchase.css');
@@ -191,7 +248,7 @@ test('Each plan observes complete inline actions and counts configured products 
   assert.doesNotMatch(source, /getBoundingClientRect\(|addEventListener\(\s*['"]scroll/);
 });
 
-test('PDP text pairs meet AA, including the brightest permitted photo overlay', () => {
+test('PDP text pairs meet AA, including package controls and pricing', () => {
   const luminance = (hex) => [0, 2, 4].map((start) => {
     const s = parseInt(hex.slice(start, start + 2), 16) / 255;
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
@@ -200,30 +257,10 @@ test('PDP text pairs meet AA, including the brightest permitted photo overlay', 
     ['0077A8', 'FFFFFF'], ['0077A8', 'F6F6F6'], ['5F646A', 'FFFFFF'],
     ['5F646A', 'F6F6F6'], ['5F646A', 'F9F8F5'], ['066A50', 'FFFFFF'],
     ['B93812', 'FFFFFF'], ['B93812', 'F8EBE7'], ['D32F2F', 'FFFFFF'], ['D32F2F', 'F6F6F6'],
-    ['18181B', 'F6F6F6'], ['14C3FF', '404040'], ['E2E2E2', '404040'], ['D4D4D8', '111111'],
+    ['18181B', 'F6F6F6'], ['006B99', 'E7F8FF'], ['006B99', 'FFFFFF'], ['000000', '14C3FF'],
   ]) {
     const values = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
     assert.ok((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, `#${fg} on #${bg}`);
-  }
-  const planTwo = read('../src/PlanTwoMammotion.tsx');
-  const cards = [...planTwo.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
-    .map(match => match[1]).filter(markup => markup.includes('p16-bento-bg'));
-  assert.equal(cards.length, 4, 'expected all four photo cards');
-  for (const card of cards) assert.match(card, /p16-bento-bg[\s\S]*p16-bento-scrim[\s\S]*p16-bento-content/);
-  const css = read('../src/pdp.css');
-  const gradient = css.match(/\.p16-bento-scrim\s*\{[^}]*background:\s*linear-gradient\(([^;]+)\);/)?.[1];
-  assert.ok(gradient, 'missing image scrim');
-  const stops = [...gradient.matchAll(/rgba\(0, 0, 0, ([.\d]+)\)/g)];
-  assert.equal(stops.length, 3);
-  assert.doesNotMatch(gradient.replace(/rgba\(0, 0, 0, [.\d]+\)/g, ''), /#|rgb|transparent/);
-  for (const [, alpha] of stops) {
-    assert.ok(+alpha >= .75 && +alpha <= 1);
-    const worst = Math.round(255 * (1 - alpha));
-    for (const [color, opacity] of [['14c3ff', 1], ['ffffff', 1], ['ffffff', .82], ['ffffff', .78]]) {
-      const hex = n => Math.round(n).toString(16).padStart(2, '0').repeat(3);
-      const fg = opacity === 1 ? color : hex(255 * opacity + worst * (1 - opacity));
-      assert.ok((luminance(fg) + .05) / (luminance(hex(worst)) + .05) >= 4.5, fg);
-    }
   }
 });
 
@@ -267,8 +304,8 @@ test('production coupon, price, link and focus styles use readable foregrounds a
 test('one persistent subtotal announcement, model radios, linked panels and reduced motion', () => {
   const sources = tsx.map(file => read('../src/' + file)).join('\n');
   assert.equal((sources.match(/aria-live="polite" aria-atomic="true" data-subtotal/g) ?? []).length, 1);
-  assert.equal((sources.match(/type="radio" name="p[12]-model"/g) ?? []).length, 2);
-  assert.equal((sources.match(/content: item.key === view \? panel : null/g) ?? []).length, 2);
+  assert.equal((sources.match(/type="radio" name="p1-model"/g) ?? []).length, 1);
+  assert.equal((sources.match(/content: item.key === view \? panel : null/g) ?? []).length, 1);
   assert.doesNotMatch(sources, /behavior:\s*['"]smooth|aria-label="[^"]*\p{Script=Han}/u);
   assert.match(read('../src/purchase.css'), /prefers-reduced-motion: reduce[\s\S]+scroll-behavior: auto[\s\S]+transition: none[\s\S]+animation: none/);
   assert.doesNotMatch(read('../src/pdp.css'), /font-weight: 800|0\.6s|600ms/);

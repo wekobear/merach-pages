@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
-import { accessoryOption, ADDON_CATALOG } from './data';
-import type { AccessoryChoice, AccessorySelection } from './PackageBuilder';
+import type { VariantKey } from './data';
+import { selectedAccessories, type AccessoryChoice, type AccessorySelection } from './accessories';
 
 export interface PlanProps {
   planSwitcher: ReactNode;
@@ -23,14 +23,16 @@ export function usePurchaseFeedback() {
   return { toast, triggerToast, closeToast };
 }
 
-export function useAccessorySelection() {
-  const [selectedAcc, setSelectedAcc] = useState<AccessorySelection>({});
-  const selectedItems = ADDON_CATALOG.flatMap(item => {
-    const choice = selectedAcc[item.id];
-    if (!choice) return [];
-    const { price, note } = accessoryOption(item, choice.skuId);
-    return [{ item, price, note, quantity: choice.quantity }];
-  });
+export function useSetup() {
+  const [variant, setVariant] = useState<VariantKey>('pro');
+  const [machineCount, setMachineCount] = useState(0);
+  const accessories = useAccessorySelection();
+  return { variant, setVariant, machineCount, setMachineCount, ...accessories };
+}
+
+export function useAccessorySelection(initial: AccessorySelection = {}) {
+  const [selectedAcc, setSelectedAcc] = useState(initial);
+  const selectedItems = selectedAccessories(selectedAcc);
 
   function selectAccessories(ids: string[], enabled: boolean) {
     setSelectedAcc(previous => {
@@ -50,7 +52,7 @@ export function useAccessorySelection() {
     });
   }
 
-  return { selectedAcc, selectedItems, selectAccessories, configureAccessory };
+  return { selectedAcc, setSelectedAcc, selectedItems, selectAccessories, configureAccessory };
 }
 
 // A hidden bar stays measurable. Its full border box already includes the safe area.
@@ -59,27 +61,13 @@ export function useStickyCTA(onReady: PlanProps['onReady']) {
   const barRef = useRef<HTMLDivElement>(null);
   const [fullyVisible, setFullyVisible] = useState(false);
   const [barFocused, setBarFocused] = useState(false);
-  const [sectionId, setSectionId] = useState('');
-  const [lastAnchor, setLastAnchor] = useState('');
-  const activeAnchor = lastAnchor || sectionId;
-
-  useLayoutEffect(() => {
-    const link = barRef.current?.parentElement?.querySelector<HTMLElement>('[data-section-nav] [aria-current]');
-    const strip = link?.parentElement;
-    if (!link || !strip) return;
-    if (link.offsetLeft < strip.scrollLeft) strip.scrollLeft = link.offsetLeft;
-    else if (link.offsetLeft + link.offsetWidth > strip.scrollLeft + strip.clientWidth) {
-      strip.scrollLeft = link.offsetLeft + link.offsetWidth - strip.clientWidth;
-    }
-  }, [activeAnchor]);
+  const [activeAnchor, setActiveAnchor] = useState('');
 
   useLayoutEffect(() => {
     const cta = atcRef.current;
     const bar = barRef.current;
     const page = bar?.closest<HTMLElement>('[data-pdp]');
     if (!page || !cta || !bar) return;
-    const header = page.querySelector<HTMLElement>('[data-sticky-header]');
-    const nav = page.querySelector<HTMLElement>('[data-section-nav]');
     const sections = [...page.querySelectorAll<HTMLElement>('[data-anchor]')];
     const latestFirst = [...sections].reverse();
     const root = document.documentElement;
@@ -89,23 +77,18 @@ export function useStickyCTA(onReady: PlanProps['onReady']) {
 
     function measure() {
       if (!page || !cta || !bar) return;
-      const headerHeight = header?.offsetHeight ?? 0;
-      const top = headerHeight + (nav?.offsetHeight ?? 0);
       const bottom = bar.offsetHeight;
-      const key = [top, headerHeight, bottom, window.innerHeight, page.offsetHeight].join('/');
+      const key = [bottom, window.innerHeight, page.offsetHeight].join('/');
       if (key === dimensions) return;
       dimensions = key;
-      page.style.setProperty('--header-height', headerHeight + 'px');
-      page.style.setProperty('--anchor-offset', top + 'px');
       root.style.setProperty('--purchase-height', bottom + 'px');
       observer?.disconnect();
-      // The section strip follows the inline actions in flow and only sticks after them.
       observer = new IntersectionObserver(([entry]) => {
         setFullyVisible(entry.isIntersecting && entry.intersectionRatio === 1);
-      }, { threshold: 1, rootMargin: `-${headerHeight}px 0px -${bottom}px 0px` });
+      }, { threshold: 1, rootMargin: `0px 0px -${bottom}px 0px` });
       observer.observe(cta);
 
-      // Track all section starts above the header line, including instant jumps over whole sections.
+      // Track all section starts above the viewport edge, including instant jumps over whole sections.
       anchors?.disconnect();
       const passed = new Set<Element>();
       anchors = new IntersectionObserver(entries => {
@@ -114,19 +97,14 @@ export function useStickyCTA(onReady: PlanProps['onReady']) {
           else passed.delete(entry.target);
         }
         const current = latestFirst.find(section => passed.has(section)) ?? sections[0];
-        setSectionId(current?.id ?? '');
-      }, { rootMargin: `${page.offsetHeight}px 0px ${top + 8 - window.innerHeight}px 0px` });
+        setActiveAnchor(current?.id ?? '');
+      }, { rootMargin: `${page.offsetHeight}px 0px ${8 - window.innerHeight}px 0px` });
       sections.forEach(section => anchors.observe(section));
     }
 
-    // The final reviews can be shorter than the viewport and never reach the header line.
-    const end = page.querySelector('[data-page-end]');
-    const endObserver = end && new IntersectionObserver(([entry]) => {
-      setLastAnchor(entry.isIntersecting ? latestFirst[0]?.id ?? '' : '');
-    });
-    if (end) endObserver?.observe(end);
     const sizes = new ResizeObserver(measure);
-    for (const element of [header, nav, bar, page]) if (element) sizes.observe(element, { box: 'border-box' });
+    sizes.observe(bar, { box: 'border-box' });
+    sizes.observe(page, { box: 'border-box' });
     window.addEventListener('resize', measure);
     measure();
     onReady(page);
@@ -137,7 +115,6 @@ export function useStickyCTA(onReady: PlanProps['onReady']) {
       window.removeEventListener('resize', measure);
       observer.disconnect();
       anchors.disconnect();
-      endObserver?.disconnect();
       root.style.removeProperty('--purchase-height');
     };
   }, [onReady]);

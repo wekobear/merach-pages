@@ -1,9 +1,9 @@
 import { useId, useRef, useState } from 'react';
-import { Button, Carousel, Checkbox, InputNumber } from '@/components/merach-ui';
+import { Button, Carousel, Checkbox, InputNumber, Radio, RadioGroup } from '@/components/merach-ui';
 import { Modal } from '@/components/merach-ui/Modal';
 import { ADDON_CATALOG, PACKAGE_GROUPS, accessoryOption, type Accessory, type AccessoryOption } from './data';
 import { addonGallery, addonName, artwork, asset } from './addonGallery';
-import type { AccessoryChoice, AccessorySelection } from './PackageBuilder';
+import { accessoryGroups, type AccessoryChoice, type AccessorySelection } from './accessories';
 import { formatMoney } from './pricing';
 import './plan-one-addons.css';
 
@@ -19,12 +19,78 @@ const groups = [
   { key: 'all', name: `All individual add-ons (${ADDON_CATALOG.length})`, summary: '', items: ADDON_CATALOG },
 ];
 
-function AddonOverview({ item, sku, onClose }: {
-  item: Accessory;
+export interface AddonControls {
   sku: AccessoryOption;
+  choice?: AccessoryChoice;
+  onCheck: (checked: boolean) => void;
+  onSku: (skuId: string) => void;
+  onQuantity: (quantity: number) => void;
+}
+
+// Browsing variants alone never adds a paid product to the selection.
+export function useAddonOptions({ selected, onChange, onConfigure }: Props) {
+  const [browsed, setBrowsed] = useState<Record<string, string>>({});
+  const option = (item: Accessory) => accessoryOption(item, selected[item.id]?.skuId ?? browsed[item.id]);
+  function add(items: Accessory[]) {
+    onChange(items.map(item => item.id), true);
+    for (const { id } of items) {
+      if (browsed[id]) onConfigure(id, { skuId: browsed[id] });
+    }
+  }
+  function controls(item: Accessory): AddonControls {
+    const { id } = item;
+    const choice = selected[id];
+    const sku = option(item);
+    return {
+      sku, choice,
+      onCheck(checked) {
+        if (checked) return add([item]);
+        if (item.alternatives) setBrowsed(prev => ({ ...prev, [id]: sku.id }));
+        onChange([id], false);
+      },
+      onSku(skuId) {
+        setBrowsed(prev => ({ ...prev, [id]: skuId }));
+        if (choice) onConfigure(id, { skuId });
+      },
+      onQuantity: quantity => onConfigure(id, { quantity }),
+    };
+  }
+  return { option, add, controls };
+}
+
+function DetailOptions({ item, sku, choice, onCheck, onSku }: AddonControls & { item: Accessory }) {
+  return <div className="p2-detail-options">
+    {accessoryGroups(item, sku).map(({ name, choices }) => (
+      <div key={name}>
+        <div className="p2-attribute">{name}</div>
+        <RadioGroup className="p2-values" ariaLabel={name} variant="pill" value={sku.id} onChange={onSku}>
+          {choices.map(({ id, label }) => (
+            <Radio key={label} value={id} ariaLabel={label}>
+              {name === 'Color' && <span className="p2-swatch" data-color={label} aria-hidden />}
+              {label}
+            </Radio>
+          ))}
+        </RadioGroup>
+      </div>
+    ))}
+    <div className="p2-detail-summary">
+      <Checkbox className="p2-include" checked={!!choice} onChange={onCheck}>Include in package</Checkbox>
+      <div className="p2-detail-price" aria-live="polite" aria-atomic="true">
+        {formatMoney(sku.price)}
+        {item.originalPrice && item.originalPrice > sku.price && <del>{formatMoney(item.originalPrice)}</del>}
+      </div>
+    </div>
+  </div>;
+}
+
+export function AddonOverview({ item, controls, editable = false, onClose }: {
+  item: Accessory;
+  controls: AddonControls;
+  editable?: boolean;
   onClose: () => void;
 }) {
   const id = useId();
+  const { sku } = controls;
   const name = addonName(item);
   const [index, setIndex] = useState(0);
   const touchStart = useRef<number | null>(null);
@@ -38,7 +104,7 @@ function AddonOverview({ item, sku, onClose }: {
       className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-transparent p-4 open:flex backdrop:bg-black/50 backdrop:backdrop-blur-[4px]">
       <div className="p1-addon-dialog motion-safe:animate-[merach-zoom-in_160ms_cubic-bezier(0.22,1,0.36,1)]"
         onKeyDown={event => {
-          if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+          if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement) return;
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           event.preventDefault();
           step(event.key === 'ArrowLeft' ? -1 : 1);
@@ -75,20 +141,36 @@ function AddonOverview({ item, sku, onClose }: {
         <div>
           <h2 id={id}>{name}</h2>
           <p id={`${id}-description`}>{artwork[item.id].description ?? item.detail}</p>
+          {editable && item.alternatives?.length ? <DetailOptions item={item} {...controls}
+            onSku={skuId => { setIndex(0); controls.onSku(skuId); }} /> : null}
         </div>
       </div>
     </Modal>
   );
 }
 
-function AddonRow({ item, sku, choice, onDetail, onCheck, onSku, onQuantity }: {
+export function AddonSku({ item, sku, onSku }: {
   item: Accessory;
   sku: AccessoryOption;
-  choice?: AccessoryChoice;
-  onDetail: () => void;
-  onCheck: (checked: boolean) => void;
   onSku: (skuId: string) => void;
-  onQuantity: (quantity: number) => void;
+}) {
+  const name = addonName(item);
+  return (
+    <label className="p1-addon-sku">
+      <span>{sku.note}</span>
+      <select aria-label={`${item.optionLabel} for ${name}`} value={sku.id}
+        onChange={event => onSku(event.currentTarget.value)}>
+        {[item, ...(item.alternatives ?? [])].map(option =>
+          <option key={option.id} value={option.id}>{option.note} · {formatMoney(option.price)}</option>
+        )}
+      </select>
+    </label>
+  );
+}
+
+function AddonRow({ item, sku, choice, onDetail, onCheck, onSku, onQuantity }: AddonControls & {
+  item: Accessory;
+  onDetail: () => void;
 }) {
   const name = addonName(item);
   const price = formatMoney(sku.price);
@@ -114,15 +196,7 @@ function AddonRow({ item, sku, choice, onDetail, onCheck, onSku, onQuantity }: {
         </button>
       </div>
       {item.alternatives ? (
-        <label className="p1-addon-sku">
-          <span>{sku.note}</span>
-          <select aria-label={`${item.optionLabel} for ${name}`} value={sku.id}
-            onChange={event => onSku(event.currentTarget.value)}>
-            {[item, ...item.alternatives].map(option =>
-              <option key={option.id} value={option.id}>{option.note} · {formatMoney(option.price)}</option>
-            )}
-          </select>
-        </label>
+        <AddonSku item={item} sku={sku} onSku={onSku} />
       ) : <span className="p1-addon-spec">{sku.note}</span>}
       <span className="p1-addon-price">{price}</span>
       {choice && (
@@ -134,19 +208,12 @@ function AddonRow({ item, sku, choice, onDetail, onCheck, onSku, onQuantity }: {
   );
 }
 
-export default function PlanOneAddons({ selected, onChange, onConfigure }: Props) {
+export default function PlanOneAddons(props: Props) {
+  const { selected } = props;
+  const { option, add, controls } = useAddonOptions(props);
   const id = useId();
   const [open, setOpen] = useState<string | null>('gym');
   const [detail, setDetail] = useState<Accessory | null>(null);
-  // Browsing a SKU before ticking the box must not add a paid item to the order.
-  const [draft, setDraft] = useState<Record<string, string>>({});
-  const option = (item: Accessory) => accessoryOption(item, selected[item.id]?.skuId ?? draft[item.id]);
-  function add(items: Accessory[]) {
-    onChange(items.map(item => item.id), true);
-    for (const item of items) {
-      if (draft[item.id]) onConfigure(item.id, { skuId: draft[item.id] });
-    }
-  }
   return (
     <section className="p1-addons" aria-labelledby={id}>
       <div className="p1-addons-heading">
@@ -180,14 +247,7 @@ export default function PlanOneAddons({ selected, onChange, onConfigure }: Props
             <div id={panelId} hidden={!expanded} className="p1-addon-list">
               {expanded && <>
                 {items.map(item => (
-                  <AddonRow key={item.id} item={item} sku={option(item)} choice={selected[item.id]}
-                    onDetail={() => setDetail(item)}
-                    onCheck={checked => checked ? add([item]) : onChange([item.id], false)}
-                    onSku={skuId => {
-                      setDraft(prev => ({ ...prev, [item.id]: skuId }));
-                      if (selected[item.id]) onConfigure(item.id, { skuId });
-                    }}
-                    onQuantity={quantity => onConfigure(item.id, { quantity })} />
+                  <AddonRow key={item.id} item={item} {...controls(item)} onDetail={() => setDetail(item)} />
                 ))}
                 <Button className="p1-addon-bulk" block aria-disabled={complete} onClick={() => { if (!complete) add(remaining); }}>
                   {complete ? 'All items selected' : `${picked ? 'Add remaining' : 'Select all'} · ${formatMoney(remainingCents / 100)}`}
@@ -197,7 +257,7 @@ export default function PlanOneAddons({ selected, onChange, onConfigure }: Props
           </div>
         );
       })}
-      {detail && <AddonOverview item={detail} sku={option(detail)} onClose={() => setDetail(null)} />}
+      {detail && <AddonOverview item={detail} controls={controls(detail)} onClose={() => setDetail(null)} />}
     </section>
   );
 }

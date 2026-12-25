@@ -81,6 +81,7 @@ export interface AccessoryOption {
   img: string;
   price: number;
   note?: string;
+  attributes?: Readonly<Record<string, string>>;
 }
 
 export interface Accessory extends AccessoryOption {
@@ -97,25 +98,34 @@ const bench: Accessory = {
   note: "1,700 lb capacity",
   detail: "The P18 supports flat, incline and decline training. Its adjustable headrest has five positions.",
 };
+const plateColors: Record<number, string> = { 10: 'Grey', 15: 'Yellow', 25: 'Green', 35: 'Orange', 45: 'Blue' };
+function plate(id: string, color: 'Multicolor' | 'Black', lb: number, price: number, file: string): AccessoryOption {
+  const weight = `${lb} lb`;
+  return {
+    id, price, img: media(file, 240),
+    attributes: { Color: color, Weight: weight },
+    note: [color + ' / ' + weight, plateColors[lb]].filter(Boolean).join(' '),
+  };
+}
+
 const bumpers: Accessory = {
-  id: "50803502842031", name: "Color Bumper Plates- Pair",
-  img: media("p15-c-260.png", 240), price: 729.99,
-  note: "Multicolor / 260 lb",
+  ...plate("50803502842031", "Multicolor", 260, 729.99, "p15-c-260.png"),
+  name: "Color Bumper Plates- Pair",
   optionLabel: "Color / weight",
   alternatives: [
-    { id: "50803502809263", note: "Multicolor / 100 lb", price: 299.99, img: media("P15-C-100.png", 240) },
-    { id: "50803502645423", note: "Multicolor / 10 lb Grey", price: 79.99, img: media("P15-color-plates_3.jpg", 240) },
-    { id: "50803502678191", note: "Multicolor / 15 lb Yellow", price: 109.99, img: media("P15-color-plates_4.jpg", 240) },
-    { id: "50803502710959", note: "Multicolor / 25 lb Green", price: 169.99, img: media("P15-color-plates_5.jpg", 240) },
-    { id: "50803502743727", note: "Multicolor / 35 lb Orange", price: 219.99, img: media("P15-color-plates_6.jpg", 240) },
-    { id: "50803502776495", note: "Multicolor / 45 lb Blue", price: 269.99, img: media("P15-color-plates_7.jpg", 240) },
-    { id: "50803503071407", note: "Black / 260 lb", price: 629.99, img: media("P15B-260_2.png", 240) },
-    { id: "50803503038639", note: "Black / 100 lb", price: 249.99, img: media("P15B-100.png", 240) },
-    { id: "50803502874799", note: "Black / 10 lb Grey", price: 59.99, img: media("p15-zt_4.jpg", 240) },
-    { id: "50803502907567", note: "Black / 15 lb Yellow", price: 89.99, img: media("p15-zt_5.jpg", 240) },
-    { id: "50803502940335", note: "Black / 25 lb Green", price: 149.99, img: media("p15-zt_6.jpg", 240) },
-    { id: "50803502973103", note: "Black / 35 lb Orange", price: 199.99, img: media("p15-zt_7.jpg", 240) },
-    { id: "50803503005871", note: "Black / 45 lb Blue", price: 249.99, img: media("p15-zt_2.jpg", 240) },
+    plate("50803502809263", "Multicolor", 100, 299.99, "P15-C-100.png"),
+    plate("50803502645423", "Multicolor", 10, 79.99, "P15-color-plates_3.jpg"),
+    plate("50803502678191", "Multicolor", 15, 109.99, "P15-color-plates_4.jpg"),
+    plate("50803502710959", "Multicolor", 25, 169.99, "P15-color-plates_5.jpg"),
+    plate("50803502743727", "Multicolor", 35, 219.99, "P15-color-plates_6.jpg"),
+    plate("50803502776495", "Multicolor", 45, 269.99, "P15-color-plates_7.jpg"),
+    plate("50803503071407", "Black", 260, 629.99, "P15B-260_2.png"),
+    plate("50803503038639", "Black", 100, 249.99, "P15B-100.png"),
+    plate("50803502874799", "Black", 10, 59.99, "p15-zt_4.jpg"),
+    plate("50803502907567", "Black", 15, 89.99, "p15-zt_5.jpg"),
+    plate("50803502940335", "Black", 25, 149.99, "p15-zt_6.jpg"),
+    plate("50803502973103", "Black", 35, 199.99, "p15-zt_7.jpg"),
+    plate("50803503005871", "Black", 45, 249.99, "p15-zt_2.jpg"),
   ],
   detail: "Bumper plates for Olympic bars.",
 };

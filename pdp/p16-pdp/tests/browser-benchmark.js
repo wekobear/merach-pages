@@ -49,24 +49,29 @@ const install = () => {
 await page.cdp('Page.addScriptToEvaluateOnNewDocument', { source: '(' + install.toString() + ')()' });
 for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/']) {
   await page.goto(url);
-  await page.waitForSelector('#p2-buy');
+  await page.waitForSelector('[data-pdp="plan2"]');
   const result = await page.evaluate(async () => {
     const metrics = window.pdpMetrics;
     const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
     const textButton = (root, expression) => Array.from(root.querySelectorAll('button'))
       .find(button => expression.test(button.textContent.trim()));
-    const switcher = () => document.querySelector('[aria-label="Design plan switcher"]');
+    const buy = plan => document.querySelector('[data-pdp="plan' + plan + '"] main');
+    async function switchTo(plan) {
+      const switcher = document.querySelector('[aria-label="Design plan switcher"]');
+      textButton(switcher, new RegExp('^(?:Plan|方案) ' + plan + '$')).click();
+      for (let i = 0; !buy(plan) && i < 180; i++) await frame();
+      await frame();
+      await frame();
+      if (!buy(plan)) throw new Error('Plan did not load: ' + plan);
+    }
     const plan2Nodes = document.querySelectorAll('#root *').length;
     metrics.commits.length = 0;
     const chooseElite = root => (root.querySelector('input[type=radio][value=elite]') ?? textButton(root, /P16 ELITE/)).click();
-    chooseElite(document.querySelector('#p2-buy'));
+    chooseElite(buy(2));
     await frame();
     await frame();
     const plan2Update = metrics.commits.slice();
-    textButton(switcher(), /^(?:Plan|方案) 1$/).click();
-    for (let i = 0; !document.querySelector('#buy') && i < 180; i++) await frame();
-    await frame();
-    await frame();
+    await switchTo(1);
     const plan1Nodes = document.querySelectorAll('#root *').length;
     metrics.commits.length = 0;
     chooseElite(document.querySelector('#buy'));
@@ -129,25 +134,29 @@ for (const url of ['http://127.0.0.1:5832/dist/', 'http://127.0.0.1:5832/after/'
       document.querySelectorAll('.p1-addon-check input:checked').forEach(input => input.click());
       await frame();
       checkQuote('$2,899.99');
-      textButton(switcher(), /^(?:Plan|方案) 2$/).click();
-      await frame();
-      await frame();
-      const plan2 = document.querySelector('#p2-buy');
+      await switchTo(2);
+      const plan2 = buy(2);
       const plan2Bar = document.querySelector('[data-sticky-bar="plan2"]');
       if (getComputedStyle(plan2Bar).backgroundColor !== 'rgb(255, 255, 255)') throw new Error('Plan 2 sticky bar is not opaque white');
-      const plan2Scoped = plan2.closest('#p2-top');
-      plan2Scoped.querySelector('[aria-label="Select gallery image 4"]').click();
+      const fourth = plan2.querySelector('.p16-gallery-strip button:nth-child(4)');
+      fourth.click();
       await frame();
-      if (plan2Scoped.querySelector('[aria-label="Select gallery image 4"]').getAttribute('aria-pressed') !== 'true') throw new Error('Gallery selection failed');
-      plan2.querySelector('[role="checkbox"], input[type="checkbox"]').click();
+      if (fourth.getAttribute('aria-pressed') !== 'true') throw new Error('Gallery selection failed');
+      plan2.querySelector('[data-package="custom"]').click();
       await frame();
-      if (!plan2.textContent.includes('$2,629.98')) throw new Error('Accessory price was not applied');
+      const designer = document.querySelector('dialog.p2-designer[open]');
+      designer.querySelector('[data-product="bench"] input[type="checkbox"]').click();
+      await frame();
+      if (orderPrice() !== '$2,299.99') throw new Error('Draft affected the order');
+      textButton(designer, /^Add to cart$/).click();
+      await frame();
+      if (orderPrice() !== '$2,629.98') throw new Error('Accessory price was not applied');
+      if (designer.isConnected || !document.querySelector('[aria-label="Cart (1)"]')) throw new Error('Package was not added exactly once');
+      if (!document.querySelector('.purchase-toast')?.textContent.includes('$2,629.98')) throw new Error('Cart notice had a stale price');
       textButton(plan2, /^Add to cart$/i).click();
       await frame();
-      if (!document.body.textContent.includes('Cart (1)')) throw new Error('Cart did not increment');
-      textButton(Array.from(document.querySelectorAll('[aria-label="Design plan switcher"]')).at(-1), /^(?:Plan|方案) 1$/).click();
-      await frame();
-      await frame();
+      if (!document.querySelector('[aria-label="Cart (2)"]')) throw new Error('Cart did not increment');
+      await switchTo(1);
       if (document.querySelector('#buy .p1-order .p1-price strong')?.textContent !== '$2,899.99') throw new Error('Plan 1 variant state was lost');
     }
     return { pastGeometry, plan2Nodes, plan1Nodes, plan1Update, plan2Update, stickyPast, stickyAtCTA, ...work };

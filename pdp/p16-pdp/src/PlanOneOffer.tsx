@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/merach-ui';
 import { type VariantKey, VARIANTS } from './data';
 import { formatMoney, openOfferForm, quote } from './pricing';
@@ -73,7 +74,7 @@ function Coupon() {
   </div>;
 }
 
-export function ProductOffer({ variant }: { variant: VariantKey }) {
+export function ProductOffer({ variant, showPackages }: { variant: VariantKey; showPackages: boolean }) {
   const { discount, monthly } = quote(variant, []);
   return <div className="p1-intro">
     <div className="p1-identity">
@@ -105,7 +106,10 @@ export function ProductOffer({ variant }: { variant: VariantKey }) {
       <ul>{highlights.map(([mobile, desktop, text]) =>
         <li key={mobile}><Icon mobile={mobile} desktop={desktop}/>{text}</li>
       )}</ul>
-      <a href="#overview">Learn more</a>
+      <div className="flex items-center gap-6">
+        <a href="#overview">Learn more</a>
+        {showPackages && <a href="#packages" className="p2-jump">Choose a package <ChevronDown size={15} aria-hidden /></a>}
+      </div>
     </div>
   </div>;
 }
