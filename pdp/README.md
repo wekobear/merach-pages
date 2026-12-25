@@ -11,6 +11,7 @@
 | `p16-pdp/` | MERACH P16 Angled Smith Machine 商详页（支持右上角「方案 1 极简层级」与「方案 2 Mammotion 风格」实时切换） | React 19 + TypeScript + Tailwind CSS v4 + Vite（含自动化不变量测试） |
 | `p16-pdp-html/` | MERACH P16 商详页静态单文件 HTML 策划稿（Tonal 2 参考风格，支持评审标注切换） | 静态 HTML + CSS + JS |
 | `p19/` | MERACH P19 商详页预留目录 | 规划中（见 [`p19/README.md`](p19/README.md)） |
+| [`r26-pdp/`](r26-pdp/) | NovaRow RS3（MR-R26）商详页，含评审标注、六项互动和本地模拟购物袋 | 可离线打开的单文件 HTML，React 源码与检查在 `_src/` |
 
 ## 设计规范底座引用方式
 
